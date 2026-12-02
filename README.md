@@ -12,6 +12,10 @@ Application privée de cuisine, pâtisserie et boissons, avec réserve personnel
 - Recherche par ingrédients, catégories et temps. La sélection n’oblige pas à tout mélanger.
 - Favoris, import JSON avec vérification des doublons et révisions, exports du recueil et de la réserve.
 
+## État de publication
+
+Code et huit familles intégrées ; 15 tests locaux validés. La publication sur un hébergeur et la connexion GitHub réelle restent à configurer. Budget autorisé : aucun abonnement payant. Choix d’hébergement en attente ; Railway écarté. Voir [les options de publication](docs/deployment-options.md).
+
 ## Lancer
 
 Node.js 24 est requis. La base SQLite est gérée par `node:sqlite` et conservée dans un dossier de données. Le seul paquet d’exécution ajouté est Ajv pour valider le schéma des imports.
