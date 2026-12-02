@@ -1,6 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { validateBundle, equal } from '../server/validation.mjs';
+import { validateBundle, equal } from '../shared/validation.mjs';
 
 const directory = resolve(new URL('../recipes/', import.meta.url).pathname);
 const ingredients = new Map(), recipes = new Map();

@@ -1,19 +1,90 @@
 {
   "version": 1,
   "language": "fr-BE",
-  "scope": ["savory", "baking", "drink"],
+  "scope": [
+    "savory",
+    "baking",
+    "drink"
+  ],
   "output": "portable_recipe_bundle",
   "flour_house_spoon_grams": 50,
   "rules": [
-    {"id":"prep-units","scope":"all","directive":"Préparation : poudres et particules fines en cuillères/pincées, liquides en volume, beurre en grammes, œufs en unités ; sans double affichage poids/cuillères.","check":"Vérifier kind et prep de chaque ingrédient.","source":"Corrections des cinnamon rolls/crêpes/cookies, novembre 2026."},
-    {"id":"flour-calibration","scope":"all","directive":"La grande cuillère maison de farine vaut 50 g ; ne pas appliquer cet étalon aux autres poudres.","check":"La farine utilise un divisor de 50 et une unité explicitement maison.","source":"Consigne du 11 novembre 2026 ; fichiers personnalisés. Le repère plus ancien de 40 g est remplacé."},
-    {"id":"shopping-units","scope":"all","directive":"Courses en unités usuelles d’achat, indépendantes des mesures de préparation.","check":"La copie ne contient pas les unités de cuillères des poudres.","source":"Consigne du 11 novembre 2026."},
-    {"id":"keep-copy","scope":"all","directive":"Copier les ingrédients principaux en texte brut, un par ligne, sans titre ni puces ; exclure les basiques du placard.","check":"Contrôler la sortie courses pour chaque méthode/variante.","source":"Consigne du 2 décembre 2026."},
-    {"id":"compact-cards","scope":"all","directive":"Phases compactes, généralement cinq, avec mise en place, condiments et matériel par phase ; navigation lisible sur téléphone.","check":"Contrôler étapes et structure d’affichage, sans affirmer un test de navigateur non effectué.","source":"Vol-au-vent et corrections de mise en page des 7 et 11 novembre 2026."},
-    {"id":"methods-separate","scope":"all","directive":"Méthode rapide pertinente par défaut ; séparée des variantes de recette portant sur les ingrédients.","check":"quick appartient à methods et utilise ses ingrédients et instructions effectifs.","source":"Réponse de l’utilisateur pendant la création de la skill, 2 décembre 2026."},
-    {"id":"simple-times","scope":"all","directive":"Afficher une durée simple sans fourchette, signe approximatif ou mention de délai estimé.","check":"Durées numériques et absence de fourchettes temporelles dans les textes.","source":"Réponse de l’utilisateur pendant la création de la skill, 2 décembre 2026."},
-    {"id":"continuous","scope":"all","directive":"Intégrer automatiquement les améliorations durables pertinentes ; ne pas garder les exceptions ; les signaler avant génération et limiter les interventions humaines aux décisions déterminantes.","check":"Une règle durable a une portée et un contrôle ; une exception n’est pas enregistrée.","source":"Réponse de l’utilisateur pendant la création de la skill, 2 décembre 2026."},
-    {"id":"external-runtime","scope":"platform","directive":"Le recueil, la réserve et le fonctionnement courant vivent hors de ChatGPT. La skill produit des briques importables.","check":"Le JSON ne contient ni HTML exécutable ni mémoire privée de réserve.","source":"Changement de portée demandé le 2 décembre 2026."},
-    {"id":"pantry-simple","scope":"platform","directive":"Usage personnel initial ; présence/absence avec quantité approximative facultative et correction rapide ; pas de déduction automatique.","check":"Aucune déduction automatique ; pas de quantité suffisante garantie à partir d’une présence seule.","source":"Réponses de l’utilisateur le 2 décembre 2026."}
+    {
+      "id": "prep-units",
+      "scope": "all",
+      "directive": "Préparation : poudres et particules fines en cuillères/pincées, liquides en volume, beurre en grammes, œufs en unités ; sans double affichage poids/cuillères.",
+      "check": "Vérifier kind et prep de chaque ingrédient.",
+      "source": "Corrections des cinnamon rolls/crêpes/cookies, novembre 2026."
+    },
+    {
+      "id": "flour-calibration",
+      "scope": "all",
+      "directive": "La grande cuillère maison de farine vaut 50 g ; ne pas appliquer cet étalon aux autres poudres.",
+      "check": "La farine utilise un divisor de 50 et une unité explicitement maison.",
+      "source": "Consigne du 11 novembre 2026 ; fichiers personnalisés. Le repère plus ancien de 40 g est remplacé."
+    },
+    {
+      "id": "shopping-units",
+      "scope": "all",
+      "directive": "Courses en unités usuelles d’achat, indépendantes des mesures de préparation.",
+      "check": "La copie ne contient pas les unités de cuillères des poudres.",
+      "source": "Consigne du 11 novembre 2026."
+    },
+    {
+      "id": "keep-copy",
+      "scope": "all",
+      "directive": "Copier les ingrédients principaux en texte brut, un par ligne, sans titre ni puces ; exclure les basiques du placard.",
+      "check": "Contrôler la sortie courses pour chaque méthode/variante.",
+      "source": "Consigne du 2 décembre 2026."
+    },
+    {
+      "id": "compact-cards",
+      "scope": "all",
+      "directive": "Phases compactes, généralement cinq, avec mise en place, condiments et matériel par phase ; navigation lisible sur téléphone.",
+      "check": "Contrôler étapes et structure d’affichage, sans affirmer un test de navigateur non effectué.",
+      "source": "Vol-au-vent et corrections de mise en page des 7 et 11 novembre 2026."
+    },
+    {
+      "id": "methods-separate",
+      "scope": "all",
+      "directive": "Méthode rapide pertinente par défaut ; séparée des variantes de recette portant sur les ingrédients.",
+      "check": "quick appartient à methods et utilise ses ingrédients et instructions effectifs.",
+      "source": "Réponse de l’utilisateur pendant la création de la skill, 2 décembre 2026."
+    },
+    {
+      "id": "simple-times",
+      "scope": "all",
+      "directive": "Afficher une durée simple sans fourchette, signe approximatif ou mention de délai estimé.",
+      "check": "Durées numériques et absence de fourchettes temporelles dans les textes.",
+      "source": "Réponse de l’utilisateur pendant la création de la skill, 2 décembre 2026."
+    },
+    {
+      "id": "continuous",
+      "scope": "all",
+      "directive": "Intégrer automatiquement les améliorations durables pertinentes ; ne pas garder les exceptions ; les signaler avant génération et limiter les interventions humaines aux décisions déterminantes.",
+      "check": "Une règle durable a une portée et un contrôle ; une exception n’est pas enregistrée.",
+      "source": "Réponse de l’utilisateur pendant la création de la skill, 2 décembre 2026."
+    },
+    {
+      "id": "external-runtime",
+      "scope": "platform",
+      "directive": "Le recueil, la réserve et le fonctionnement courant vivent hors de ChatGPT. La skill produit des briques importables.",
+      "check": "Le JSON ne contient ni HTML exécutable ni mémoire privée de réserve.",
+      "source": "Changement de portée demandé le 2 décembre 2026."
+    },
+    {
+      "id": "pantry-simple",
+      "scope": "platform",
+      "directive": "Usage personnel initial ; présence/absence avec quantité approximative facultative et correction rapide ; pas de déduction automatique.",
+      "check": "Aucune déduction automatique ; pas de quantité suffisante garantie à partir d’une présence seule.",
+      "source": "Réponses de l’utilisateur le 2 décembre 2026."
+    },
+    {
+      "id": "github-only-platform",
+      "scope": "platform",
+      "directive": "Recueil public sur GitHub Pages uniquement, sans hébergeur, compte, abonnement ni bibliothèque externe. Données du ménage locales, sauvegarde complète et restauration ; pas de synchronisation automatique entre appareils.",
+      "check": "Le site publié contient seulement des fichiers et modules locaux ; aucune connexion, API distante ou sauvegarde du ménage dans le dépôt public.",
+      "source": "Choix explicite de GitHub seul et acceptation des limites de stockage, 2 décembre 2026."
+    }
   ]
 }

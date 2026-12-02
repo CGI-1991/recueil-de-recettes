@@ -2,8 +2,9 @@
 
 ## Produit
 
-Application privée personnelle, en français. Le fonctionnement courant doit rester indépendant de ChatGPT et d’une API d’IA. Conserver une application légère, avec données personnelles sur un volume persistant. Ne pas activer un abonnement ni changer l’authentification sans autorisation correspondante.
+Application publique sur GitHub Pages, en français. Aucune dépendance à un hébergeur, compte, abonnement ou API externe. Le fonctionnement courant est indépendant de ChatGPT. Le projet est statique et sans dépendance npm ; utiliser les fonctions du navigateur et les bibliothèques intégrées de Node pour la construction.
 
+Réserve, favoris, progression et imports personnels restent dans IndexedDB sur chaque appareil. Conserver une sauvegarde complète téléchargeable, une restauration validée et son annulation. Ne pas réintroduire une connexion, un serveur ou une base externe.
 GitHub : utiliser le plugin dédié pour les opérations distantes. Ne pas ouvrir de session GitHub dans un navigateur.
 
 ## Recettes et mémoire durable
@@ -20,12 +21,12 @@ GitHub : utiliser le plugin dédié pour les opérations distantes. Ne pas ouvri
 
 ## Données privées
 
-Réserve, favoris, progression et sessions sont séparés des recettes. Ne jamais les déposer dans Git, ni commettre `.env`, secrets ou SQLite. Une présence ne garantit pas la quantité ; un ingrédient non renseigné n’est pas présent. Ne pas déduire automatiquement le stock après une recette.
+Réserve, favoris et progression sont séparés des recettes publiques. Ne jamais les déposer dans Git, ni commettre des sauvegardes personnelles ou secrets. Une présence ne garantit pas la quantité ; un ingrédient non renseigné n’est pas présent. Ne pas déduire automatiquement le stock après une recette.
 
-Le catalogue initial ajoute seulement les nouvelles familles au démarrage. Mettre à jour une recette existante par l’import validé. Le stockage persistant et les exports ne remplacent pas une politique de sauvegarde chez l’hébergeur.
+Le catalogue publié est récupéré à l’ouverture. Préserver une correction personnelle en cas de divergence avec une révision publiée. Les imports de l’interface restent locaux ; une publication commune passe par les fichiers `recipes/` et le workflow Pages.
 
 ## Validation proportionnée
 
-Pour une modification du contrat, des calculs, de l’API ou des recettes, exécuter `npm run check:data` et `npm test`. Pour l’interface, vérifier le parcours touché dans le navigateur. Le mode `DEV_AUTH` reste local et doit être inopérant en production. Conserver le verrouillage au seul identifiant GitHub autorisé.
+Pour une modification du contrat, des calculs, du stockage ou des recettes, exécuter `npm test` et `npm run check:data`. Pour l’interface, vérifier le parcours touché dans le navigateur, notamment les imports et sauvegardes sous le sous-chemin Pages. Ne jamais prétendre qu’un code enregistré ou un aperçu est un site publié.
 
 Rapporter séparément : réalisé, vérifié et dépendances restantes de publication.

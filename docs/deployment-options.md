@@ -1,24 +1,26 @@
-# Choix de publication
+# Publication retenue : GitHub Pages uniquement
 
-État au 2 décembre 2026 : dépôt privé, aucun hébergement publié et aucun abonnement payant autorisé. L’utilisateur ne souhaite pas connecter Railway et conserve le projet dans GitHub en attendant le choix de publication.
+Décision du 2 décembre 2026 : dépôt public `CGI-1991/recueil-de-recettes`, aucun hébergeur externe, compte supplémentaire ou abonnement. Le fonctionnement courant n’utilise pas ChatGPT.
 
-## GitHub Pages seul
+## Configuration
 
-Avec GitHub Free, le dépôt de publication doit être public. Un dépôt privé est possible avec GitHub Pro, mais le site personnel publié reste public. Pages héberge des fichiers statiques ; il ne peut pas exécuter directement le serveur Node.js et la base SQLite de l’application actuelle.
+Dans les paramètres du dépôt, choisir **Pages → Source : GitHub Actions**. Le workflow `pages.yml` construit et teste les fichiers statiques, puis utilise les actions officielles GitHub pour publier `dist/`. La publication se déclenche sur `main` ou par lancement manuel du workflow. Aucun jeton personnel n’est demandé.
 
-Une adaptation de l’application pour Pages peut conserver la réserve dans le navigateur, avec imports/exports locaux. Cette réserve ne serait pas publiée, mais elle ne serait pas automatiquement synchronisée entre les appareils. Une suppression du stockage local impose une restauration depuis un export. Les recettes incluses dans le site seraient publiques.
+Le workflow dispose uniquement de lecture du code pour la construction, et de `pages: write` / `id-token: write` pour la publication. Il ne publie pas les pull requests. Ne jamais augmenter ces droits pour contourner un réglage Pages absent.
 
-Source : https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages
+## Construction
 
-## Hébergement gratuit avec base privée
+Node.js 24 et ses bibliothèques intégrées suffisent. Aucun téléchargement npm n’est nécessaire. Le schéma JSON canonique est converti en module local ; le validateur contrôle le vocabulaire pris en charge avant la construction. Le catalogue publié est construit à partir des seules briques de `recipes/`.
 
-Cloudflare Workers et D1 proposent des quotas gratuits et permettraient de conserver le dépôt privé, une authentification indépendante et une réserve centralisée. L’interface et le contrat des recettes seraient réutilisés ; le serveur Node.js/SQLite devrait être adapté au runtime Workers et à D1. Aucun compte Cloudflare ni déploiement ne sont configurés.
+Toutes les URLs de fichiers sont relatives et fonctionnent sous le sous-chemin du dépôt. Le serveur de développement sert ce même sous-chemin. Les fichiers de données de test, caches, sauvegardes personnelles et bases locales ne font pas partie de `dist/`.
 
-Sources :
-- https://developers.cloudflare.com/workers/platform/pricing/
-- https://developers.cloudflare.com/d1/platform/pricing/
-- https://developers.cloudflare.com/d1/platform/limits/
+## Données locales et limites
 
-## Décision nécessaire
+IndexedDB conserve l’état dans chaque navigateur. L’utilisateur peut demander sa conservation persistante et télécharger une sauvegarde complète. Ce mécanisme n’offre pas une synchronisation entre appareils, une garantie contre l’effacement du navigateur ni un contrôle d’accès privé au catalogue public.
 
-Choisir entre une première version GitHub Pages avec réserve locale et une application avec base centralisée sur un hébergeur gratuit. Ne pas modifier la visibilité du dépôt, l’authentification ou le modèle de persistance avant cette décision. Ne pas annoncer de mise en ligne à partir d’un aperçu de développement.
+La récupération sans réseau du catalogue déjà enregistré est possible si les fichiers de l’interface sont disponibles ; aucun fonctionnement hors ligne complet n’est revendiqué.
+
+## Références GitHub
+
+- https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
+- https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site

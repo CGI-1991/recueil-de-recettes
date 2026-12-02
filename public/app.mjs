@@ -1,4 +1,5 @@
-import { t, normalize, number, getContext, factorFor, amountText, shoppingLines, matchContext, compareMatches, bestMatch, prepQuantity, localizedLanguages, keyFor } from '/shared/recipes.mjs';
+import * as local from './local-api.mjs';
+import { t, normalize, number, getContext, factorFor, amountText, shoppingLines, matchContext, compareMatches, bestMatch, prepQuantity, localizedLanguages, keyFor } from './modules/recipes.mjs';
 
 const app = document.querySelector('#app'), modal = document.querySelector('#modal');
 const state = { session: null, data: null, query: '', category: 'all', maxMinutes: Infinity, selected: [], requireAll: false, useReserve: false, pantryQuery: '', pantryScope: 'all', reader: null, import: null, lastImport: null, focus: false };
@@ -23,15 +24,7 @@ const categories = { savory: 'Cuisine', baking: 'Douceurs', drink: 'Boissons' };
 const unitNames = { person: ['personne','personnes'], piece: ['pièce','pièces'], glass: ['verre','verres'], batch: ['fournée','fournées'] };
 const portionLabel = (recipe, n) => `${number(n)} ${(unitNames[recipe.servings.unit] ?? unitNames.person)[n === 1 ? 0 : 1]}`;
 
-async function api(path, { method = 'GET', body, keepalive = false } = {}) {
-  const response = await fetch(path, { method, keepalive, credentials: 'same-origin', headers: { ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}), ...(method !== 'GET' ? { 'X-Recueil-Request': '1' } : {}) }, ...(body !== undefined ? { body: JSON.stringify(body) } : {}) });
-  const result = await response.json();
-  if (!response.ok) {
-    if (response.status === 401 && state.data) { state.data = null; state.session.authenticated = false; renderLogin(); }
-    throw Object.assign(new Error(result.error ?? 'Cette action n’a pas pu être terminée.'), { details: result.details, status: response.status });
-  }
-  return result;
-}
+async function api(path, options = {}) { return local.request(path, options); }
 function toast(message, error = false) {
   const box = document.querySelector('#toast'); box.textContent = message; box.className = `visible${error ? ' error' : ''}`;
   clearTimeout(toastTimer); toastTimer = setTimeout(() => { box.className = ''; }, error ? 8000 : 3500);
@@ -44,14 +37,13 @@ function route() {
   return { page: path.split('/')[0] || 'recueil', id: decodeURIComponent(path.split('/')[1] ?? ''), query: new URLSearchParams(search) };
 }
 function shell(content, page = route().page) {
-  const links = [['recueil','Le recueil','book'],['reserve','Ma réserve','basket'],['favoris','Favoris','heart'],['imports','Importer','import']];
-  app.innerHTML = `<div class="shell"><aside class="sidebar"><a href="#/recueil" class="brand"><img src="/assets/icon.svg" alt=""><span>Recueil<br>de recettes</span></a><nav class="nav" aria-label="Navigation principale">${links.map(([id,name,art]) => `<a href="#/${id}" ${page === id || (page === 'recette' && id === 'recueil') ? 'class="active" aria-current="page"' : ''}>${icon(art)}<span>${name}</span></a>`).join('')}</nav><div class="sidebar-bottom"><div class="account"><span class="avatar">${e(state.data.user.login.slice(0,2).toUpperCase())}</span><div>${e(state.data.user.login)}<small>${state.session.localMode ? 'Prévisualisation locale' : 'Recueil privé'}</small></div></div><button class="logout" data-action="logout">Se déconnecter</button></div></aside><main id="main" class="workspace">${content}</main></div>`;
+  const links = [['recueil','Le recueil','book'],['reserve','Ma réserve','basket'],['favoris','Favoris','heart'],['imports','Imports & sauvegardes','import']];
+  app.innerHTML = `<div class="shell"><aside class="sidebar"><a href="#/recueil" class="brand"><img src="./assets/icon.svg" alt=""><span>Recueil<br>de recettes</span></a><nav class="nav" aria-label="Navigation principale">${links.map(([id,name,art]) => `<a href="#/${id}" ${page === id || (page === 'recette' && id === 'recueil') ? 'class="active" aria-current="page"' : ''}>${icon(art)}<span>${name}</span></a>`).join('')}</nav><div class="sidebar-bottom"><div class="account"><span class="avatar">${icon('basket')}</span><div>Sur cet appareil<small>Données enregistrées ici</small></div></div><a class="logout" href="#/imports">Sauvegarder mes données</a></div></aside><main id="main" class="workspace">${content}</main></div>`;
 }
 function empty(title, message, action = '') { return `<section class="empty">${icon('book')}<h2>${e(title)}</h2><p>${e(message)}</p>${action}</section>`; }
-function renderLogin(error) {
+function renderOpeningError(error) {
   document.body.classList.remove('focus-mode');
-  const configured = state.session?.authConfigured;
-  app.innerHTML = `<main class="private-login"><section class="login-story"><a href="/" class="brand"><img src="/assets/icon.svg" alt=""><span>Recueil<br>de recettes</span></a><h1>Le plaisir<br>de faire à manger.</h1><p>Un carnet à garder. Des recettes à retrouver. Et de bonnes idées avec ce qu’il reste à la maison.</p><img class="login-illustration" src="/assets/gnocchis.svg" alt="Illustration d’une assiette de gnocchis"></section><section class="login-panel"><div class="login-box"><h2>Ton carnet, bien à toi.</h2><p>Connecte-toi avec ton compte GitHub pour retrouver tes recettes et ta réserve sur tes appareils.</p>${configured ? `<a class="button primary" href="/auth/github">${icon('github')} Se connecter avec GitHub</a>` : `<div class="notice">La connexion GitHub n’est pas encore activée sur cet hébergement.</div>`}${error ? `<div class="notice error">${e(error.message ?? error)}</div>${button('Réessayer','retry')}` : ''}<p class="login-note">Seul le compte autorisé peut entrer. L’application utilise ton identité GitHub, sans demander l’accès à tes dépôts.</p></div></section></main>`;
+  app.innerHTML = `<main class="loading"><h1>Le recueil ne peut pas s’ouvrir</h1><p>${e(error.message ?? error)}</p><p>Le navigateur doit autoriser l’enregistrement des données de ce site.</p>${button('Réessayer','retry')}</main>`;
 }
 function art(recipe) {
   const name = normalize(t(recipe.title) + ' ' + recipe.id);
@@ -95,7 +87,7 @@ function recipeCard({ recipe, match }) {
   const href = `#/recette/${encodeURIComponent(recipe.id)}?variante=${encodeURIComponent(match.variant)}&methode=${match.method}`;
   const discovery = state.selected.length || state.useReserve;
   const note = discovery ? (match.missing.length + match.insufficient.length ? `${match.missing.length + match.insufficient.length} principal${match.missing.length + match.insufficient.length > 1 ? 's' : ''} à acheter` : match.unknown.length ? `${match.unknown.length} à vérifier dans la réserve` : 'Les principaux sont présents') : `${variants} variante${variants > 1 ? 's' : ''}`;
-  return `<article class="recipe-card"><a class="card-link" href="${href}"><img class="recipe-art" src="/assets/${art(recipe)}.svg" alt="" loading="lazy"><div class="card-body"><div class="card-kicker"><span>${categories[recipe.category]}</span><span class="time-tag">${icon('clock')}${number(match.duration_minutes)} min</span>${match.method === 'quick' ? '<span>Rapide</span>' : ''}</div><h2>${e(t(recipe.title))}</h2><p class="card-description">${e(t(recipe.summary))}</p></div></a><button class="favorite" data-action="favorite" data-recipe="${e(recipe.id)}" aria-label="${favorite ? 'Retirer des favoris' : 'Ajouter aux favoris'} : ${e(t(recipe.title))}" aria-pressed="${favorite}">${icon('heart')}</button><div class="card-footer"><span class="${discovery ? 'card-match' : 'variant-count'}">${e(note)}</span>${match.selected_used.length ? `<span class="variant-count">${match.selected_used.length} de ta sélection</span>` : ''}</div></article>`;
+  return `<article class="recipe-card"><a class="card-link" href="${href}"><img class="recipe-art" src="./assets/${art(recipe)}.svg" alt="" loading="lazy"><div class="card-body"><div class="card-kicker"><span>${categories[recipe.category]}</span><span class="time-tag">${icon('clock')}${number(match.duration_minutes)} min</span>${match.method === 'quick' ? '<span>Rapide</span>' : ''}</div><h2>${e(t(recipe.title))}</h2><p class="card-description">${e(t(recipe.summary))}</p></div></a><button class="favorite" data-action="favorite" data-recipe="${e(recipe.id)}" aria-label="${favorite ? 'Retirer des favoris' : 'Ajouter aux favoris'} : ${e(t(recipe.title))}" aria-pressed="${favorite}">${icon('heart')}</button><div class="card-footer"><span class="${discovery ? 'card-match' : 'variant-count'}">${e(note)}</span>${match.selected_used.length ? `<span class="variant-count">${match.selected_used.length} de ta sélection</span>` : ''}</div></article>`;
 }
 function selectedMarkup() {
   if (!state.selected.length) return '';
@@ -125,16 +117,16 @@ function updatePantryList() {
   document.querySelector('#stock-count').textContent = `${count} ingrédient${count > 1 ? 's' : ''} présent${count > 1 ? 's' : ''}`;
 }
 function renderPantry() {
-  shell(`<header class="page-heading"><div><div class="small-title">Ce qu’il y a à la maison</div><h1>Ma réserve</h1><p>Présent ou absent. Ajoute une quantité quand cela aide ; elle reste facultative.</p></div><a class="button intro-action" href="/api/export/pantry" download>${icon('import')} Exporter</a></header><label class="searchbox">${icon('search')}<input id="pantry-search" type="search" placeholder="Chercher un ingrédient…" aria-label="Chercher dans les ingrédients" value="${e(state.pantryQuery)}"></label><div class="pantry-toolbar"><div class="tabs" role="group" aria-label="Filtrer la réserve">${[['all','Tout'],['present','Présents'],['absent','Absents'],['unknown','À renseigner']].map(([id,name]) => `<button class="tab ${state.pantryScope === id ? 'active' : ''}" data-action="pantry-scope" data-id="${id}">${name}</button>`).join('')}</div>${button(`${icon('basket')} Trouver une recette`,'use-pantry','','green')}</div><p class="results-meta" id="stock-count"></p><div id="pantry-list"></div><p class="method-note">La réserve n’est pas diminuée quand tu consultes ou termines une recette. Tu gardes la main sur ce qui reste.</p>`,'reserve');
+  shell(`<header class="page-heading"><div><div class="small-title">Ce qu’il y a à la maison</div><h1>Ma réserve</h1><p>Présent ou absent. Ajoute une quantité quand cela aide ; elle reste facultative.</p></div>${button(`${icon('import')} Exporter`,'export-pantry','','intro-action')}</header><label class="searchbox">${icon('search')}<input id="pantry-search" type="search" placeholder="Chercher un ingrédient…" aria-label="Chercher dans les ingrédients" value="${e(state.pantryQuery)}"></label><div class="pantry-toolbar"><div class="tabs" role="group" aria-label="Filtrer la réserve">${[['all','Tout'],['present','Présents'],['absent','Absents'],['unknown','À renseigner']].map(([id,name]) => `<button class="tab ${state.pantryScope === id ? 'active' : ''}" data-action="pantry-scope" data-id="${id}">${name}</button>`).join('')}</div>${button(`${icon('basket')} Trouver une recette`,'use-pantry','','green')}</div><p class="results-meta" id="stock-count"></p><div id="pantry-list"></div><p class="method-note">La réserve n’est pas diminuée quand tu consultes ou termines une recette. Tu gardes la main sur ce qui reste.</p>`,'reserve');
   updatePantryList();
 }
-async function saveStock(id, status, quantityData = null) {
+async function saveStock(id, status, quantityData = null, refresh = true) {
   const row = document.querySelector(`[data-pantry-row="${id}"]`); row?.classList.add('pending');
   const previous = state.data.pantry.find(p => p.ingredient_id === id);
   try {
     const payload = { status, ...(quantityData ?? (status === 'present' && previous?.status === 'present' ? previous : {})) };
     const result = await api(`/api/pantry/${encodeURIComponent(id)}`,{method:'PUT',body:payload}); state.data.pantry = result.pantry;
-    if (route().page === 'reserve') updatePantryList();
+    if (refresh && route().page === 'reserve') updatePantryList();
   } finally { row?.classList.remove('pending'); }
 }
 
@@ -180,7 +172,7 @@ function renderRecipe() {
   const time = r.method.duration_minutes, favorite = state.data.favorites.includes(r.recipe.id);
   shell(`<a href="#/recueil" class="back">${icon('back')} Le recueil</a><header class="reader-header"><div><h1>${e(t(r.recipe.title,r.locale))}</h1><p>${e(t(r.recipe.summary,r.locale))}</p><div class="recipe-meta"><span class="meta-chip blue">${icon('clock')}${number(time)} min</span><span class="meta-chip">${e(r.anchor ? `${number(r.recipe.servings.base*readerFactor())} verres` : portionLabel(r.recipe,r.servings))}</span>${r.recipe.variants.length > 1 ? `<span class="meta-chip">${e(t(r.variant.label,r.locale))}</span>` : ''}${r.method.id === 'quick' ? '<span class="meta-chip blue">Moins de temps</span>' : ''}</div></div><div class="reader-actions">${button(`${icon('settings')} Adapter`,'reader-settings','aria-label="Adapter la recette"')}${button(`${icon('list')} Ingrédients`,'reader-shopping','aria-label="Ingrédients et courses"')}${button(icon('focus'),'focus','aria-label="'+(state.focus ? 'Quitter le mode cuisine' : 'Mode cuisine')+'" aria-pressed="'+state.focus+'"')}${button(icon('print'),'print','aria-label="Imprimer la recette"')}${button(icon('heart'),'favorite',`data-recipe="${e(r.recipe.id)}" aria-label="${favorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}" aria-pressed="${favorite}"`)}</div></header><div class="reader-layout"><div><div class="reader-progress" role="progressbar" aria-label="Avancement de la recette" aria-valuemin="1" aria-valuemax="${r.method.steps.length}" aria-valuenow="${r.step+1}"><div class="reader-progress-fill"></div></div><section id="reader-deck" class="reader-deck" aria-label="Étapes de la recette">${r.method.steps.map(stepCard).join('')}</section><nav class="reader-navigation" aria-label="Navigation dans la recette">${button('Précédent','previous-step',r.step === 0 ? 'disabled' : '')}<div><div id="phase-count" class="phase-count"></div><div class="phase-dots">${r.method.steps.map((_,i) => `<button class="phase-dot ${i === r.step ? 'active' : ''}" data-action="phase" data-index="${i}" aria-label="Étape ${i+1}"></button>`).join('')}</div></div>${button('Suivant','next-step',r.step === r.method.steps.length-1 ? 'disabled' : '','primary')}</nav>${r.method.note ? `<p class="method-note">${e(t(r.method.note,r.locale))}</p>` : ''}</div><aside class="reader-sidebar"><h2>Les courses</h2><p>Quantités pour ${e(portionLabel(r.recipe,r.recipe.servings.base*readerFactor()))}. Ingrédients principaux seulement.</p>${button('Copier la liste','copy-courses','','primary')}${shoppingMarkup()}<details><summary>À vérifier au placard</summary><ul class="shopping-list">${r.method.ingredients.filter(a => a.role === 'pantry').map(a => `<li><span>${e(label(a.ingredient_id,r.locale))}</span><span>${e(amountText(a,readerFactor(),{preparation:true}))}</span></li>`).join('')}</ul></details></aside></div>${r.recipe.sources?.length ? `<details class="sources"><summary>Sources et adaptations</summary><ul>${r.recipe.sources.map(s => `<li>${s.url ? `<a href="${e(s.url)}" target="_blank" rel="noopener noreferrer">${e(s.label)}</a>` : e(s.label)}${s.adaptations ? ` — ${e(s.adaptations)}` : ''}</li>`).join('')}</ul></details>` : ''}`,'recette');
   document.body.classList.toggle('focus-mode',state.focus);
-  const deck = document.querySelector('#reader-deck'); deck.scrollLeft = r.step*deck.clientWidth;
+  const deck = document.querySelector('#reader-deck'); deck.scrollTo({left:r.step*deck.clientWidth,behavior:'instant'});
   deck.addEventListener('scroll',() => { if (deckFrame) return; deckFrame=requestAnimationFrame(() => { deckFrame=0; const index=Math.max(0,Math.min(r.method.steps.length-1,Math.round(deck.scrollLeft/deck.clientWidth))); if (index!==r.step) { r.step=index; updatePhase(); saveProgress(); } }); },{passive:true});
   updatePhase();
 }
@@ -195,12 +187,12 @@ function updatePhase() {
 }
 function goPhase(index) {
   const r=state.reader;r.step=Math.max(0,Math.min(index,r.method.steps.length-1));
-  const deck=document.querySelector('#reader-deck');deck.scrollTo({left:deck.clientWidth*r.step,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});updatePhase();saveProgress();
+  const deck=document.querySelector('#reader-deck');deck.scrollTo({left:deck.clientWidth*r.step,behavior:'instant'});updatePhase();saveProgress();
 }
 function saveProgress() {
   const r=state.reader,context=keyFor(r.recipe,r.variant,r.method),payload={recipe_id:r.recipe.id,variant:r.variant.id,method:r.method.id,step:r.step,done:[...r.done],servings:r.servings,checked_ingredients:[...r.ready]};
   state.data.progress[context]={...payload};pendingProgress.set(context,payload);clearTimeout(progressTimer);
-  progressTimer=setTimeout(flushProgress,300);
+  flushProgress();
 }
 function flushProgress() {
   clearTimeout(progressTimer);
@@ -238,25 +230,54 @@ async function copyCourses() {
   document.querySelector('#copy-text').focus();document.querySelector('#copy-text').select();
 }
 
+function exportDate(value) {
+  return value ? new Intl.DateTimeFormat('fr-BE',{dateStyle:'medium',timeStyle:'short'}).format(new Date(value)) : 'Aucun export complet pour le moment';
+}
 function renderImports() {
-  shell(`<header class="page-heading"><div><div class="small-title">Un carnet qui s’enrichit</div><h1>Ajouter une recette</h1><p>Importe un fichier recette préparé pour le recueil. Les doublons et les mises à jour sont vérifiés avant l’ajout.</p></div></header><div class="import-layout"><section class="import-box"><h2>Importer un fichier</h2><p>Choisis un fichier <strong>.json</strong> contenant une ou plusieurs recettes. Ta réserve et tes favoris restent séparés.</p><button class="drop-zone" data-action="choose-file">${icon('import')}<strong>Choisir un fichier recette</strong><small>JSON · 20 Mo maximum</small></button><input type="file" id="import-file" accept=".json,application/json" class="hidden" aria-label="Fichier recette"><div id="import-status">${state.lastImport?'<div class="notice success">Import terminé. Les recettes sont dans le recueil.</div>':''}</div></section><aside class="export-box"><h2>Garder une copie</h2><p>Exporte tes recettes et ta réserve dans des fichiers distincts. Tu peux conserver ces copies où tu veux.</p><a class="button" href="/api/export/catalogue" download>${icon('import')} Exporter le recueil</a><a class="button" href="/api/export/pantry" download>${icon('basket')} Exporter ma réserve</a><p>Le recueil est enregistré sur le serveur. Effacer les données du navigateur ne supprime pas tes recettes ou ta réserve.</p></aside></div>`,'imports');
+  const meta=state.data.metadata;
+  shell(`<header class="page-heading"><div><div class="small-title">Un carnet qui se garde</div><h1>Imports et sauvegardes</h1><p>Ajoute des recettes ou retrouve tes données à partir d’une copie.</p></div></header><div class="import-layout"><section class="import-box"><h2>Ouvrir un fichier</h2><p>Choisis une recette, une réserve exportée ou une sauvegarde complète. Le contenu est vérifié avant toute modification.</p><button class="drop-zone" data-action="choose-file">${icon('import')}<strong>Choisir un fichier JSON</strong><small>Recette ou sauvegarde · 20 Mo maximum</small></button><input type="file" id="import-file" accept=".json,application/json" class="hidden" aria-label="Fichier recette ou sauvegarde"><div id="import-status">${state.lastImport?`<div class="notice success">${e(state.lastImport)}</div>`:''}</div><p>Un import de recette est enregistré sur cet appareil. Les recettes ajoutées au recueil publié sur GitHub deviennent disponibles pour tous ses visiteurs.</p>${state.data.publication_notices?.length?`<div class="notice">${state.data.publication_notices.map(e).join('<br>')}</div>`:''}</section><aside class="export-box"><h2>Sauvegarde complète</h2><p>Un seul fichier pour tes recettes, ta réserve, tes favoris et ta progression. Garde cette copie pour restaurer les données sur cet appareil ou les transférer vers un autre.</p>${button(`${icon('import')} Télécharger ma sauvegarde`,'export-backup','','primary')}<p><strong>Dernier export :</strong><br>${e(exportDate(meta.last_export_at))}${meta.changes_since_export?`<br>${meta.changes_since_export} modification${meta.changes_since_export>1?'s':''} ${meta.last_export_at?'depuis cet export':'à sauvegarder'}.`:''}</p><details class="export-options"><summary>Exports séparés</summary>${button('Exporter les recettes','export-catalogue')}${button('Exporter la réserve','export-pantry')}</details>${state.data.has_restore_point?`<div class="notice">Une copie locale a été conservée avant la dernière restauration.${button('Annuler cette restauration','undo-restore','','small')}</div>`:''}</aside></div><section class="storage-notice"><h2>Sur cet appareil</h2><p>La réserve, les favoris, la progression et les imports personnels restent dans ce navigateur. Ils ne sont pas envoyés sur GitHub. Il n’y a pas de synchronisation automatique entre tes appareils.</p><p>Effacer les données du site, utiliser la navigation privée ou perdre l’appareil peut les faire disparaître. La sauvegarde complète permet de les retrouver.</p>${button('Demander la conservation du stockage','persist-storage','','small')}<p id="persistence-status" class="storage-status"></p></section>`,'imports');
   if (state.import) renderImportPreview();
+  if(navigator.storage?.persisted)navigator.storage.persisted().then(persisted=>{const box=document.querySelector('#persistence-status');if(box)box.textContent=persisted?'Le navigateur accorde la conservation persistante. Garde aussi une sauvegarde externe.':'L’enregistrement local est actif. Une sauvegarde complète reste nécessaire.';}).catch(()=>{});
 }
 function renderImportPreview() {
-  const { name, plan }=state.import, changes=plan.changes??[], modified=changes.filter(c=>c.action!=='unchanged');
-  const box=document.querySelector('#import-status');if(!box)return;
-  box.innerHTML=`<div class="file-name">${e(name)}</div><div class="import-preview">${[...(plan.errors??[]),...(plan.conflicts??[])].length?`<div class="notice error"><strong>Ce fichier ne peut pas encore être importé.</strong><ul class="import-errors">${[...(plan.errors??[]),...(plan.conflicts??[])].map(error=>`<li>${e(error)}</li>`).join('')}</ul></div>`:''}${changes.map(c=>`<div class="import-change"><span>${({added:'Nouvelle',updated:'Mise à jour',unchanged:'Déjà présente'})[c.action]}</span><strong>${e(c.title)}</strong></div>`).join('')}${plan.valid?`<div class="notice ${modified.length?'':'success'}">${modified.length?`${modified.length} recette${modified.length>1?'s seront ajoutées ou mises à jour':' sera ajoutée ou mise à jour'}.`:'Ce contenu est déjà dans ton recueil. Rien ne sera ajouté.'}</div>${modified.length?button('Importer les recettes','confirm-import','','primary'):''}`:''}</div>`;
+  const {name,plan,kind}=state.import,box=document.querySelector('#import-status');if(!box)return;
+  if(kind==='backup'||kind==='pantry') {
+    box.innerHTML=`<div class="file-name">${e(name)}</div><div class="import-preview"><div class="notice"><strong>${kind==='backup'?'Sauvegarde complète reconnue':'Réserve reconnue'}</strong><p>${kind==='backup'?`${plan.recipes} recettes · ${plan.pantry} ingrédient${plan.pantry>1?'s':''} renseigné${plan.pantry>1?'s':''} · ${plan.favorites} favori${plan.favorites>1?'s':''} · ${plan.progress} préparation${plan.progress>1?'s':''} suivie${plan.progress>1?'s':''}`:`${plan.pantry} ingrédients à reprendre`}</p><p>${kind==='backup'?'La restauration remplacera les données de ce navigateur par celles de ce fichier.':'Les ingrédients du fichier seront repris dans ta réserve. Les autres seront conservés.'} Une copie locale de l’état actuel permettra d’annuler cette action.</p></div>${button(kind==='backup'?'Restaurer cette sauvegarde':'Reprendre cette réserve','confirm-import','','primary')}</div>`;return;
+  }
+  const changes=plan.changes??[],modified=changes.filter(c=>c.action!=='unchanged');
+  box.innerHTML=`<div class="file-name">${e(name)}</div><div class="import-preview">${[...(plan.errors??[]),...(plan.conflicts??[])].length?`<div class="notice error"><strong>Ce fichier ne peut pas encore être importé.</strong><ul class="import-errors">${[...(plan.errors??[]),...(plan.conflicts??[])].map(error=>`<li>${e(error)}</li>`).join('')}</ul></div>`:''}${changes.map(c=>`<div class="import-change"><span>${({added:'Nouvelle',updated:'Mise à jour',unchanged:'Déjà présente'})[c.action]}</span><strong>${e(c.title)}</strong></div>`).join('')}${plan.valid?`<div class="notice ${modified.length?'':'success'}">${modified.length?`${modified.length} recette${modified.length>1?'s seront ajoutées ou mises à jour':' sera ajoutée ou mise à jour'} sur cet appareil.`:'Ce contenu est déjà dans ton recueil. Rien ne sera ajouté.'}</div>${modified.length?button('Importer les recettes','confirm-import','','primary'):''}`:''}</div>`;
 }
 async function readImport(file) {
-  if(!file)return;if(file.size>20*1024*1024)throw new Error('Choisis un fichier de moins de 20 Mo.');
-  let bundle;try{bundle=JSON.parse(await file.text());}catch{throw new Error('Ce fichier JSON est illisible.');}
-  document.querySelector('#import-status').innerHTML='<p class="modal-message">Vérification du fichier…</p>';
-  const plan=await api('/api/import/preview',{method:'POST',body:{bundle}});state.import={name:file.name,bundle,plan};state.lastImport=null;renderImportPreview();
+  if(!file)return;
+  state.import=null;state.lastImport=null;
+  const box=document.querySelector('#import-status');
+  try {
+    if(file.size>20*1024*1024)throw new Error('Choisis un fichier de moins de 20 Mo.');
+    let bundle;try{bundle=JSON.parse(await file.text());}catch{throw new Error('Ce fichier JSON est illisible.');}
+    box.innerHTML='<p class="modal-message">Vérification du fichier…</p>';
+    const kind=bundle.kind==='recueil_backup'?'backup':Array.isArray(bundle.items)&&bundle.kind!=='recipe_bundle'?'pantry':'recipe';
+    const path=kind==='backup'?'/api/backup/preview':kind==='pantry'?'/api/pantry/preview':'/api/import/preview';
+    const body=kind==='backup'?{backup:bundle}:kind==='pantry'?{items:bundle.items}:{bundle};
+    const plan=await api(path,{method:'POST',body});state.import={name:file.name,bundle,plan,kind};renderImportPreview();
+  }catch(error){box.innerHTML=`<div class="notice error">${e(error.message)}</div>`;}
 }
 async function confirmImport(buttonElement) {
   if(!state.import?.plan.valid)return;buttonElement.disabled=true;
-  try { await api('/api/import',{method:'POST',body:{bundle:state.import.bundle,catalogue_revision:state.import.plan.catalogue_revision}});state.import=null;state.lastImport=true;state.data=await api('/api/bootstrap');renderImports();toast('Recettes importées.'); }
-  finally{buttonElement.disabled=false;}
+  const {kind,bundle,plan}=state.import;
+  try {
+    await progressQueue;
+    const path=kind==='backup'?'/api/backup/restore':kind==='pantry'?'/api/pantry/restore':'/api/import';
+    const body=kind==='backup'?{backup:bundle,state_version:plan.state_version}:kind==='pantry'?{items:bundle.items,state_version:plan.state_version}:{bundle,catalogue_revision:plan.catalogue_revision};
+    await api(path,{method:'POST',body});state.import=null;state.lastImport=kind==='recipe'?'Recettes importées sur cet appareil.':'Données restaurées sur cet appareil.';state.data=await api('/api/bootstrap');renderImports();toast(state.lastImport);
+  }finally{buttonElement.disabled=false;}
+}
+async function exportData(kind) {
+  flushProgress();await progressQueue;
+  const path=kind==='backup'?'/api/backup/export':kind==='pantry'?'/api/export/pantry':'/api/export/catalogue';
+  const content=await api(path,kind==='backup'?{method:'POST'}:{});
+  const date=new Date().toISOString().slice(0,10),filename=kind==='backup'?`recueil-sauvegarde-${date}.json`:kind==='pantry'?`ma-reserve-${date}.json`:`recueil-recettes-${date}.json`;
+  const blob=new Blob([JSON.stringify(content,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=url;anchor.download=filename;document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  state.data=await api('/api/bootstrap');if(route().page==='imports')renderImports();toast(kind==='backup'?'Export complet préparé. Conserve le fichier téléchargé.':'Export préparé.');
 }
 
 function render() {
@@ -281,6 +302,14 @@ document.addEventListener('click',event=>{
   const action=target.dataset.action,id=target.dataset.id;
   Promise.resolve().then(async()=>{
     if(action==='retry')return initialize();
+    if(action==='export-backup')return exportData('backup');
+    if(action==='export-catalogue')return exportData('catalogue');
+    if(action==='export-pantry')return exportData('pantry');
+    if(action==='undo-restore'){await api('/api/backup/undo',{method:'POST'});state.data=await api('/api/bootstrap');state.lastImport='La dernière restauration a été annulée.';renderImports();return;}
+    if(action==='persist-storage'){
+      const granted=await navigator.storage?.persist?.();
+      const box=document.querySelector('#persistence-status');if(box)box.textContent=granted?'Le navigateur accorde la conservation persistante. Garde aussi une sauvegarde externe.':'Le navigateur n’a pas accordé cette protection. Les données restent enregistrées ; conserve une sauvegarde complète.';return;
+    }
     if(action==='close-modal'){modal.close();return;}
     if(action==='favorite')return favorite(target.dataset.recipe);
     if(action==='category'){state.category=id;document.querySelectorAll('[data-action="category"]').forEach(b=>{b.classList.toggle('active',b.dataset.id===id);b.setAttribute('aria-pressed',b.dataset.id===id);});return updateCards();}
@@ -294,7 +323,7 @@ document.addEventListener('click',event=>{
     if(action==='stock')return saveStock(id,target.dataset.status==='reset'?null:target.dataset.status);
     if(action==='reader-settings')return readerSettings();if(action==='reader-shopping')return readerShopping();
     if(action==='copy-courses')return copyCourses();
-    if(action==='choose-file')return document.querySelector('#import-file').click();
+    if(action==='choose-file'){const input=document.querySelector('#import-file');input.value='';return input.click();}
     if(action==='previous-step')return goPhase(state.reader.step-1);if(action==='next-step')return goPhase(state.reader.step+1);if(action==='phase')return goPhase(Number(target.dataset.index));
     if(action==='done-step'){const r=state.reader;r.done.has(id)?r.done.delete(id):r.done.add(id);target.setAttribute('aria-pressed',r.done.has(id));target.innerHTML=icon('check')+(r.done.has(id)?'Étape terminée':'Marquer cette étape terminée');saveProgress();return;}
     if(action==='method'){switchContext(state.reader.variant.id,id);return readerSettings();}
@@ -302,7 +331,6 @@ document.addEventListener('click',event=>{
     if(action==='focus'){state.focus=!state.focus;return renderRecipe();}
     if(action==='print'){if(modal.open)modal.close();return window.print();}
     if(action==='confirm-import')return confirmImport(target);
-    if(action==='logout'){await api('/api/logout',{method:'POST',body:{}});state.data=null;state.session=await api('/api/session');state.focus=false;renderLogin();}
   }).catch(report);
 });
 document.addEventListener('input',event=>{
@@ -310,6 +338,10 @@ document.addEventListener('input',event=>{
   if(target.id==='recipe-search'){state.query=target.value;updateCards();}
   if(target.id==='pantry-search'){state.pantryQuery=target.value;updatePantryList();}
   if(target.id==='picker-search')updateIngredientChoices(target.value);
+  if(target.dataset.stockQuantity){
+    const id=target.dataset.stockQuantity,row=target.closest('[data-pantry-row]'),raw=target.value;
+    if(raw===''||(Number.isFinite(Number(raw))&&Number(raw)>0))saveStock(id,'present',{quantity:raw===''?null:Number(raw),unit:row.querySelector('[data-stock-unit]').value,approximate:row.querySelector('[data-stock-approx]').checked},false).catch(report);
+  }
 });
 document.addEventListener('change',event=>{
   const target=event.target;
@@ -331,14 +363,14 @@ modal.addEventListener('click',event=>{if(event.target===modal)modal.close();});
 window.addEventListener('hashchange',()=>{flushProgress();if(modal.open)modal.close();render();window.scrollTo({top:0,behavior:'instant'});});
 window.addEventListener('pagehide',flushProgress);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushProgress();});
-window.addEventListener('resize',()=>{const deck=document.querySelector('#reader-deck');if(deck&&state.reader)deck.scrollLeft=deck.clientWidth*state.reader.step;});
+window.addEventListener('resize',()=>{const deck=document.querySelector('#reader-deck');if(deck&&state.reader)deck.scrollTo({left:deck.clientWidth*state.reader.step,behavior:'instant'});});
 document.addEventListener('keydown',event=>{if(route().page!=='recette'||modal.open||event.target.matches('input,select,textarea,button'))return;if(event.key==='ArrowRight')goPhase(state.reader.step+1);if(event.key==='ArrowLeft')goPhase(state.reader.step-1);});
 let openedDetails=[];
 window.addEventListener('beforeprint',()=>{openedDetails=[...document.querySelectorAll('.prep-kit')].map(d=>d.open);document.querySelectorAll('.prep-kit').forEach(d=>d.open=true);});
 window.addEventListener('afterprint',()=>document.querySelectorAll('.prep-kit').forEach((d,i)=>d.open=openedDetails[i]!==false));
 
 async function initialize() {
-  try { state.session=await api('/api/session');if(!state.session.authenticated){renderLogin();return;}state.data=await api('/api/bootstrap');render(); }
-  catch(error){renderLogin(error);}
+  try { state.data=await local.initialize();render();if(state.data.offline)toast('Le catalogue enregistré sur cet appareil est utilisé.'); }
+  catch(error){renderOpeningError(error);}
 }
 initialize();

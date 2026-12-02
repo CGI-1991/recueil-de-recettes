@@ -1,10 +1,7 @@
-import Ajv2020 from 'ajv/dist/2020.js';
-import { readFileSync } from 'node:fs';
-import { t } from '../shared/recipes.mjs';
+import schema from '../generated/recipe-schema.mjs';
+import { checkSchema } from './schema-check.mjs';
+import { t } from './recipes.mjs';
 
-const schema = JSON.parse(readFileSync(new URL('../schema/recipe-bundle.schema.json', import.meta.url), 'utf8'));
-const ajv = new Ajv2020({ allErrors: true, strict: false });
-const validateSchema = ajv.compile(schema);
 const range = /\b\d+(?:[.,]\d+)?\s*[-–—à]\s*\d+(?:[.,]\d+)?\s*(?:min\b|minutes?\b|heures?\b|secondes?\b|sec\b|h\b|s\b)/i;
 const approximate = /(?:environ|approximativement|estim[ée]\w*|[~≈])\s*(?:\d|de\s+\d)/i;
 const strings = value => typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : [];
@@ -17,7 +14,8 @@ export function sortKeys(value) {
 export const equal = same;
 
 export function validateBundle(bundle) {
-  if (!validateSchema(bundle)) return validateSchema.errors.map(e => `${e.instancePath || '/'} : ${e.message}`);
+  const structural = checkSchema(bundle, schema);
+  if (structural.length) return structural;
   const errors = [], ids = new Set(), catalog = new Map();
   const unique = (values, context) => { if (new Set(values).size !== values.length) errors.push(`${context} : identifiant dupliqué.`); };
   for (const i of bundle.ingredients) { if (catalog.has(i.id)) errors.push(`Ingrédient dupliqué : ${i.id}`); catalog.set(i.id, i); }

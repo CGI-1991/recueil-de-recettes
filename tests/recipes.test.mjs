@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
-import { validateBundle, importPlan } from '../server/validation.mjs';
+import { validateBundle, importPlan } from '../shared/validation.mjs';
 import { shoppingLines, amountText, bestMatch, matchContext, factorFor } from '../shared/recipes.mjs';
 
 const directory = new URL('../recipes/',import.meta.url);
