@@ -1,0 +1,46 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Brique de recettes portable, version 1",
+  "type":"object","additionalProperties":false,
+  "required":["schema_version","kind","ingredients","recipes"],
+  "properties":{
+    "schema_version":{"const":1},"kind":{"const":"recipe_bundle"},
+    "ingredients":{"type":"array","items":{"$ref":"#/$defs/ingredient"}},
+    "recipes":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/recipe"}}
+  },
+  "$defs":{
+    "id":{"type":"string","pattern":"^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "text":{"oneOf":[{"type":"string","minLength":1},{"type":"object","required":["fr"],"minProperties":1,"additionalProperties":{"type":"string","minLength":1}}]},
+    "ingredient":{
+      "type":"object","additionalProperties":false,"required":["id","label","kind"],
+      "properties":{"id":{"$ref":"#/$defs/id"},"label":{"$ref":"#/$defs/text"},"aliases":{"type":"array","items":{"type":"string"},"uniqueItems":true},"kind":{"enum":["solid","powder","liquid","butter","egg","fruit"]}}
+    },
+    "amount":{
+      "type":"object","additionalProperties":false,"required":["ingredient_id","quantity","unit","role"],
+      "properties":{
+        "ingredient_id":{"$ref":"#/$defs/id"},"quantity":{"type":["number","null"],"exclusiveMinimum":0},"unit":{"enum":["g","ml","piece","pinch","taste"]},"role":{"enum":["main","pantry"]},
+        "condition":{"type":"string"},"quantity_basis":{"enum":["net","gross","drained","cooked"]},
+        "prep":{"type":"object","additionalProperties":false,"required":["unit","divisor","basis"],"properties":{"unit":{"type":"string","minLength":1},"divisor":{"type":"number","exclusiveMinimum":0},"basis":{"type":"string","minLength":1}}}
+      }
+    },
+    "use":{"type":"object","additionalProperties":false,"required":["ingredient_id"],"properties":{"ingredient_id":{"$ref":"#/$defs/id"},"fraction":{"type":"number","exclusiveMinimum":0,"maximum":1},"reference":{"type":"boolean"}}},
+    "step":{
+      "type":"object","additionalProperties":false,"required":["id","title","ingredients","equipment","instructions","cue"],
+      "properties":{"id":{"$ref":"#/$defs/id"},"title":{"$ref":"#/$defs/text"},"duration_minutes":{"type":"number","exclusiveMinimum":0},"parallel_with":{"type":"array","items":{"$ref":"#/$defs/id"}},"ingredients":{"type":"array","items":{"$ref":"#/$defs/use"}},"equipment":{"type":"array","items":{"$ref":"#/$defs/text"}},"instructions":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/text"}},"cue":{"$ref":"#/$defs/text"},"note":{"$ref":"#/$defs/text"}}
+    },
+    "method":{
+      "type":"object","additionalProperties":false,"required":["id","label","duration_minutes","ingredients","steps"],
+      "properties":{"id":{"enum":["standard","quick"]},"label":{"$ref":"#/$defs/text"},"duration_minutes":{"type":"number","exclusiveMinimum":0},"active_minutes":{"type":"number","exclusiveMinimum":0},"rest_minutes":{"type":"number","minimum":0},"ingredients":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/amount"}},"steps":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/step"}},"note":{"$ref":"#/$defs/text"},"anchor_scaling":{"type":"object","additionalProperties":false,"required":["ingredient_id","quantity","unit"],"properties":{"ingredient_id":{"$ref":"#/$defs/id"},"quantity":{"type":"number","exclusiveMinimum":0},"unit":{"enum":["g","ml","piece"]}}}}
+    },
+    "variant":{"type":"object","additionalProperties":false,"required":["id","label","methods"],"properties":{"id":{"$ref":"#/$defs/id"},"label":{"$ref":"#/$defs/text"},"methods":{"type":"array","minItems":1,"maxItems":2,"items":{"$ref":"#/$defs/method"}}}},
+    "recipe":{
+      "type":"object","additionalProperties":false,"required":["id","revision","title","category","summary","servings","variants"],
+      "properties":{
+        "id":{"$ref":"#/$defs/id"},"revision":{"type":"integer","minimum":1},"previous_revision":{"type":"integer","minimum":0},"title":{"$ref":"#/$defs/text"},"summary":{"$ref":"#/$defs/text"},"category":{"enum":["savory","baking","drink"]},"tags":{"type":"array","items":{"type":"string"},"uniqueItems":true},
+        "servings":{"type":"object","additionalProperties":false,"required":["base","unit","choices"],"properties":{"base":{"type":"number","exclusiveMinimum":0},"unit":{"enum":["person","piece","glass","batch"]},"choices":{"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"number","exclusiveMinimum":0}}}},
+        "sources":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["label"],"properties":{"label":{"type":"string"},"url":{"type":"string","pattern":"^https?://"},"adaptations":{"type":"string"}}}},
+        "variants":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/variant"}}
+      }
+    }
+  }
+}

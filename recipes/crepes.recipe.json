@@ -1,0 +1,1876 @@
+{
+  "schema_version": 1,
+  "kind": "recipe_bundle",
+  "ingredients": [
+    {
+      "id": "beurre",
+      "label": "Beurre",
+      "kind": "butter"
+    },
+    {
+      "id": "biere-blonde",
+      "label": "Bière blonde peu amère",
+      "kind": "liquid"
+    },
+    {
+      "id": "boisson-soja",
+      "label": "Boisson de soja nature non sucrée",
+      "kind": "liquid"
+    },
+    {
+      "id": "compote-pommes",
+      "label": "Compote de pommes lisse sans sucre ajouté",
+      "kind": "solid"
+    },
+    {
+      "id": "farine-ble",
+      "label": "Farine de blé",
+      "kind": "powder"
+    },
+    {
+      "id": "huile-neutre",
+      "label": "Huile neutre",
+      "kind": "liquid"
+    },
+    {
+      "id": "lait-entier",
+      "label": "Lait entier",
+      "kind": "liquid"
+    },
+    {
+      "id": "oeuf",
+      "label": "Œuf",
+      "kind": "egg"
+    },
+    {
+      "id": "sel",
+      "label": "Sel fin",
+      "kind": "powder"
+    },
+    {
+      "id": "sucre-blanc",
+      "label": "Sucre blanc",
+      "kind": "powder"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "crepes",
+      "revision": 1,
+      "title": "Crêpes — 7 variantes",
+      "summary": "Sept pâtes pour varier les plaisirs : beurre noisette, sans beurre, à l’huile, sans œufs, à la compote, sans lait ou à la bière.",
+      "category": "baking",
+      "servings": {
+        "base": 1,
+        "unit": "batch",
+        "choices": [
+          1,
+          2
+        ]
+      },
+      "tags": [
+        "crêpes",
+        "pâte",
+        "variantes",
+        "cuillères maison"
+      ],
+      "sources": [
+        {
+          "label": "crepes_7_variantes_cuilleres_personnalisees.html — source actuelle fournie",
+          "adaptations": "Reprise des 7 variantes et des quantités principales de courses ; 5 phases par variante. Durées ramenées à des valeurs simples et totalisées par phase. Pour les variantes dont le graissage était seulement indiqué en gouttes, choix de 5 ml d’huile de poêle, repère déjà chiffré dans cette même source. Parfums facultatifs et surplus de lait de réglage exclus des ingrédients chiffrés. Le lait non spécifié est normalisé en lait entier. Les cuillères de sucre suivent un repère propre au sucre, pas l’étalon de farine."
+        },
+        {
+          "label": "Jean-François Piège — recette de référence, sans alcool",
+          "url": "https://nouvellesgastronomiques.com/la-recette-inratable-de-la-pate-a-crepes-du-chef-jean-francois-piege/"
+        },
+        {
+          "label": "Recette inspirée de Swissmilk (sans œufs), sucre ajouté",
+          "url": "https://www.swissmilk.ch/fr/recettes-idees/recettes/SM2023_W-CH_08/crepes-sans-oeufs/"
+        },
+        {
+          "label": "Variante à la compote incorporée, inspirée de Simply Wafa",
+          "url": "https://simply-wafa.com/fr/recipes/crepes-a-la-compote-de-pommes-moelleuses-et-faciles"
+        }
+      ],
+      "variants": [
+        {
+          "id": "noisette",
+          "label": "Beurre noisette",
+          "methods": [
+            {
+              "id": "standard",
+              "label": "Préparation avec repos",
+              "duration_minutes": 105,
+              "active_minutes": 45,
+              "rest_minutes": 60,
+              "ingredients": [
+                {
+                  "ingredient_id": "farine-ble",
+                  "quantity": 200,
+                  "unit": "g",
+                  "role": "main",
+                  "prep": {
+                    "unit": "grande cuillère maison",
+                    "divisor": 50,
+                    "basis": "Étalon personnel : une grande cuillère maison de farine vaut 50 g ; réservé à la farine."
+                  },
+                  "condition": "T45 ou T55"
+                },
+                {
+                  "ingredient_id": "lait-entier",
+                  "quantity": 500,
+                  "unit": "ml",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "oeuf",
+                  "quantity": 2,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "beurre",
+                  "quantity": 50,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "doux"
+                },
+                {
+                  "ingredient_id": "sucre-blanc",
+                  "quantity": 20,
+                  "unit": "g",
+                  "role": "pantry",
+                  "prep": {
+                    "unit": "c. à soupe rase",
+                    "divisor": 12.5,
+                    "basis": "Repère volumétrique du sucre blanc : 25 g pour 2 c. à soupe rases dans la fiche des cinnamon rolls ; non étalonné personnellement."
+                  }
+                },
+                {
+                  "ingredient_id": "huile-neutre",
+                  "quantity": 15,
+                  "unit": "ml",
+                  "role": "pantry",
+                  "condition": "pour la pâte et la poêle"
+                },
+                {
+                  "ingredient_id": "sel",
+                  "quantity": 1,
+                  "unit": "pinch",
+                  "role": "pantry"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "preparer",
+                  "title": "Faire le beurre noisette",
+                  "duration_minutes": 5,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oeuf",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "beurre"
+                    },
+                    {
+                      "ingredient_id": "sucre-blanc",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "huile-neutre",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Petite casserole à fond clair",
+                    "Spatule",
+                    "Bol froid",
+                    "Grande cuillère maison de farine",
+                    "Verre doseur"
+                  ],
+                  "instructions": [
+                    "Chauffe {{beurre}} de beurre à feu moyen dans une casserole à fond clair. Remue jusqu’à ce que les dépôts deviennent ambrés et sentent la noisette.",
+                    "Verse immédiatement dans un bol pour arrêter la cuisson, puis laisse tiédir. Prépare les autres ingrédients."
+                  ],
+                  "cue": "Le beurre sent la noisette ; les dépôts sont ambrés et ne sont pas noirs."
+                },
+                {
+                  "id": "melanger",
+                  "title": "Former une pâte lisse",
+                  "duration_minutes": 8,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble"
+                    },
+                    {
+                      "ingredient_id": "lait-entier"
+                    },
+                    {
+                      "ingredient_id": "oeuf"
+                    },
+                    {
+                      "ingredient_id": "beurre",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sucre-blanc"
+                    },
+                    {
+                      "ingredient_id": "huile-neutre",
+                      "fraction": 0.6666666666666666
+                    },
+                    {
+                      "ingredient_id": "sel"
+                    }
+                  ],
+                  "equipment": [
+                    "Grand saladier",
+                    "Fouet",
+                    "Verre doseur"
+                  ],
+                  "instructions": [
+                    "Mélange {{farine-ble}} de farine et {{sel}} de sel avec {{sucre-blanc}} de sucre.",
+                    "Ajoute {{oeuf}} d’œufs. Verse d’abord un cinquième des {{lait-entier}} de lait et fouette jusqu’à obtenir une pâte épaisse et lisse ; incorpore ensuite le reste progressivement.",
+                    "Ajoute {{huile-neutre}} d’huile puis le beurre noisette tiédi réservé. Mélange jusqu’à homogénéité."
+                  ],
+                  "cue": "La pâte est lisse et coule de la louche ; aucune poche de farine ne subsiste."
+                },
+                {
+                  "id": "repos",
+                  "title": "Laisser la farine s’hydrater",
+                  "duration_minutes": 60,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oeuf",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "beurre",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sucre-blanc",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Couvercle ou torchon propre",
+                    "Réfrigérateur",
+                    "Fouet"
+                  ],
+                  "instructions": [
+                    "Couvre le saladier et laisse reposer 60 min au frais.",
+                    "Remélange brièvement avant cuisson pour homogénéiser la pâte."
+                  ],
+                  "cue": "La pâte est homogène après mélange ; le repos est conservé dans toutes les variantes."
+                },
+                {
+                  "id": "cuisson",
+                  "title": "Cuire les crêpes",
+                  "duration_minutes": 30,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oeuf",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "beurre",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "huile-neutre",
+                      "fraction": 0.3333333333333333
+                    }
+                  ],
+                  "equipment": [
+                    "Poêle antiadhésive de 25 cm",
+                    "Louche",
+                    "Spatule large",
+                    "Papier absorbant"
+                  ],
+                  "instructions": [
+                    "Chauffe une poêle antiadhésive à feu moyen-vif. Répartis progressivement {{huile-neutre}} d’huile sur la poêle avec un papier absorbant au fil des crêpes.",
+                    "Verse une petite louche et fais tourner immédiatement la poêle pour étaler une couche fine.",
+                    "Laisse cuire 60 secondes, jusqu’à ce que les bords sèchent et se décollent. Retourne avec une spatule large, puis cuis la seconde face 25 secondes. Répète pour toute la pâte."
+                  ],
+                  "cue": "Les bords se décollent, la surface est prise et les deux faces sont dorées."
+                },
+                {
+                  "id": "service",
+                  "title": "Empiler et garder les crêpes souples",
+                  "duration_minutes": 2,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oeuf",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "beurre",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Assiette",
+                    "Torchon propre"
+                  ],
+                  "instructions": [
+                    "Empile les crêpes au fur et à mesure et couvre-les pour conserver leur souplesse. Sers avec la garniture choisie."
+                  ],
+                  "cue": "Les crêpes se plient sans casser ; aucune garniture n’est comptée dans la pâte."
+                }
+              ],
+              "note": "Un lot donne 12 à 14 crêpes selon le diamètre et la quantité de pâte. Les durées concernent un lot ; deux lots demandent davantage de cuisson. Les parfums facultatifs et le liquide de réglage supplémentaire de la source ne sont pas inclus dans les quantités de base."
+            }
+          ]
+        },
+        {
+          "id": "sansbeurre",
+          "label": "Sans beurre",
+          "methods": [
+            {
+              "id": "standard",
+              "label": "Préparation avec repos",
+              "duration_minutes": 102,
+              "active_minutes": 42,
+              "rest_minutes": 60,
+              "ingredients": [
+                {
+                  "ingredient_id": "farine-ble",
+                  "quantity": 200,
+                  "unit": "g",
+                  "role": "main",
+                  "prep": {
+                    "unit": "grande cuillère maison",
+                    "divisor": 50,
+                    "basis": "Étalon personnel : une grande cuillère maison de farine vaut 50 g ; réservé à la farine."
+                  },
+                  "condition": "T45 ou T55"
+                },
+                {
+                  "ingredient_id": "lait-entier",
+                  "quantity": 500,
+                  "unit": "ml",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "oeuf",
+                  "quantity": 2,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "sucre-blanc",
+                  "quantity": 20,
+                  "unit": "g",
+                  "role": "pantry",
+                  "prep": {
+                    "unit": "c. à soupe rase",
+                    "divisor": 12.5,
+                    "basis": "Repère volumétrique du sucre blanc : 25 g pour 2 c. à soupe rases dans la fiche des cinnamon rolls ; non étalonné personnellement."
+                  }
+                },
+                {
+                  "ingredient_id": "huile-neutre",
+                  "quantity": 5,
+                  "unit": "ml",
+                  "role": "pantry",
+                  "condition": "uniquement pour graisser la poêle"
+                },
+                {
+                  "ingredient_id": "sel",
+                  "quantity": 1,
+                  "unit": "pinch",
+                  "role": "pantry"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "preparer",
+                  "title": "Préparer les ingrédients",
+                  "duration_minutes": 3,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oeuf",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sucre-blanc",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "huile-neutre",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Saladier",
+                    "Fouet",
+                    "Grande cuillère maison de farine",
+                    "Verre doseur"
+                  ],
+                  "instructions": [
+                    "Prépare farine, lait, œufs, sucre et sel. Toute l’huile est réservée à la poêle ; la pâte ne reçoit aucune matière grasse ajoutée."
+                  ],
+                  "cue": "Tous les ingrédients sont prêts ; la farine se mesure avec la grande cuillère maison."
+                },
+                {
+                  "id": "melanger",
+                  "title": "Former une pâte lisse",
+                  "duration_minutes": 7,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble"
+                    },
+                    {
+                      "ingredient_id": "lait-entier"
+                    },
+                    {
+                      "ingredient_id": "oeuf"
+                    },
+                    {
+                      "ingredient_id": "sucre-blanc"
+                    },
+                    {
+                      "ingredient_id": "sel"
+                    }
+                  ],
+                  "equipment": [
+                    "Grand saladier",
+                    "Fouet",
+                    "Verre doseur"
+                  ],
+                  "instructions": [
+                    "Mélange {{farine-ble}} de farine et {{sel}} de sel avec {{sucre-blanc}} de sucre.",
+                    "Ajoute {{oeuf}} d’œufs. Verse d’abord un cinquième des {{lait-entier}} de lait et fouette jusqu’à obtenir une pâte épaisse et lisse ; incorpore ensuite le reste progressivement."
+                  ],
+                  "cue": "La pâte est lisse et coule de la louche ; aucune poche de farine ne subsiste."
+                },
+                {
+                  "id": "repos",
+                  "title": "Laisser la farine s’hydrater",
+                  "duration_minutes": 60,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oeuf",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sucre-blanc",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Couvercle ou torchon propre",
+                    "Réfrigérateur",
+                    "Fouet"
+                  ],
+                  "instructions": [
+                    "Couvre le saladier et laisse reposer 60 min au frais.",
+                    "Remélange brièvement avant cuisson pour homogénéiser la pâte."
+                  ],
+                  "cue": "La pâte est homogène après mélange ; le repos est conservé dans toutes les variantes."
+                },
+                {
+                  "id": "cuisson",
+                  "title": "Cuire les crêpes",
+                  "duration_minutes": 30,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oeuf",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "huile-neutre",
+                      "fraction": 1.0
+                    }
+                  ],
+                  "equipment": [
+                    "Poêle antiadhésive de 25 cm",
+                    "Louche",
+                    "Spatule large",
+                    "Papier absorbant"
+                  ],
+                  "instructions": [
+                    "Chauffe une poêle antiadhésive à feu moyen-vif. Répartis progressivement {{huile-neutre}} d’huile sur la poêle avec un papier absorbant au fil des crêpes.",
+                    "Verse une petite louche et fais tourner immédiatement la poêle pour étaler une couche fine.",
+                    "Laisse cuire 75 secondes, jusqu’à ce que les bords sèchent et se décollent. Retourne avec une spatule large, puis cuis la seconde face 25 secondes. Répète pour toute la pâte."
+                  ],
+                  "cue": "Les bords se décollent, la surface est prise et les deux faces sont dorées."
+                },
+                {
+                  "id": "service",
+                  "title": "Empiler et garder les crêpes souples",
+                  "duration_minutes": 2,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oeuf",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Assiette",
+                    "Torchon propre"
+                  ],
+                  "instructions": [
+                    "Empile les crêpes au fur et à mesure et couvre-les pour conserver leur souplesse. Sers avec la garniture choisie."
+                  ],
+                  "cue": "Les crêpes se plient sans casser ; aucune garniture n’est comptée dans la pâte."
+                }
+              ],
+              "note": "Un lot donne 12 à 14 crêpes selon le diamètre et la quantité de pâte. Les durées concernent un lot ; deux lots demandent davantage de cuisson. Les parfums facultatifs et le liquide de réglage supplémentaire de la source ne sont pas inclus dans les quantités de base. Cette variante conserve le lait et les œufs."
+            }
+          ]
+        },
+        {
+          "id": "huile",
+          "label": "À l’huile",
+          "methods": [
+            {
+              "id": "standard",
+              "label": "Préparation avec repos",
+              "duration_minutes": 102,
+              "active_minutes": 42,
+              "rest_minutes": 60,
+              "ingredients": [
+                {
+                  "ingredient_id": "farine-ble",
+                  "quantity": 200,
+                  "unit": "g",
+                  "role": "main",
+                  "prep": {
+                    "unit": "grande cuillère maison",
+                    "divisor": 50,
+                    "basis": "Étalon personnel : une grande cuillère maison de farine vaut 50 g ; réservé à la farine."
+                  },
+                  "condition": "T45 ou T55"
+                },
+                {
+                  "ingredient_id": "lait-entier",
+                  "quantity": 500,
+                  "unit": "ml",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "oeuf",
+                  "quantity": 2,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "sucre-blanc",
+                  "quantity": 20,
+                  "unit": "g",
+                  "role": "pantry",
+                  "prep": {
+                    "unit": "c. à soupe rase",
+                    "divisor": 12.5,
+                    "basis": "Repère volumétrique du sucre blanc : 25 g pour 2 c. à soupe rases dans la fiche des cinnamon rolls ; non étalonné personnellement."
+                  }
+                },
+                {
+                  "ingredient_id": "huile-neutre",
+                  "quantity": 35,
+                  "unit": "ml",
+                  "role": "pantry",
+                  "condition": "pour la pâte et la poêle"
+                },
+                {
+                  "ingredient_id": "sel",
+                  "quantity": 1,
+                  "unit": "pinch",
+                  "role": "pantry"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "preparer",
+                  "title": "Préparer les ingrédients",
+                  "duration_minutes": 3,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oeuf",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sucre-blanc",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "huile-neutre",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Saladier",
+                    "Fouet",
+                    "Grande cuillère maison de farine",
+                    "Verre doseur"
+                  ],
+                  "instructions": [
+                    "Prépare les ingrédients. Choisis une huile neutre de tournesol ou de colza raffiné."
+                  ],
+                  "cue": "Tous les ingrédients sont prêts ; la farine se mesure avec la grande cuillère maison."
+                },
+                {
+                  "id": "melanger",
+                  "title": "Former une pâte lisse",
+                  "duration_minutes": 7,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble"
+                    },
+                    {
+                      "ingredient_id": "lait-entier"
+                    },
+                    {
+                      "ingredient_id": "oeuf"
+                    },
+                    {
+                      "ingredient_id": "sucre-blanc"
+                    },
+                    {
+                      "ingredient_id": "huile-neutre",
+                      "fraction": 0.8571428571428571
+                    },
+                    {
+                      "ingredient_id": "sel"
+                    }
+                  ],
+                  "equipment": [
+                    "Grand saladier",
+                    "Fouet",
+                    "Verre doseur"
+                  ],
+                  "instructions": [
+                    "Mélange {{farine-ble}} de farine et {{sel}} de sel avec {{sucre-blanc}} de sucre.",
+                    "Ajoute {{oeuf}} d’œufs. Verse d’abord un cinquième des {{lait-entier}} de lait et fouette jusqu’à obtenir une pâte épaisse et lisse ; incorpore ensuite le reste progressivement.",
+                    "Incorpore {{huile-neutre}} d’huile en dernier et mélange jusqu’à homogénéité."
+                  ],
+                  "cue": "La pâte est lisse et coule de la louche ; aucune poche de farine ne subsiste."
+                },
+                {
+                  "id": "repos",
+                  "title": "Laisser la farine s’hydrater",
+                  "duration_minutes": 60,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oeuf",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sucre-blanc",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Couvercle ou torchon propre",
+                    "Réfrigérateur",
+                    "Fouet"
+                  ],
+                  "instructions": [
+                    "Couvre le saladier et laisse reposer 60 min au frais.",
+                    "Remélange brièvement avant cuisson pour homogénéiser la pâte."
+                  ],
+                  "cue": "La pâte est homogène après mélange ; le repos est conservé dans toutes les variantes."
+                },
+                {
+                  "id": "cuisson",
+                  "title": "Cuire les crêpes",
+                  "duration_minutes": 30,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oeuf",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "huile-neutre",
+                      "fraction": 0.14285714285714285
+                    }
+                  ],
+                  "equipment": [
+                    "Poêle antiadhésive de 25 cm",
+                    "Louche",
+                    "Spatule large",
+                    "Papier absorbant"
+                  ],
+                  "instructions": [
+                    "Chauffe une poêle antiadhésive à feu moyen-vif. Répartis progressivement {{huile-neutre}} d’huile sur la poêle avec un papier absorbant au fil des crêpes.",
+                    "Verse une petite louche et fais tourner immédiatement la poêle pour étaler une couche fine.",
+                    "Laisse cuire 60 secondes, jusqu’à ce que les bords sèchent et se décollent. Retourne avec une spatule large, puis cuis la seconde face 25 secondes. Répète pour toute la pâte."
+                  ],
+                  "cue": "Les bords se décollent, la surface est prise et les deux faces sont dorées."
+                },
+                {
+                  "id": "service",
+                  "title": "Empiler et garder les crêpes souples",
+                  "duration_minutes": 2,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oeuf",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Assiette",
+                    "Torchon propre"
+                  ],
+                  "instructions": [
+                    "Empile les crêpes au fur et à mesure et couvre-les pour conserver leur souplesse. Sers avec la garniture choisie."
+                  ],
+                  "cue": "Les crêpes se plient sans casser ; aucune garniture n’est comptée dans la pâte."
+                }
+              ],
+              "note": "Un lot donne 12 à 14 crêpes selon le diamètre et la quantité de pâte. Les durées concernent un lot ; deux lots demandent davantage de cuisson. Les parfums facultatifs et le liquide de réglage supplémentaire de la source ne sont pas inclus dans les quantités de base."
+            }
+          ]
+        },
+        {
+          "id": "sansoeufs",
+          "label": "Sans œufs",
+          "methods": [
+            {
+              "id": "standard",
+              "label": "Préparation avec repos",
+              "duration_minutes": 89,
+              "active_minutes": 44,
+              "rest_minutes": 45,
+              "ingredients": [
+                {
+                  "ingredient_id": "farine-ble",
+                  "quantity": 250,
+                  "unit": "g",
+                  "role": "main",
+                  "prep": {
+                    "unit": "grande cuillère maison",
+                    "divisor": 50,
+                    "basis": "Étalon personnel : une grande cuillère maison de farine vaut 50 g ; réservé à la farine."
+                  },
+                  "condition": "T45 ou T55"
+                },
+                {
+                  "ingredient_id": "lait-entier",
+                  "quantity": 500,
+                  "unit": "ml",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "beurre",
+                  "quantity": 50,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "doux"
+                },
+                {
+                  "ingredient_id": "sucre-blanc",
+                  "quantity": 15,
+                  "unit": "g",
+                  "role": "pantry",
+                  "prep": {
+                    "unit": "c. à soupe rase",
+                    "divisor": 12.5,
+                    "basis": "Repère volumétrique du sucre blanc : 25 g pour 2 c. à soupe rases dans la fiche des cinnamon rolls ; non étalonné personnellement."
+                  }
+                },
+                {
+                  "ingredient_id": "huile-neutre",
+                  "quantity": 5,
+                  "unit": "ml",
+                  "role": "pantry",
+                  "condition": "uniquement pour graisser la poêle"
+                },
+                {
+                  "ingredient_id": "sel",
+                  "quantity": 1,
+                  "unit": "pinch",
+                  "role": "pantry"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "preparer",
+                  "title": "Faire fondre le beurre et préparer les ingrédients",
+                  "duration_minutes": 4,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "beurre"
+                    },
+                    {
+                      "ingredient_id": "sucre-blanc",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "huile-neutre",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Petite casserole",
+                    "Saladier",
+                    "Grande cuillère maison de farine",
+                    "Verre doseur"
+                  ],
+                  "instructions": [
+                    "Fais fondre {{beurre}} de beurre à feu doux puis laisse tiédir. Prépare les ingrédients de la pâte."
+                  ],
+                  "cue": "Le beurre est fondu et tiède."
+                },
+                {
+                  "id": "melanger",
+                  "title": "Former une pâte lisse",
+                  "duration_minutes": 8,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble"
+                    },
+                    {
+                      "ingredient_id": "lait-entier"
+                    },
+                    {
+                      "ingredient_id": "beurre",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sucre-blanc"
+                    },
+                    {
+                      "ingredient_id": "sel"
+                    }
+                  ],
+                  "equipment": [
+                    "Grand saladier",
+                    "Fouet",
+                    "Verre doseur"
+                  ],
+                  "instructions": [
+                    "Mélange {{farine-ble}} de farine et {{sel}} de sel avec {{sucre-blanc}} de sucre.",
+                    "Verse d’abord trois dixièmes des {{lait-entier}} de lait pour former une pâte épaisse et lisse. Ajoute progressivement le reste du lait puis le beurre fondu réservé."
+                  ],
+                  "cue": "La pâte est lisse et coule de la louche ; aucune poche de farine ne subsiste."
+                },
+                {
+                  "id": "repos",
+                  "title": "Laisser la farine s’hydrater",
+                  "duration_minutes": 45,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "beurre",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sucre-blanc",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Couvercle ou torchon propre",
+                    "Réfrigérateur",
+                    "Fouet"
+                  ],
+                  "instructions": [
+                    "Couvre le saladier et laisse reposer 45 min au frais.",
+                    "Remélange brièvement avant cuisson pour homogénéiser la pâte."
+                  ],
+                  "cue": "La pâte est homogène après mélange ; le repos est conservé dans toutes les variantes."
+                },
+                {
+                  "id": "cuisson",
+                  "title": "Cuire les crêpes",
+                  "duration_minutes": 30,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "beurre",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "huile-neutre",
+                      "fraction": 1.0
+                    }
+                  ],
+                  "equipment": [
+                    "Poêle antiadhésive de 25 cm",
+                    "Louche",
+                    "Spatule large",
+                    "Papier absorbant"
+                  ],
+                  "instructions": [
+                    "Chauffe une poêle antiadhésive à feu moyen. Répartis progressivement {{huile-neutre}} d’huile sur la poêle avec un papier absorbant au fil des crêpes.",
+                    "Verse une petite louche et fais tourner immédiatement la poêle pour étaler une couche fine.",
+                    "Laisse cuire 90 secondes, jusqu’à ce que les bords sèchent et se décollent. Retourne avec une spatule large, puis cuis la seconde face 30 secondes. Répète pour toute la pâte."
+                  ],
+                  "cue": "Les bords se décollent, la surface est prise et les deux faces sont dorées."
+                },
+                {
+                  "id": "service",
+                  "title": "Empiler et garder les crêpes souples",
+                  "duration_minutes": 2,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "beurre",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Assiette",
+                    "Torchon propre"
+                  ],
+                  "instructions": [
+                    "Empile les crêpes au fur et à mesure et couvre-les pour conserver leur souplesse. Sers avec la garniture choisie."
+                  ],
+                  "cue": "Les crêpes se plient sans casser ; aucune garniture n’est comptée dans la pâte."
+                }
+              ],
+              "note": "Un lot donne 10 à 12 crêpes selon le diamètre et la quantité de pâte. Les durées concernent un lot ; deux lots demandent davantage de cuisson. Les parfums facultatifs et le liquide de réglage supplémentaire de la source ne sont pas inclus dans les quantités de base. Cette variante conserve le lait et le beurre."
+            }
+          ]
+        },
+        {
+          "id": "compote",
+          "label": "À la compote",
+          "methods": [
+            {
+              "id": "standard",
+              "label": "Préparation avec repos",
+              "duration_minutes": 83,
+              "active_minutes": 53,
+              "rest_minutes": 30,
+              "ingredients": [
+                {
+                  "ingredient_id": "farine-ble",
+                  "quantity": 300,
+                  "unit": "g",
+                  "role": "main",
+                  "prep": {
+                    "unit": "grande cuillère maison",
+                    "divisor": 50,
+                    "basis": "Étalon personnel : une grande cuillère maison de farine vaut 50 g ; réservé à la farine."
+                  },
+                  "condition": "T45 ou T55"
+                },
+                {
+                  "ingredient_id": "lait-entier",
+                  "quantity": 500,
+                  "unit": "ml",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "oeuf",
+                  "quantity": 3,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "compote-pommes",
+                  "quantity": 150,
+                  "unit": "g",
+                  "role": "main",
+                  "prep": {
+                    "unit": "ml",
+                    "divisor": 1,
+                    "basis": "Repère de la fiche actuelle : 150 ml de compote pour 150 g aux courses ; volume indicatif dépendant du produit."
+                  },
+                  "condition": "lisse et sans sucre ajouté"
+                },
+                {
+                  "ingredient_id": "huile-neutre",
+                  "quantity": 20,
+                  "unit": "ml",
+                  "role": "pantry",
+                  "condition": "pour la pâte et la poêle"
+                },
+                {
+                  "ingredient_id": "sel",
+                  "quantity": 1,
+                  "unit": "pinch",
+                  "role": "pantry"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "preparer",
+                  "title": "Préparer les ingrédients",
+                  "duration_minutes": 3,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oeuf",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "compote-pommes",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "huile-neutre",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Saladier",
+                    "Fouet",
+                    "Grande cuillère maison de farine",
+                    "Verre doseur"
+                  ],
+                  "instructions": [
+                    "Choisis une compote lisse sans morceaux et sans sucre ajouté. Remue-la pour l’assouplir ; elle sera incorporée à la pâte."
+                  ],
+                  "cue": "Tous les ingrédients sont prêts ; la farine se mesure avec la grande cuillère maison."
+                },
+                {
+                  "id": "melanger",
+                  "title": "Former une pâte lisse",
+                  "duration_minutes": 8,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble"
+                    },
+                    {
+                      "ingredient_id": "lait-entier"
+                    },
+                    {
+                      "ingredient_id": "oeuf"
+                    },
+                    {
+                      "ingredient_id": "compote-pommes"
+                    },
+                    {
+                      "ingredient_id": "huile-neutre",
+                      "fraction": 0.75
+                    },
+                    {
+                      "ingredient_id": "sel"
+                    }
+                  ],
+                  "equipment": [
+                    "Grand saladier",
+                    "Fouet",
+                    "Verre doseur"
+                  ],
+                  "instructions": [
+                    "Mélange {{farine-ble}} de farine et {{sel}} de sel.",
+                    "Incorpore {{oeuf}} d’œufs puis {{compote-pommes}} de compote. Verse progressivement {{lait-entier}} de lait en fouettant, puis {{huile-neutre}} d’huile."
+                  ],
+                  "cue": "La pâte est lisse et coule de la louche ; aucune poche de farine ne subsiste."
+                },
+                {
+                  "id": "repos",
+                  "title": "Laisser la farine s’hydrater",
+                  "duration_minutes": 30,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oeuf",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "compote-pommes",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Couvercle ou torchon propre",
+                    "Réfrigérateur",
+                    "Fouet"
+                  ],
+                  "instructions": [
+                    "Couvre le saladier et laisse reposer 30 min au frais.",
+                    "Remélange brièvement avant cuisson pour homogénéiser la pâte."
+                  ],
+                  "cue": "La pâte est homogène après mélange ; le repos est conservé dans toutes les variantes."
+                },
+                {
+                  "id": "cuisson",
+                  "title": "Cuire les crêpes",
+                  "duration_minutes": 40,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oeuf",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "compote-pommes",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "huile-neutre",
+                      "fraction": 0.25
+                    }
+                  ],
+                  "equipment": [
+                    "Poêle antiadhésive de 25 cm",
+                    "Louche",
+                    "Spatule large",
+                    "Papier absorbant"
+                  ],
+                  "instructions": [
+                    "Chauffe une poêle antiadhésive à feu moyen. Répartis progressivement {{huile-neutre}} d’huile sur la poêle avec un papier absorbant au fil des crêpes.",
+                    "Verse une petite louche et fais tourner immédiatement la poêle pour étaler une couche fine.",
+                    "Laisse cuire 90 secondes, jusqu’à ce que les bords sèchent et se décollent. Retourne avec une spatule large, puis cuis la seconde face 30 secondes. Répète pour toute la pâte.",
+                    "Réduis le feu si la surface brunit avant que la pâte soit prise : la pomme accélère la coloration."
+                  ],
+                  "cue": "Les bords se décollent, la surface est prise et les deux faces sont dorées."
+                },
+                {
+                  "id": "service",
+                  "title": "Empiler et garder les crêpes souples",
+                  "duration_minutes": 2,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oeuf",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "compote-pommes",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Assiette",
+                    "Torchon propre"
+                  ],
+                  "instructions": [
+                    "Empile les crêpes au fur et à mesure et couvre-les pour conserver leur souplesse. Sers avec la garniture choisie."
+                  ],
+                  "cue": "Les crêpes se plient sans casser ; aucune garniture n’est comptée dans la pâte."
+                }
+              ],
+              "note": "Un lot donne 14 à 16 crêpes selon le diamètre et la quantité de pâte. Les durées concernent un lot ; deux lots demandent davantage de cuisson. Les parfums facultatifs et le liquide de réglage supplémentaire de la source ne sont pas inclus dans les quantités de base. La compote apporte le goût et le moelleux ; les œufs sont conservés."
+            }
+          ]
+        },
+        {
+          "id": "sanslait",
+          "label": "Sans lait",
+          "methods": [
+            {
+              "id": "standard",
+              "label": "Préparation avec repos",
+              "duration_minutes": 87,
+              "active_minutes": 42,
+              "rest_minutes": 45,
+              "ingredients": [
+                {
+                  "ingredient_id": "farine-ble",
+                  "quantity": 200,
+                  "unit": "g",
+                  "role": "main",
+                  "prep": {
+                    "unit": "grande cuillère maison",
+                    "divisor": 50,
+                    "basis": "Étalon personnel : une grande cuillère maison de farine vaut 50 g ; réservé à la farine."
+                  },
+                  "condition": "T45 ou T55"
+                },
+                {
+                  "ingredient_id": "boisson-soja",
+                  "quantity": 500,
+                  "unit": "ml",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "oeuf",
+                  "quantity": 2,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "sucre-blanc",
+                  "quantity": 20,
+                  "unit": "g",
+                  "role": "pantry",
+                  "prep": {
+                    "unit": "c. à soupe rase",
+                    "divisor": 12.5,
+                    "basis": "Repère volumétrique du sucre blanc : 25 g pour 2 c. à soupe rases dans la fiche des cinnamon rolls ; non étalonné personnellement."
+                  }
+                },
+                {
+                  "ingredient_id": "huile-neutre",
+                  "quantity": 30,
+                  "unit": "ml",
+                  "role": "pantry",
+                  "condition": "pour la pâte et la poêle"
+                },
+                {
+                  "ingredient_id": "sel",
+                  "quantity": 1,
+                  "unit": "pinch",
+                  "role": "pantry"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "preparer",
+                  "title": "Préparer les ingrédients",
+                  "duration_minutes": 3,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "boisson-soja",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oeuf",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sucre-blanc",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "huile-neutre",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Saladier",
+                    "Fouet",
+                    "Grande cuillère maison de farine",
+                    "Verre doseur"
+                  ],
+                  "instructions": [
+                    "Choisis une boisson de soja nature non sucrée. Cette variante contient des œufs et ne contient ni lait ni beurre."
+                  ],
+                  "cue": "Tous les ingrédients sont prêts ; la farine se mesure avec la grande cuillère maison."
+                },
+                {
+                  "id": "melanger",
+                  "title": "Former une pâte lisse",
+                  "duration_minutes": 7,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble"
+                    },
+                    {
+                      "ingredient_id": "boisson-soja"
+                    },
+                    {
+                      "ingredient_id": "oeuf"
+                    },
+                    {
+                      "ingredient_id": "sucre-blanc"
+                    },
+                    {
+                      "ingredient_id": "huile-neutre",
+                      "fraction": 0.8333333333333334
+                    },
+                    {
+                      "ingredient_id": "sel"
+                    }
+                  ],
+                  "equipment": [
+                    "Grand saladier",
+                    "Fouet",
+                    "Verre doseur"
+                  ],
+                  "instructions": [
+                    "Mélange {{farine-ble}} de farine et {{sel}} de sel avec {{sucre-blanc}} de sucre.",
+                    "Ajoute {{oeuf}} d’œufs. Verse d’abord un cinquième des {{boisson-soja}} de boisson de soja et fouette jusqu’à obtenir une pâte épaisse et lisse ; incorpore ensuite le reste progressivement.",
+                    "Incorpore {{huile-neutre}} d’huile en dernier et mélange jusqu’à homogénéité."
+                  ],
+                  "cue": "La pâte est lisse et coule de la louche ; aucune poche de farine ne subsiste."
+                },
+                {
+                  "id": "repos",
+                  "title": "Laisser la farine s’hydrater",
+                  "duration_minutes": 45,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "boisson-soja",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oeuf",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sucre-blanc",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Couvercle ou torchon propre",
+                    "Réfrigérateur",
+                    "Fouet"
+                  ],
+                  "instructions": [
+                    "Couvre le saladier et laisse reposer 45 min au frais.",
+                    "Remélange brièvement avant cuisson pour homogénéiser la pâte."
+                  ],
+                  "cue": "La pâte est homogène après mélange ; le repos est conservé dans toutes les variantes."
+                },
+                {
+                  "id": "cuisson",
+                  "title": "Cuire les crêpes",
+                  "duration_minutes": 30,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "boisson-soja",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oeuf",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "huile-neutre",
+                      "fraction": 0.16666666666666666
+                    }
+                  ],
+                  "equipment": [
+                    "Poêle antiadhésive de 25 cm",
+                    "Louche",
+                    "Spatule large",
+                    "Papier absorbant"
+                  ],
+                  "instructions": [
+                    "Chauffe une poêle antiadhésive à feu moyen-vif. Répartis progressivement {{huile-neutre}} d’huile sur la poêle avec un papier absorbant au fil des crêpes.",
+                    "Verse une petite louche et fais tourner immédiatement la poêle pour étaler une couche fine.",
+                    "Laisse cuire 70 secondes, jusqu’à ce que les bords sèchent et se décollent. Retourne avec une spatule large, puis cuis la seconde face 25 secondes. Répète pour toute la pâte."
+                  ],
+                  "cue": "Les bords se décollent, la surface est prise et les deux faces sont dorées."
+                },
+                {
+                  "id": "service",
+                  "title": "Empiler et garder les crêpes souples",
+                  "duration_minutes": 2,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "boisson-soja",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oeuf",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Assiette",
+                    "Torchon propre"
+                  ],
+                  "instructions": [
+                    "Empile les crêpes au fur et à mesure et couvre-les pour conserver leur souplesse. Sers avec la garniture choisie."
+                  ],
+                  "cue": "Les crêpes se plient sans casser ; aucune garniture n’est comptée dans la pâte."
+                }
+              ],
+              "note": "Un lot donne 12 à 14 crêpes selon le diamètre et la quantité de pâte. Les durées concernent un lot ; deux lots demandent davantage de cuisson. Les parfums facultatifs et le liquide de réglage supplémentaire de la source ne sont pas inclus dans les quantités de base. Cette variante conserve les œufs."
+            }
+          ]
+        },
+        {
+          "id": "biere",
+          "label": "À la bière",
+          "methods": [
+            {
+              "id": "standard",
+              "label": "Préparation avec repos",
+              "duration_minutes": 89,
+              "active_minutes": 44,
+              "rest_minutes": 45,
+              "ingredients": [
+                {
+                  "ingredient_id": "farine-ble",
+                  "quantity": 200,
+                  "unit": "g",
+                  "role": "main",
+                  "prep": {
+                    "unit": "grande cuillère maison",
+                    "divisor": 50,
+                    "basis": "Étalon personnel : une grande cuillère maison de farine vaut 50 g ; réservé à la farine."
+                  },
+                  "condition": "T45 ou T55"
+                },
+                {
+                  "ingredient_id": "lait-entier",
+                  "quantity": 350,
+                  "unit": "ml",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "oeuf",
+                  "quantity": 2,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "beurre",
+                  "quantity": 30,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "doux"
+                },
+                {
+                  "ingredient_id": "sucre-blanc",
+                  "quantity": 15,
+                  "unit": "g",
+                  "role": "pantry",
+                  "prep": {
+                    "unit": "c. à soupe rase",
+                    "divisor": 12.5,
+                    "basis": "Repère volumétrique du sucre blanc : 25 g pour 2 c. à soupe rases dans la fiche des cinnamon rolls ; non étalonné personnellement."
+                  }
+                },
+                {
+                  "ingredient_id": "biere-blonde",
+                  "quantity": 150,
+                  "unit": "ml",
+                  "role": "main",
+                  "condition": "blonde peu amère"
+                },
+                {
+                  "ingredient_id": "huile-neutre",
+                  "quantity": 5,
+                  "unit": "ml",
+                  "role": "pantry",
+                  "condition": "uniquement pour graisser la poêle"
+                },
+                {
+                  "ingredient_id": "sel",
+                  "quantity": 1,
+                  "unit": "pinch",
+                  "role": "pantry"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "preparer",
+                  "title": "Faire fondre le beurre et préparer les ingrédients",
+                  "duration_minutes": 4,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oeuf",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "beurre"
+                    },
+                    {
+                      "ingredient_id": "sucre-blanc",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "biere-blonde",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "huile-neutre",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Petite casserole",
+                    "Saladier",
+                    "Grande cuillère maison de farine",
+                    "Verre doseur"
+                  ],
+                  "instructions": [
+                    "Fais fondre {{beurre}} de beurre à feu doux puis laisse tiédir. Prépare les ingrédients de la pâte."
+                  ],
+                  "cue": "Le beurre est fondu et tiède."
+                },
+                {
+                  "id": "melanger",
+                  "title": "Former une pâte lisse",
+                  "duration_minutes": 8,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble"
+                    },
+                    {
+                      "ingredient_id": "lait-entier"
+                    },
+                    {
+                      "ingredient_id": "oeuf"
+                    },
+                    {
+                      "ingredient_id": "beurre",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sucre-blanc"
+                    },
+                    {
+                      "ingredient_id": "biere-blonde"
+                    },
+                    {
+                      "ingredient_id": "sel"
+                    }
+                  ],
+                  "equipment": [
+                    "Grand saladier",
+                    "Fouet",
+                    "Verre doseur"
+                  ],
+                  "instructions": [
+                    "Mélange {{farine-ble}} de farine et {{sel}} de sel avec {{sucre-blanc}} de sucre.",
+                    "Ajoute {{oeuf}} d’œufs, puis verse progressivement {{lait-entier}} de lait. Incorpore le beurre tiède réservé.",
+                    "Ajoute doucement {{biere-blonde}} de bière en dernier et mélange sans fouetter excessivement."
+                  ],
+                  "cue": "La pâte est lisse et coule de la louche ; aucune poche de farine ne subsiste."
+                },
+                {
+                  "id": "repos",
+                  "title": "Laisser la farine s’hydrater",
+                  "duration_minutes": 45,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oeuf",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "beurre",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sucre-blanc",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "biere-blonde",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Couvercle ou torchon propre",
+                    "Réfrigérateur",
+                    "Fouet"
+                  ],
+                  "instructions": [
+                    "Couvre le saladier et laisse reposer 45 min au frais.",
+                    "Remue doucement avant cuisson ; il est normal qu’une partie des bulles ait disparu."
+                  ],
+                  "cue": "La pâte est homogène après mélange ; le repos est conservé dans toutes les variantes."
+                },
+                {
+                  "id": "cuisson",
+                  "title": "Cuire les crêpes",
+                  "duration_minutes": 30,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oeuf",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "beurre",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "biere-blonde",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "huile-neutre",
+                      "fraction": 1.0
+                    }
+                  ],
+                  "equipment": [
+                    "Poêle antiadhésive de 25 cm",
+                    "Louche",
+                    "Spatule large",
+                    "Papier absorbant"
+                  ],
+                  "instructions": [
+                    "Chauffe une poêle antiadhésive à feu moyen-vif. Répartis progressivement {{huile-neutre}} d’huile sur la poêle avec un papier absorbant au fil des crêpes.",
+                    "Verse une petite louche et fais tourner immédiatement la poêle pour étaler une couche fine.",
+                    "Laisse cuire 60 secondes, jusqu’à ce que les bords sèchent et se décollent. Retourne avec une spatule large, puis cuis la seconde face 25 secondes. Répète pour toute la pâte."
+                  ],
+                  "cue": "Les bords se décollent, la surface est prise et les deux faces sont dorées."
+                },
+                {
+                  "id": "service",
+                  "title": "Empiler et garder les crêpes souples",
+                  "duration_minutes": 2,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oeuf",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "beurre",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "biere-blonde",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Assiette",
+                    "Torchon propre"
+                  ],
+                  "instructions": [
+                    "Empile les crêpes au fur et à mesure et couvre-les pour conserver leur souplesse. Sers avec la garniture choisie."
+                  ],
+                  "cue": "Les crêpes se plient sans casser ; aucune garniture n’est comptée dans la pâte."
+                }
+              ],
+              "note": "Un lot donne 12 à 14 crêpes selon le diamètre et la quantité de pâte. Les durées concernent un lot ; deux lots demandent davantage de cuisson. Les parfums facultatifs et le liquide de réglage supplémentaire de la source ne sont pas inclus dans les quantités de base. La cuisson ne garantit pas la disparition de l’alcool ; une bière 0,0 % convient si nécessaire."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

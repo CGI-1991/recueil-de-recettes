@@ -1,0 +1,737 @@
+{
+  "schema_version": 1,
+  "kind": "recipe_bundle",
+  "ingredients": [
+    {
+      "id": "beurre",
+      "label": "Beurre",
+      "kind": "butter"
+    },
+    {
+      "id": "cannelle",
+      "label": "Cannelle moulue",
+      "kind": "powder"
+    },
+    {
+      "id": "cassonade",
+      "label": "Cassonade",
+      "kind": "powder"
+    },
+    {
+      "id": "farine-force",
+      "label": "Farine de force / farine à pain",
+      "kind": "powder"
+    },
+    {
+      "id": "huile-neutre",
+      "label": "Huile neutre",
+      "kind": "liquid"
+    },
+    {
+      "id": "lait-entier",
+      "label": "Lait entier",
+      "kind": "liquid"
+    },
+    {
+      "id": "levure-boulangere",
+      "label": "Levure boulangère instantanée",
+      "kind": "powder"
+    },
+    {
+      "id": "sel",
+      "label": "Sel fin",
+      "kind": "powder"
+    },
+    {
+      "id": "sucre-blanc",
+      "label": "Sucre blanc",
+      "kind": "powder"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "cinnamon-rolls",
+      "revision": 1,
+      "title": "Cinnamon rolls moelleux sans glaçage",
+      "summary": "Roulés à la cannelle avec tangzhong, deux levées et garniture de cassonade blonde. Deux variantes : sans finition ou badigeonnées de beurre après cuisson.",
+      "category": "baking",
+      "servings": {
+        "base": 8,
+        "unit": "piece",
+        "choices": [
+          4,
+          8,
+          16
+        ]
+      },
+      "tags": [
+        "cannelle",
+        "brioche",
+        "sans œufs",
+        "sans glaçage",
+        "tangzhong",
+        "cuillères maison"
+      ],
+      "sources": [
+        {
+          "label": "cinnamon_rolls_5_fiches_cuilleres_personnalisees.html — source actuelle fournie",
+          "adaptations": "Reprise du tangzhong, de la pâte, de la garniture et des 5 phases. Farine canonique conservée à 338 g : 24 + 300 + 14 ; les fractions de cuillère de la source sont recalculées avec le seul étalon personnel de 50 g pour la farine. Ancienne note au verre et à la cuillère de table supprimée. Choix de 9 g de cannelle et de durées simples au sein des indications de la source ; petite pincée de sel de garniture chiffrée conventionnellement à 0,25 g. Finition facultative de 21 g de beurre matérialisée par une seconde variante. Huile de plan de travail fixée aux 2 ml maximaux indiqués."
+        },
+        {
+          "label": "King Arthur Baking — Perfectly Pillowy Cinnamon Rolls, source citée par le HTML fourni",
+          "url": "https://www.kingarthurbaking.com/recipes/perfectly-pillowy-cinnamon-rolls-recipe"
+        }
+      ],
+      "variants": [
+        {
+          "id": "sans-finition",
+          "label": "Sans finition au beurre",
+          "methods": [
+            {
+              "id": "standard",
+              "label": "Tangzhong et deux levées",
+              "duration_minutes": 220,
+              "active_minutes": 42,
+              "rest_minutes": 165,
+              "ingredients": [
+                {
+                  "ingredient_id": "farine-force",
+                  "quantity": 338,
+                  "unit": "g",
+                  "role": "main",
+                  "prep": {
+                    "unit": "grande cuillère maison",
+                    "divisor": 50,
+                    "basis": "Étalon personnel : une grande cuillère maison de farine vaut 50 g ; réservé à la farine."
+                  }
+                },
+                {
+                  "ingredient_id": "lait-entier",
+                  "quantity": 260,
+                  "unit": "ml",
+                  "role": "main",
+                  "condition": "entier ; froid pour tempérer le tangzhong pendant le pétrissage"
+                },
+                {
+                  "ingredient_id": "sucre-blanc",
+                  "quantity": 25,
+                  "unit": "g",
+                  "role": "pantry",
+                  "prep": {
+                    "unit": "c. à soupe rase",
+                    "divisor": 12.5,
+                    "basis": "Repère volumétrique du sucre blanc : 25 g pour 2 c. à soupe rases dans la fiche des cinnamon rolls ; non étalonné personnellement."
+                  }
+                },
+                {
+                  "ingredient_id": "sel",
+                  "quantity": 6.25,
+                  "unit": "g",
+                  "role": "pantry",
+                  "prep": {
+                    "unit": "c. à café rase",
+                    "divisor": 6,
+                    "basis": "Repère volumétrique de sel fin : 6 g par c. à café rase. La minuscule pincée de garniture est chiffrée par convention à 0,25 g ; pas un étalonnage personnel."
+                  }
+                },
+                {
+                  "ingredient_id": "levure-boulangere",
+                  "quantity": 6,
+                  "unit": "g",
+                  "role": "main",
+                  "prep": {
+                    "unit": "c. à café rase",
+                    "divisor": 3,
+                    "basis": "Repère volumétrique de la source : 6 g pour 2 c. à café rases de levure instantanée ; non étalonné personnellement."
+                  }
+                },
+                {
+                  "ingredient_id": "beurre",
+                  "quantity": 71,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "doux ; mou pour la pâte, fondu pour la garniture et la finition éventuelle"
+                },
+                {
+                  "ingredient_id": "cassonade",
+                  "quantity": 107,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "blonde, tassée pour la mesure volumétrique",
+                  "prep": {
+                    "unit": "c. à soupe tassée",
+                    "divisor": 13.375,
+                    "basis": "Repère volumétrique de la source : 107 g pour 8 c. à soupe de cassonade tassée ; dépend du tassage, pas un étalon personnel."
+                  }
+                },
+                {
+                  "ingredient_id": "cannelle",
+                  "quantity": 9,
+                  "unit": "g",
+                  "role": "pantry",
+                  "prep": {
+                    "unit": "c. à café rase",
+                    "divisor": 2.5714285714285716,
+                    "basis": "Choix médian de la source : 9 g pour 3,5 c. à café de cannelle moulue ; repère volumétrique non étalonné."
+                  }
+                },
+                {
+                  "ingredient_id": "huile-neutre",
+                  "quantity": 2,
+                  "unit": "ml",
+                  "role": "pantry",
+                  "condition": "pour effleurer le plan de travail"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "tangzhong",
+                  "title": "Cuire le tangzhong",
+                  "duration_minutes": 5,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "lait-entier",
+                      "fraction": 0.4230769230769231
+                    },
+                    {
+                      "ingredient_id": "farine-force",
+                      "fraction": 0.07100591715976332
+                    }
+                  ],
+                  "equipment": [
+                    "Petite casserole",
+                    "Fouet",
+                    "Grand saladier ou bol du robot"
+                  ],
+                  "instructions": [
+                    "Fouette à froid {{lait-entier}} de lait avec {{farine-force}} de farine de force pour supprimer les grumeaux.",
+                    "Chauffe à feu moyen en remuant pendant 3 min, jusqu’à épaississement. Transfère immédiatement dans le saladier."
+                  ],
+                  "cue": "Le fouet laisse des traces dans une crème épaisse ; le mélange ne brunit pas."
+                },
+                {
+                  "id": "pate",
+                  "title": "Pétrir une pâte souple",
+                  "duration_minutes": 15,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "lait-entier",
+                      "fraction": 0.5769230769230769
+                    },
+                    {
+                      "ingredient_id": "farine-force",
+                      "fraction": 0.8875739644970414
+                    },
+                    {
+                      "ingredient_id": "sucre-blanc"
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "fraction": 0.96
+                    },
+                    {
+                      "ingredient_id": "levure-boulangere"
+                    },
+                    {
+                      "ingredient_id": "beurre",
+                      "fraction": 0.8028169014084507
+                    }
+                  ],
+                  "equipment": [
+                    "Saladier ou robot avec crochet",
+                    "Spatule",
+                    "Couvercle ou film réutilisable"
+                  ],
+                  "instructions": [
+                    "Ajoute au tangzhong {{lait-entier}} de lait froid pour le tempérer, puis {{farine-force}} de farine, {{sucre-blanc}} de sucre, {{sel}} de sel, {{levure-boulangere}} de levure instantanée et {{beurre}} de beurre mou.",
+                    "Mélange puis pétris 12 min au robot à vitesse moyenne-basse ; à la main, pétris 15 min. Forme une boule et couvre."
+                  ],
+                  "cue": "La pâte est souple, élastique et légèrement adhérente ; évite d’ajouter de la farine pour la sécher."
+                },
+                {
+                  "id": "premiere-levee",
+                  "title": "Laisser lever et préparer la garniture",
+                  "duration_minutes": 90,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "beurre",
+                      "fraction": 0.19718309859154928
+                    },
+                    {
+                      "ingredient_id": "cassonade"
+                    },
+                    {
+                      "ingredient_id": "farine-force",
+                      "fraction": 0.04142011834319527
+                    },
+                    {
+                      "ingredient_id": "cannelle"
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "fraction": 0.04
+                    },
+                    {
+                      "ingredient_id": "levure-boulangere",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Bol à garniture",
+                    "Cuillère ou fourchette",
+                    "Torchon ou couvercle",
+                    "Plaque et papier cuisson"
+                  ],
+                  "instructions": [
+                    "Laisse la pâte couverte à température ambiante pendant 90 min, jusqu’à ce qu’elle soit bien gonflée.",
+                    "Pendant la levée, fais fondre {{beurre}} de beurre. Mélange avec {{cassonade}} de cassonade blonde, {{farine-force}} de farine et {{cannelle}} de cannelle. Ajoute {{sel}} de sel, soit une minuscule pincée pour le lot de base.",
+                    "Réserve cette garniture et chemise une plaque de papier cuisson."
+                  ],
+                  "cue": "La pâte est gonflée ; la garniture ressemble à du sable humide."
+                },
+                {
+                  "id": "faconnage",
+                  "title": "Façonner puis laisser gonfler les roulés",
+                  "duration_minutes": 75,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "huile-neutre"
+                    },
+                    {
+                      "ingredient_id": "farine-force",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sucre-blanc",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "levure-boulangere",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "beurre",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "cassonade",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "cannelle",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Plan de travail",
+                    "Rouleau ou mains",
+                    "Fil dentaire sans parfum ou couteau aiguisé",
+                    "Plaque et papier cuisson",
+                    "Torchon ou film",
+                    "Four"
+                  ],
+                  "instructions": [
+                    "Effleure le plan de travail avec {{huile-neutre}} d’huile. Pour 8 pièces, étale la pâte en rectangle de 25 × 30 cm et de 1,3 cm d’épaisseur. Pour 4 pièces, fais un rectangle de 25 × 15 cm ; pour 16, travaille en deux rectangles de 25 × 30 cm.",
+                    "Répartis la garniture en laissant 1,3 cm libre sur un bord de 30 cm pour 8 pièces, ou de 15 cm pour 4 pièces. Roule depuis le bord opposé pour former le boudin, puis découpe les pièces en tronçons de 3,8 cm : 4 pour le petit lot, 8 pour le lot de base ou 16 dans les deux boudins du grand lot.",
+                    "Dispose les roulés sur la plaque, extrémités sous la pâte, en laissant 5 cm entre eux. Pour 8 pièces, utilise la disposition 3–2–3. Couvre sans serrer et laisse lever 60 min.",
+                    "Préchauffe le four à 190 °C en chaleur statique pendant les 20 dernières minutes de cette levée. Prévois une plaque par lot de 8 pièces."
+                  ],
+                  "cue": "Les roulés sont rebondis ; une empreinte légère du doigt remonte lentement."
+                },
+                {
+                  "id": "cuisson",
+                  "title": "Cuire et laisser tiédir",
+                  "duration_minutes": 35,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-force",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sucre-blanc",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "levure-boulangere",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "cassonade",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "cannelle",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "beurre",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Four",
+                    "Plaque",
+                    "Grille",
+                    "Minuteur",
+                    "Thermomètre de cuisine facultatif"
+                  ],
+                  "instructions": [
+                    "Le four a été préchauffé pendant la fin de la deuxième levée. Enfourne à 190 °C en chaleur statique pour 18 min. Contrôle la coloration dès 14 min ; prolonge seulement si le cœur n’est pas cuit.",
+                    "Attends 15 min avant dégustation. Laisse refroidir complètement avant de conserver en boîte hermétique. Le lendemain, réchauffe 8 min au four doux sous aluminium."
+                  ],
+                  "cue": "La surface est très légèrement dorée, la mie est cuite ; un thermomètre facultatif indique 88 °C à cœur."
+                }
+              ],
+              "note": "Durée pour 8 pièces avec pétrissage à la main et une fournée ; la garniture et le préchauffage se font pendant les levées. Les durées de levée restent subordonnées aux repères de pâte gonflée. Pour 16 pièces, une fournée supplémentaire est nécessaire si le four ne reçoit qu’une plaque. Aucun glaçage et aucun œuf. La farine se mesure uniquement avec la grande cuillère maison, jamais avec une cuillère de table ordinaire."
+            }
+          ]
+        },
+        {
+          "id": "finition-beurre",
+          "label": "Avec finition au beurre",
+          "methods": [
+            {
+              "id": "standard",
+              "label": "Tangzhong et deux levées",
+              "duration_minutes": 220,
+              "active_minutes": 42,
+              "rest_minutes": 165,
+              "ingredients": [
+                {
+                  "ingredient_id": "farine-force",
+                  "quantity": 338,
+                  "unit": "g",
+                  "role": "main",
+                  "prep": {
+                    "unit": "grande cuillère maison",
+                    "divisor": 50,
+                    "basis": "Étalon personnel : une grande cuillère maison de farine vaut 50 g ; réservé à la farine."
+                  }
+                },
+                {
+                  "ingredient_id": "lait-entier",
+                  "quantity": 260,
+                  "unit": "ml",
+                  "role": "main",
+                  "condition": "entier ; froid pour tempérer le tangzhong pendant le pétrissage"
+                },
+                {
+                  "ingredient_id": "sucre-blanc",
+                  "quantity": 25,
+                  "unit": "g",
+                  "role": "pantry",
+                  "prep": {
+                    "unit": "c. à soupe rase",
+                    "divisor": 12.5,
+                    "basis": "Repère volumétrique du sucre blanc : 25 g pour 2 c. à soupe rases dans la fiche des cinnamon rolls ; non étalonné personnellement."
+                  }
+                },
+                {
+                  "ingredient_id": "sel",
+                  "quantity": 6.25,
+                  "unit": "g",
+                  "role": "pantry",
+                  "prep": {
+                    "unit": "c. à café rase",
+                    "divisor": 6,
+                    "basis": "Repère volumétrique de sel fin : 6 g par c. à café rase. La minuscule pincée de garniture est chiffrée par convention à 0,25 g ; pas un étalonnage personnel."
+                  }
+                },
+                {
+                  "ingredient_id": "levure-boulangere",
+                  "quantity": 6,
+                  "unit": "g",
+                  "role": "main",
+                  "prep": {
+                    "unit": "c. à café rase",
+                    "divisor": 3,
+                    "basis": "Repère volumétrique de la source : 6 g pour 2 c. à café rases de levure instantanée ; non étalonné personnellement."
+                  }
+                },
+                {
+                  "ingredient_id": "beurre",
+                  "quantity": 92,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "doux ; mou pour la pâte, fondu pour la garniture et la finition éventuelle"
+                },
+                {
+                  "ingredient_id": "cassonade",
+                  "quantity": 107,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "blonde, tassée pour la mesure volumétrique",
+                  "prep": {
+                    "unit": "c. à soupe tassée",
+                    "divisor": 13.375,
+                    "basis": "Repère volumétrique de la source : 107 g pour 8 c. à soupe de cassonade tassée ; dépend du tassage, pas un étalon personnel."
+                  }
+                },
+                {
+                  "ingredient_id": "cannelle",
+                  "quantity": 9,
+                  "unit": "g",
+                  "role": "pantry",
+                  "prep": {
+                    "unit": "c. à café rase",
+                    "divisor": 2.5714285714285716,
+                    "basis": "Choix médian de la source : 9 g pour 3,5 c. à café de cannelle moulue ; repère volumétrique non étalonné."
+                  }
+                },
+                {
+                  "ingredient_id": "huile-neutre",
+                  "quantity": 2,
+                  "unit": "ml",
+                  "role": "pantry",
+                  "condition": "pour effleurer le plan de travail"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "tangzhong",
+                  "title": "Cuire le tangzhong",
+                  "duration_minutes": 5,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "lait-entier",
+                      "fraction": 0.4230769230769231
+                    },
+                    {
+                      "ingredient_id": "farine-force",
+                      "fraction": 0.07100591715976332
+                    }
+                  ],
+                  "equipment": [
+                    "Petite casserole",
+                    "Fouet",
+                    "Grand saladier ou bol du robot"
+                  ],
+                  "instructions": [
+                    "Fouette à froid {{lait-entier}} de lait avec {{farine-force}} de farine de force pour supprimer les grumeaux.",
+                    "Chauffe à feu moyen en remuant pendant 3 min, jusqu’à épaississement. Transfère immédiatement dans le saladier."
+                  ],
+                  "cue": "Le fouet laisse des traces dans une crème épaisse ; le mélange ne brunit pas."
+                },
+                {
+                  "id": "pate",
+                  "title": "Pétrir une pâte souple",
+                  "duration_minutes": 15,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "lait-entier",
+                      "fraction": 0.5769230769230769
+                    },
+                    {
+                      "ingredient_id": "farine-force",
+                      "fraction": 0.8875739644970414
+                    },
+                    {
+                      "ingredient_id": "sucre-blanc"
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "fraction": 0.96
+                    },
+                    {
+                      "ingredient_id": "levure-boulangere"
+                    },
+                    {
+                      "ingredient_id": "beurre",
+                      "fraction": 0.6195652173913043
+                    }
+                  ],
+                  "equipment": [
+                    "Saladier ou robot avec crochet",
+                    "Spatule",
+                    "Couvercle ou film réutilisable"
+                  ],
+                  "instructions": [
+                    "Ajoute au tangzhong {{lait-entier}} de lait froid pour le tempérer, puis {{farine-force}} de farine, {{sucre-blanc}} de sucre, {{sel}} de sel, {{levure-boulangere}} de levure instantanée et {{beurre}} de beurre mou.",
+                    "Mélange puis pétris 12 min au robot à vitesse moyenne-basse ; à la main, pétris 15 min. Forme une boule et couvre."
+                  ],
+                  "cue": "La pâte est souple, élastique et légèrement adhérente ; évite d’ajouter de la farine pour la sécher."
+                },
+                {
+                  "id": "premiere-levee",
+                  "title": "Laisser lever et préparer la garniture",
+                  "duration_minutes": 90,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "beurre",
+                      "fraction": 0.15217391304347827
+                    },
+                    {
+                      "ingredient_id": "cassonade"
+                    },
+                    {
+                      "ingredient_id": "farine-force",
+                      "fraction": 0.04142011834319527
+                    },
+                    {
+                      "ingredient_id": "cannelle"
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "fraction": 0.04
+                    },
+                    {
+                      "ingredient_id": "levure-boulangere",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Bol à garniture",
+                    "Cuillère ou fourchette",
+                    "Torchon ou couvercle",
+                    "Plaque et papier cuisson"
+                  ],
+                  "instructions": [
+                    "Laisse la pâte couverte à température ambiante pendant 90 min, jusqu’à ce qu’elle soit bien gonflée.",
+                    "Pendant la levée, fais fondre {{beurre}} de beurre. Mélange avec {{cassonade}} de cassonade blonde, {{farine-force}} de farine et {{cannelle}} de cannelle. Ajoute {{sel}} de sel, soit une minuscule pincée pour le lot de base.",
+                    "Réserve cette garniture et chemise une plaque de papier cuisson."
+                  ],
+                  "cue": "La pâte est gonflée ; la garniture ressemble à du sable humide."
+                },
+                {
+                  "id": "faconnage",
+                  "title": "Façonner puis laisser gonfler les roulés",
+                  "duration_minutes": 75,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "huile-neutre"
+                    },
+                    {
+                      "ingredient_id": "farine-force",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sucre-blanc",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "levure-boulangere",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "beurre",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "cassonade",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "cannelle",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Plan de travail",
+                    "Rouleau ou mains",
+                    "Fil dentaire sans parfum ou couteau aiguisé",
+                    "Plaque et papier cuisson",
+                    "Torchon ou film",
+                    "Four"
+                  ],
+                  "instructions": [
+                    "Effleure le plan de travail avec {{huile-neutre}} d’huile. Pour 8 pièces, étale la pâte en rectangle de 25 × 30 cm et de 1,3 cm d’épaisseur. Pour 4 pièces, fais un rectangle de 25 × 15 cm ; pour 16, travaille en deux rectangles de 25 × 30 cm.",
+                    "Répartis la garniture en laissant 1,3 cm libre sur un bord de 30 cm pour 8 pièces, ou de 15 cm pour 4 pièces. Roule depuis le bord opposé pour former le boudin, puis découpe les pièces en tronçons de 3,8 cm : 4 pour le petit lot, 8 pour le lot de base ou 16 dans les deux boudins du grand lot.",
+                    "Dispose les roulés sur la plaque, extrémités sous la pâte, en laissant 5 cm entre eux. Pour 8 pièces, utilise la disposition 3–2–3. Couvre sans serrer et laisse lever 60 min.",
+                    "Préchauffe le four à 190 °C en chaleur statique pendant les 20 dernières minutes de cette levée. Prévois une plaque par lot de 8 pièces."
+                  ],
+                  "cue": "Les roulés sont rebondis ; une empreinte légère du doigt remonte lentement."
+                },
+                {
+                  "id": "cuisson",
+                  "title": "Cuire et laisser tiédir avec finition au beurre",
+                  "duration_minutes": 35,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-force",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lait-entier",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sucre-blanc",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "levure-boulangere",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "cassonade",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "cannelle",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "beurre",
+                      "fraction": 0.22826086956521738
+                    }
+                  ],
+                  "equipment": [
+                    "Four",
+                    "Plaque",
+                    "Grille",
+                    "Minuteur",
+                    "Pinceau alimentaire",
+                    "Thermomètre de cuisine facultatif"
+                  ],
+                  "instructions": [
+                    "Le four a été préchauffé pendant la fin de la deuxième levée. Enfourne à 190 °C en chaleur statique pour 18 min. Contrôle la coloration dès 14 min ; prolonge seulement si le cœur n’est pas cuit.",
+                    "À la sortie du four, badigeonne les roulés avec {{beurre}} de beurre fondu.",
+                    "Attends 15 min avant dégustation. Laisse refroidir complètement avant de conserver en boîte hermétique. Le lendemain, réchauffe 8 min au four doux sous aluminium."
+                  ],
+                  "cue": "La surface est très légèrement dorée, la mie est cuite ; un thermomètre facultatif indique 88 °C à cœur."
+                }
+              ],
+              "note": "Durée pour 8 pièces avec pétrissage à la main et une fournée ; la garniture et le préchauffage se font pendant les levées. Les durées de levée restent subordonnées aux repères de pâte gonflée. Pour 16 pièces, une fournée supplémentaire est nécessaire si le four ne reçoit qu’une plaque. Aucun glaçage et aucun œuf. La farine se mesure uniquement avec la grande cuillère maison, jamais avec une cuillère de table ordinaire."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

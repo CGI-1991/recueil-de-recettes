@@ -1,0 +1,1338 @@
+{
+  "schema_version": 1,
+  "kind": "recipe_bundle",
+  "ingredients": [
+    {
+      "id": "gnocchis",
+      "label": "Gnocchis frais de pomme de terre",
+      "kind": "solid"
+    },
+    {
+      "id": "gnocchis-a-poeler",
+      "label": "Gnocchis à poêler",
+      "kind": "solid"
+    },
+    {
+      "id": "potiron",
+      "label": "Potiron",
+      "kind": "solid"
+    },
+    {
+      "id": "saucisse-italienne",
+      "label": "Chair de saucisse italienne",
+      "kind": "solid"
+    },
+    {
+      "id": "echalote",
+      "label": "Échalote",
+      "kind": "solid"
+    },
+    {
+      "id": "ail",
+      "label": "Ail",
+      "kind": "solid"
+    },
+    {
+      "id": "bouillon-legumes",
+      "label": "Bouillon de légumes peu salé",
+      "kind": "liquid"
+    },
+    {
+      "id": "creme-liquide",
+      "label": "Crème entière liquide",
+      "kind": "liquid"
+    },
+    {
+      "id": "parmesan",
+      "label": "Parmesan",
+      "kind": "powder"
+    },
+    {
+      "id": "huile-olive",
+      "label": "Huile d’olive",
+      "kind": "liquid"
+    },
+    {
+      "id": "beurre",
+      "label": "Beurre",
+      "kind": "butter"
+    },
+    {
+      "id": "sauge-fraiche",
+      "label": "Sauge fraîche (feuilles)",
+      "kind": "solid"
+    },
+    {
+      "id": "romarin-frais",
+      "label": "Romarin frais (brins)",
+      "kind": "solid"
+    },
+    {
+      "id": "citron",
+      "label": "Citron non traité",
+      "kind": "fruit"
+    },
+    {
+      "id": "vin-blanc",
+      "label": "Vin blanc sec",
+      "kind": "liquid"
+    },
+    {
+      "id": "sel",
+      "label": "Sel fin",
+      "kind": "powder"
+    },
+    {
+      "id": "poivre",
+      "label": "Poivre",
+      "kind": "powder"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "gnocchis-potiron-parmesan-saucisse",
+      "revision": 1,
+      "title": "Gnocchis dorés, potiron, parmesan et saucisse italienne",
+      "category": "savory",
+      "summary": "Crème de potiron, saucisse bien saisie, sauge croustillante et citron.",
+      "tags": [
+        "potiron",
+        "gourmand",
+        "recevoir"
+      ],
+      "servings": {
+        "base": 3,
+        "unit": "person",
+        "choices": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8,
+          12
+        ]
+      },
+      "sources": [
+        {
+          "label": "Carte photographiée et recette maison du recueil",
+          "adaptations": "Linguines remplacées par des gnocchis ; méthodes classique et rapide ; conversion du parmesan propre à la fiche."
+        }
+      ],
+      "variants": [
+        {
+          "id": "base",
+          "label": "Avec crème",
+          "methods": [
+            {
+              "id": "standard",
+              "label": "Classique",
+              "duration_minutes": 60,
+              "ingredients": [
+                {
+                  "ingredient_id": "gnocchis",
+                  "quantity": 600,
+                  "unit": "g",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "potiron",
+                  "quantity": 600,
+                  "unit": "g",
+                  "role": "main",
+                  "quantity_basis": "net",
+                  "condition": "épluché et épépiné"
+                },
+                {
+                  "ingredient_id": "saucisse-italienne",
+                  "quantity": 300,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "crue, sans boyau"
+                },
+                {
+                  "ingredient_id": "echalote",
+                  "quantity": 1,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "ail",
+                  "quantity": 2,
+                  "unit": "piece",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "bouillon-legumes",
+                  "quantity": 150,
+                  "unit": "ml",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "parmesan",
+                  "quantity": 60,
+                  "unit": "g",
+                  "role": "main",
+                  "prep": {
+                    "unit": "c. à soupe rase",
+                    "divisor": 5,
+                    "basis": "repère volumétrique pour parmesan finement râpé, dépend de la râpe ; pas un étalon personnel"
+                  }
+                },
+                {
+                  "ingredient_id": "huile-olive",
+                  "quantity": 30,
+                  "unit": "ml",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "beurre",
+                  "quantity": 15,
+                  "unit": "g",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "sauge-fraiche",
+                  "quantity": 12,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "romarin-frais",
+                  "quantity": 1,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "citron",
+                  "quantity": 0.25,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "vin-blanc",
+                  "quantity": 60,
+                  "unit": "ml",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "sel",
+                  "quantity": null,
+                  "unit": "taste",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "poivre",
+                  "quantity": null,
+                  "unit": "taste",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "creme-liquide",
+                  "quantity": 75,
+                  "unit": "ml",
+                  "role": "main"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "potiron",
+                  "title": "Rôtir le potiron",
+                  "duration_minutes": 40,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "potiron"
+                    },
+                    {
+                      "ingredient_id": "echalote"
+                    },
+                    {
+                      "ingredient_id": "ail"
+                    },
+                    {
+                      "ingredient_id": "huile-olive",
+                      "fraction": 0.5
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "fraction": 0.5
+                    }
+                  ],
+                  "equipment": [
+                    "Four et plaque",
+                    "Couteau et planche"
+                  ],
+                  "instructions": [
+                    "Préchauffe à 200 °C, chaleur tournante. Coupe {{potiron}} de potiron en dés de 2 cm ; coupe l’échalote et écrase l’ail en chemise.",
+                    "Mélange avec {{huile-olive}} d’huile et sale légèrement. Étale sur la plaque et cuis 30 min. Retire ensuite les peaux d’ail.",
+                    "Pendant cette cuisson, prépare la sauge et la saucisse dans une deuxième poêle."
+                  ],
+                  "cue": "Les dés doivent s’écraser sans résistance ; prolonge si nécessaire."
+                },
+                {
+                  "id": "saucisse",
+                  "title": "Sauge croustillante et saucisse dorée",
+                  "duration_minutes": 12,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "sauge-fraiche"
+                    },
+                    {
+                      "ingredient_id": "huile-olive",
+                      "fraction": 0.5
+                    },
+                    {
+                      "ingredient_id": "saucisse-italienne"
+                    },
+                    {
+                      "ingredient_id": "romarin-frais"
+                    },
+                    {
+                      "ingredient_id": "vin-blanc"
+                    }
+                  ],
+                  "equipment": [
+                    "Deuxième poêle",
+                    "Pince, bol et papier absorbant"
+                  ],
+                  "instructions": [
+                    "Sèche la sauge. Chauffe {{huile-olive}} d’huile à feu moyen ; fais croustiller les feuilles pendant 20 secondes, en plusieurs fois. Réserve les feuilles sur papier et garde l’huile dans un bol.",
+                    "Saisis {{saucisse-italienne}} de chair en morceaux à feu moyen-vif. Laisse dorer 3 min sans remuer, retourne et poursuis 5 min. Ajoute le romarin pendant la dernière minute.",
+                    "Retire un excès de graisse si nécessaire. Déglace avec {{vin-blanc}} de vin blanc ou d’eau, gratte les sucs et réduis presque à sec. Retire le romarin et réserve la viande."
+                  ],
+                  "cue": "La viande est dorée et cuite à cœur ; la sauge reste verte.",
+                  "parallel_with": [
+                    "potiron"
+                  ]
+                },
+                {
+                  "id": "gnocchis",
+                  "title": "Mixer la crème et dorer les gnocchis",
+                  "duration_minutes": 15,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "gnocchis"
+                    },
+                    {
+                      "ingredient_id": "beurre"
+                    },
+                    {
+                      "ingredient_id": "huile-olive",
+                      "fraction": 0.5,
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "potiron",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "echalote",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "ail",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "bouillon-legumes",
+                      "fraction": 0.5
+                    },
+                    {
+                      "ingredient_id": "creme-liquide"
+                    }
+                  ],
+                  "equipment": [
+                    "Mixeur et récipient haut",
+                    "Casserole",
+                    "Grande sauteuse",
+                    "Casserole d’eau et écumoire"
+                  ],
+                  "instructions": [
+                    "Mixe les légumes rôtis avec {{bouillon-legumes}} de bouillon et {{creme-liquide}} de crème.",
+                    "Garde la crème de potiron chaude à feu doux. Ajoute les deux tiers de la viande et ses sucs ; réserve le reste pour le dessus.",
+                    "Poche {{gnocchis}} de gnocchis selon leur paquet. Égoutte soigneusement, puis fais dorer à la poêle avec l’huile de sauge réservée et {{beurre}} de beurre.",
+                    "Prévois deux fournées pour cette quantité si la poêle est trop pleine. Réserve la première sur un plat chaud sans couvrir."
+                  ],
+                  "cue": "La crème est lisse et souple ; les gnocchis ont une croûte dorée."
+                },
+                {
+                  "id": "parmesan",
+                  "title": "Finir la sauce au parmesan",
+                  "duration_minutes": 3,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "parmesan",
+                      "fraction": 0.75
+                    },
+                    {
+                      "ingredient_id": "bouillon-legumes",
+                      "fraction": 0.5
+                    },
+                    {
+                      "ingredient_id": "citron",
+                      "fraction": 0.5
+                    },
+                    {
+                      "ingredient_id": "poivre"
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "fraction": 0.5
+                    }
+                  ],
+                  "equipment": [
+                    "Spatule et cuillère pour goûter"
+                  ],
+                  "instructions": [
+                    "Retire la sauce du feu et incorpore {{parmesan}} de parmesan finement râpé en plusieurs fois.",
+                    "Détends progressivement avec le bouillon réservé : il n’est pas obligatoire de tout utiliser. Ajoute un peu de jus de citron, goûte puis ajuste. Poivre et sale après dégustation."
+                  ],
+                  "cue": "La sauce s’étale lentement et ne forme pas un bloc ; ne la fais pas bouillir après le fromage."
+                },
+                {
+                  "id": "service",
+                  "title": "Dresser chaud et servir",
+                  "duration_minutes": 2,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "parmesan",
+                      "fraction": 0.25
+                    },
+                    {
+                      "ingredient_id": "citron",
+                      "fraction": 0.5
+                    },
+                    {
+                      "ingredient_id": "gnocchis",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "saucisse-italienne",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sauge-fraiche",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Assiettes creuses chaudes",
+                    "Râpe fine"
+                  ],
+                  "instructions": [
+                    "Répartis la crème dans les assiettes, puis les gnocchis et la viande réservée.",
+                    "Ajoute les feuilles de sauge, {{parmesan}} de parmesan et un peu de zeste de citron. Sers immédiatement."
+                  ],
+                  "cue": "La sauge et la surface des gnocchis restent croustillantes."
+                }
+              ],
+              "note": "La sauce et la viande peuvent être préparées à l’avance, refroidies rapidement puis réchauffées à cœur. Dorer les gnocchis avant le service."
+            },
+            {
+              "id": "quick",
+              "label": "Moins de temps",
+              "duration_minutes": 35,
+              "ingredients": [
+                {
+                  "ingredient_id": "gnocchis-a-poeler",
+                  "quantity": 600,
+                  "unit": "g",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "potiron",
+                  "quantity": 600,
+                  "unit": "g",
+                  "role": "main",
+                  "quantity_basis": "net",
+                  "condition": "épluché et épépiné"
+                },
+                {
+                  "ingredient_id": "saucisse-italienne",
+                  "quantity": 300,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "crue, sans boyau"
+                },
+                {
+                  "ingredient_id": "echalote",
+                  "quantity": 1,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "ail",
+                  "quantity": 2,
+                  "unit": "piece",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "bouillon-legumes",
+                  "quantity": 150,
+                  "unit": "ml",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "parmesan",
+                  "quantity": 60,
+                  "unit": "g",
+                  "role": "main",
+                  "prep": {
+                    "unit": "c. à soupe rase",
+                    "divisor": 5,
+                    "basis": "repère volumétrique pour parmesan finement râpé, dépend de la râpe ; pas un étalon personnel"
+                  }
+                },
+                {
+                  "ingredient_id": "huile-olive",
+                  "quantity": 30,
+                  "unit": "ml",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "beurre",
+                  "quantity": 15,
+                  "unit": "g",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "sauge-fraiche",
+                  "quantity": 12,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "romarin-frais",
+                  "quantity": 1,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "citron",
+                  "quantity": 0.25,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "vin-blanc",
+                  "quantity": 60,
+                  "unit": "ml",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "sel",
+                  "quantity": null,
+                  "unit": "taste",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "poivre",
+                  "quantity": null,
+                  "unit": "taste",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "creme-liquide",
+                  "quantity": 75,
+                  "unit": "ml",
+                  "role": "main"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "potiron",
+                  "title": "Cuire le potiron à couvert",
+                  "duration_minutes": 20,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "potiron"
+                    },
+                    {
+                      "ingredient_id": "echalote"
+                    },
+                    {
+                      "ingredient_id": "ail"
+                    },
+                    {
+                      "ingredient_id": "huile-olive",
+                      "fraction": 0.5
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "fraction": 0.5
+                    },
+                    {
+                      "ingredient_id": "bouillon-legumes",
+                      "fraction": 0.6666666666666666
+                    }
+                  ],
+                  "equipment": [
+                    "Grande sauteuse et couvercle",
+                    "Couteau et planche"
+                  ],
+                  "instructions": [
+                    "Coupe {{potiron}} de potiron en dés de 1 cm. Émince l’échalote et hache l’ail. Fais revenir dans {{huile-olive}} d’huile pendant 3 min.",
+                    "Ajoute {{bouillon-legumes}} de bouillon, couvre et cuis 12 min. Remue une fois et ajoute un peu d’eau si le fond sèche.",
+                    "Pendant cette cuisson, prépare la sauge et la saucisse dans une deuxième poêle."
+                  ],
+                  "cue": "Les dés doivent s’écraser sans résistance ; prolonge si nécessaire."
+                },
+                {
+                  "id": "saucisse",
+                  "title": "Sauge croustillante et saucisse dorée",
+                  "duration_minutes": 12,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "sauge-fraiche"
+                    },
+                    {
+                      "ingredient_id": "huile-olive",
+                      "fraction": 0.5
+                    },
+                    {
+                      "ingredient_id": "saucisse-italienne"
+                    },
+                    {
+                      "ingredient_id": "romarin-frais"
+                    },
+                    {
+                      "ingredient_id": "vin-blanc"
+                    }
+                  ],
+                  "equipment": [
+                    "Deuxième poêle",
+                    "Pince, bol et papier absorbant"
+                  ],
+                  "instructions": [
+                    "Sèche la sauge. Chauffe {{huile-olive}} d’huile à feu moyen ; fais croustiller les feuilles pendant 20 secondes, en plusieurs fois. Réserve les feuilles sur papier et garde l’huile dans un bol.",
+                    "Saisis {{saucisse-italienne}} de chair en morceaux à feu moyen-vif. Laisse dorer 3 min sans remuer, retourne et poursuis 5 min. Ajoute le romarin pendant la dernière minute.",
+                    "Retire un excès de graisse si nécessaire. Déglace avec {{vin-blanc}} de vin blanc ou d’eau, gratte les sucs et réduis presque à sec. Retire le romarin et réserve la viande."
+                  ],
+                  "cue": "La viande est dorée et cuite à cœur ; la sauge reste verte.",
+                  "parallel_with": [
+                    "potiron"
+                  ]
+                },
+                {
+                  "id": "gnocchis",
+                  "title": "Mixer la crème et dorer les gnocchis",
+                  "duration_minutes": 10,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "gnocchis-a-poeler"
+                    },
+                    {
+                      "ingredient_id": "beurre"
+                    },
+                    {
+                      "ingredient_id": "huile-olive",
+                      "fraction": 0.5,
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "potiron",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "echalote",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "ail",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "creme-liquide"
+                    }
+                  ],
+                  "equipment": [
+                    "Mixeur et récipient haut",
+                    "Casserole",
+                    "Grande sauteuse"
+                  ],
+                  "instructions": [
+                    "Mixe le potiron, l’ail et l’échalote avec leur jus et {{creme-liquide}} de crème.",
+                    "Garde la crème de potiron chaude à feu doux. Ajoute les deux tiers de la viande et ses sucs ; réserve le reste pour le dessus.",
+                    "Essuie la sauteuse. Ajoute l’huile de sauge réservée et {{beurre}} de beurre. Dore {{gnocchis-a-poeler}} de gnocchis à poêler, en suivant leur paquet et en travaillant en une seule couche.",
+                    "Prévois deux fournées pour cette quantité si la poêle est trop pleine. Réserve la première sur un plat chaud sans couvrir."
+                  ],
+                  "cue": "La crème est lisse et souple ; les gnocchis ont une croûte dorée."
+                },
+                {
+                  "id": "parmesan",
+                  "title": "Finir la sauce au parmesan",
+                  "duration_minutes": 3,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "parmesan",
+                      "fraction": 0.75
+                    },
+                    {
+                      "ingredient_id": "bouillon-legumes",
+                      "fraction": 0.33333333333333337
+                    },
+                    {
+                      "ingredient_id": "citron",
+                      "fraction": 0.5
+                    },
+                    {
+                      "ingredient_id": "poivre"
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "fraction": 0.5
+                    }
+                  ],
+                  "equipment": [
+                    "Spatule et cuillère pour goûter"
+                  ],
+                  "instructions": [
+                    "Retire la sauce du feu et incorpore {{parmesan}} de parmesan finement râpé en plusieurs fois.",
+                    "Détends progressivement avec le bouillon réservé : il n’est pas obligatoire de tout utiliser. Ajoute un peu de jus de citron, goûte puis ajuste. Poivre et sale après dégustation."
+                  ],
+                  "cue": "La sauce s’étale lentement et ne forme pas un bloc ; ne la fais pas bouillir après le fromage."
+                },
+                {
+                  "id": "service",
+                  "title": "Dresser chaud et servir",
+                  "duration_minutes": 2,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "parmesan",
+                      "fraction": 0.25
+                    },
+                    {
+                      "ingredient_id": "citron",
+                      "fraction": 0.5
+                    },
+                    {
+                      "ingredient_id": "gnocchis-a-poeler",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "saucisse-italienne",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sauge-fraiche",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Assiettes creuses chaudes",
+                    "Râpe fine"
+                  ],
+                  "instructions": [
+                    "Répartis la crème dans les assiettes, puis les gnocchis et la viande réservée.",
+                    "Ajoute les feuilles de sauge, {{parmesan}} de parmesan et un peu de zeste de citron. Sers immédiatement."
+                  ],
+                  "cue": "La sauge et la surface des gnocchis restent croustillantes."
+                }
+              ],
+              "note": "Deux cuissons en parallèle. Le potiron est moins rôti ; les sucs de la saucisse et la finition conservent le relief."
+            }
+          ]
+        },
+        {
+          "id": "sans-creme",
+          "label": "Sans crème",
+          "methods": [
+            {
+              "id": "standard",
+              "label": "Classique",
+              "duration_minutes": 60,
+              "ingredients": [
+                {
+                  "ingredient_id": "gnocchis",
+                  "quantity": 600,
+                  "unit": "g",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "potiron",
+                  "quantity": 600,
+                  "unit": "g",
+                  "role": "main",
+                  "quantity_basis": "net",
+                  "condition": "épluché et épépiné"
+                },
+                {
+                  "ingredient_id": "saucisse-italienne",
+                  "quantity": 300,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "crue, sans boyau"
+                },
+                {
+                  "ingredient_id": "echalote",
+                  "quantity": 1,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "ail",
+                  "quantity": 2,
+                  "unit": "piece",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "bouillon-legumes",
+                  "quantity": 225,
+                  "unit": "ml",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "parmesan",
+                  "quantity": 60,
+                  "unit": "g",
+                  "role": "main",
+                  "prep": {
+                    "unit": "c. à soupe rase",
+                    "divisor": 5,
+                    "basis": "repère volumétrique pour parmesan finement râpé, dépend de la râpe ; pas un étalon personnel"
+                  }
+                },
+                {
+                  "ingredient_id": "huile-olive",
+                  "quantity": 30,
+                  "unit": "ml",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "beurre",
+                  "quantity": 15,
+                  "unit": "g",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "sauge-fraiche",
+                  "quantity": 12,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "romarin-frais",
+                  "quantity": 1,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "citron",
+                  "quantity": 0.25,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "vin-blanc",
+                  "quantity": 60,
+                  "unit": "ml",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "sel",
+                  "quantity": null,
+                  "unit": "taste",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "poivre",
+                  "quantity": null,
+                  "unit": "taste",
+                  "role": "pantry"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "potiron",
+                  "title": "Rôtir le potiron",
+                  "duration_minutes": 40,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "potiron"
+                    },
+                    {
+                      "ingredient_id": "echalote"
+                    },
+                    {
+                      "ingredient_id": "ail"
+                    },
+                    {
+                      "ingredient_id": "huile-olive",
+                      "fraction": 0.5
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "fraction": 0.5
+                    }
+                  ],
+                  "equipment": [
+                    "Four et plaque",
+                    "Couteau et planche"
+                  ],
+                  "instructions": [
+                    "Préchauffe à 200 °C, chaleur tournante. Coupe {{potiron}} de potiron en dés de 2 cm ; coupe l’échalote et écrase l’ail en chemise.",
+                    "Mélange avec {{huile-olive}} d’huile et sale légèrement. Étale sur la plaque et cuis 30 min. Retire ensuite les peaux d’ail.",
+                    "Pendant cette cuisson, prépare la sauge et la saucisse dans une deuxième poêle."
+                  ],
+                  "cue": "Les dés doivent s’écraser sans résistance ; prolonge si nécessaire."
+                },
+                {
+                  "id": "saucisse",
+                  "title": "Sauge croustillante et saucisse dorée",
+                  "duration_minutes": 12,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "sauge-fraiche"
+                    },
+                    {
+                      "ingredient_id": "huile-olive",
+                      "fraction": 0.5
+                    },
+                    {
+                      "ingredient_id": "saucisse-italienne"
+                    },
+                    {
+                      "ingredient_id": "romarin-frais"
+                    },
+                    {
+                      "ingredient_id": "vin-blanc"
+                    }
+                  ],
+                  "equipment": [
+                    "Deuxième poêle",
+                    "Pince, bol et papier absorbant"
+                  ],
+                  "instructions": [
+                    "Sèche la sauge. Chauffe {{huile-olive}} d’huile à feu moyen ; fais croustiller les feuilles pendant 20 secondes, en plusieurs fois. Réserve les feuilles sur papier et garde l’huile dans un bol.",
+                    "Saisis {{saucisse-italienne}} de chair en morceaux à feu moyen-vif. Laisse dorer 3 min sans remuer, retourne et poursuis 5 min. Ajoute le romarin pendant la dernière minute.",
+                    "Retire un excès de graisse si nécessaire. Déglace avec {{vin-blanc}} de vin blanc ou d’eau, gratte les sucs et réduis presque à sec. Retire le romarin et réserve la viande."
+                  ],
+                  "cue": "La viande est dorée et cuite à cœur ; la sauge reste verte.",
+                  "parallel_with": [
+                    "potiron"
+                  ]
+                },
+                {
+                  "id": "gnocchis",
+                  "title": "Mixer la crème et dorer les gnocchis",
+                  "duration_minutes": 15,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "gnocchis"
+                    },
+                    {
+                      "ingredient_id": "beurre"
+                    },
+                    {
+                      "ingredient_id": "huile-olive",
+                      "fraction": 0.5,
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "potiron",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "echalote",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "ail",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "bouillon-legumes",
+                      "fraction": 0.3333333333333333
+                    }
+                  ],
+                  "equipment": [
+                    "Mixeur et récipient haut",
+                    "Casserole",
+                    "Grande sauteuse",
+                    "Casserole d’eau et écumoire"
+                  ],
+                  "instructions": [
+                    "Mixe les légumes rôtis avec {{bouillon-legumes}} de bouillon.",
+                    "Garde la crème de potiron chaude à feu doux. Ajoute les deux tiers de la viande et ses sucs ; réserve le reste pour le dessus.",
+                    "Poche {{gnocchis}} de gnocchis selon leur paquet. Égoutte soigneusement, puis fais dorer à la poêle avec l’huile de sauge réservée et {{beurre}} de beurre.",
+                    "Prévois deux fournées pour cette quantité si la poêle est trop pleine. Réserve la première sur un plat chaud sans couvrir."
+                  ],
+                  "cue": "La crème est lisse et souple ; les gnocchis ont une croûte dorée."
+                },
+                {
+                  "id": "parmesan",
+                  "title": "Finir la sauce au parmesan",
+                  "duration_minutes": 3,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "parmesan",
+                      "fraction": 0.75
+                    },
+                    {
+                      "ingredient_id": "bouillon-legumes",
+                      "fraction": 0.6666666666666667
+                    },
+                    {
+                      "ingredient_id": "citron",
+                      "fraction": 0.5
+                    },
+                    {
+                      "ingredient_id": "poivre"
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "fraction": 0.5
+                    }
+                  ],
+                  "equipment": [
+                    "Spatule et cuillère pour goûter"
+                  ],
+                  "instructions": [
+                    "Retire la sauce du feu et incorpore {{parmesan}} de parmesan finement râpé en plusieurs fois.",
+                    "Détends progressivement avec le bouillon réservé : il n’est pas obligatoire de tout utiliser. Ajoute un peu de jus de citron, goûte puis ajuste. Poivre et sale après dégustation."
+                  ],
+                  "cue": "La sauce s’étale lentement et ne forme pas un bloc ; ne la fais pas bouillir après le fromage."
+                },
+                {
+                  "id": "service",
+                  "title": "Dresser chaud et servir",
+                  "duration_minutes": 2,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "parmesan",
+                      "fraction": 0.25
+                    },
+                    {
+                      "ingredient_id": "citron",
+                      "fraction": 0.5
+                    },
+                    {
+                      "ingredient_id": "gnocchis",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "saucisse-italienne",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sauge-fraiche",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Assiettes creuses chaudes",
+                    "Râpe fine"
+                  ],
+                  "instructions": [
+                    "Répartis la crème dans les assiettes, puis les gnocchis et la viande réservée.",
+                    "Ajoute les feuilles de sauge, {{parmesan}} de parmesan et un peu de zeste de citron. Sers immédiatement."
+                  ],
+                  "cue": "La sauge et la surface des gnocchis restent croustillantes."
+                }
+              ],
+              "note": "La sauce et la viande peuvent être préparées à l’avance, refroidies rapidement puis réchauffées à cœur. Dorer les gnocchis avant le service."
+            },
+            {
+              "id": "quick",
+              "label": "Moins de temps",
+              "duration_minutes": 35,
+              "ingredients": [
+                {
+                  "ingredient_id": "gnocchis-a-poeler",
+                  "quantity": 600,
+                  "unit": "g",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "potiron",
+                  "quantity": 600,
+                  "unit": "g",
+                  "role": "main",
+                  "quantity_basis": "net",
+                  "condition": "épluché et épépiné"
+                },
+                {
+                  "ingredient_id": "saucisse-italienne",
+                  "quantity": 300,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "crue, sans boyau"
+                },
+                {
+                  "ingredient_id": "echalote",
+                  "quantity": 1,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "ail",
+                  "quantity": 2,
+                  "unit": "piece",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "bouillon-legumes",
+                  "quantity": 225,
+                  "unit": "ml",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "parmesan",
+                  "quantity": 60,
+                  "unit": "g",
+                  "role": "main",
+                  "prep": {
+                    "unit": "c. à soupe rase",
+                    "divisor": 5,
+                    "basis": "repère volumétrique pour parmesan finement râpé, dépend de la râpe ; pas un étalon personnel"
+                  }
+                },
+                {
+                  "ingredient_id": "huile-olive",
+                  "quantity": 30,
+                  "unit": "ml",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "beurre",
+                  "quantity": 15,
+                  "unit": "g",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "sauge-fraiche",
+                  "quantity": 12,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "romarin-frais",
+                  "quantity": 1,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "citron",
+                  "quantity": 0.25,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "vin-blanc",
+                  "quantity": 60,
+                  "unit": "ml",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "sel",
+                  "quantity": null,
+                  "unit": "taste",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "poivre",
+                  "quantity": null,
+                  "unit": "taste",
+                  "role": "pantry"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "potiron",
+                  "title": "Cuire le potiron à couvert",
+                  "duration_minutes": 20,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "potiron"
+                    },
+                    {
+                      "ingredient_id": "echalote"
+                    },
+                    {
+                      "ingredient_id": "ail"
+                    },
+                    {
+                      "ingredient_id": "huile-olive",
+                      "fraction": 0.5
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "fraction": 0.5
+                    },
+                    {
+                      "ingredient_id": "bouillon-legumes",
+                      "fraction": 0.4444444444444444
+                    }
+                  ],
+                  "equipment": [
+                    "Grande sauteuse et couvercle",
+                    "Couteau et planche"
+                  ],
+                  "instructions": [
+                    "Coupe {{potiron}} de potiron en dés de 1 cm. Émince l’échalote et hache l’ail. Fais revenir dans {{huile-olive}} d’huile pendant 3 min.",
+                    "Ajoute {{bouillon-legumes}} de bouillon, couvre et cuis 12 min. Remue une fois et ajoute un peu d’eau si le fond sèche.",
+                    "Pendant cette cuisson, prépare la sauge et la saucisse dans une deuxième poêle."
+                  ],
+                  "cue": "Les dés doivent s’écraser sans résistance ; prolonge si nécessaire."
+                },
+                {
+                  "id": "saucisse",
+                  "title": "Sauge croustillante et saucisse dorée",
+                  "duration_minutes": 12,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "sauge-fraiche"
+                    },
+                    {
+                      "ingredient_id": "huile-olive",
+                      "fraction": 0.5
+                    },
+                    {
+                      "ingredient_id": "saucisse-italienne"
+                    },
+                    {
+                      "ingredient_id": "romarin-frais"
+                    },
+                    {
+                      "ingredient_id": "vin-blanc"
+                    }
+                  ],
+                  "equipment": [
+                    "Deuxième poêle",
+                    "Pince, bol et papier absorbant"
+                  ],
+                  "instructions": [
+                    "Sèche la sauge. Chauffe {{huile-olive}} d’huile à feu moyen ; fais croustiller les feuilles pendant 20 secondes, en plusieurs fois. Réserve les feuilles sur papier et garde l’huile dans un bol.",
+                    "Saisis {{saucisse-italienne}} de chair en morceaux à feu moyen-vif. Laisse dorer 3 min sans remuer, retourne et poursuis 5 min. Ajoute le romarin pendant la dernière minute.",
+                    "Retire un excès de graisse si nécessaire. Déglace avec {{vin-blanc}} de vin blanc ou d’eau, gratte les sucs et réduis presque à sec. Retire le romarin et réserve la viande."
+                  ],
+                  "cue": "La viande est dorée et cuite à cœur ; la sauge reste verte.",
+                  "parallel_with": [
+                    "potiron"
+                  ]
+                },
+                {
+                  "id": "gnocchis",
+                  "title": "Mixer la crème et dorer les gnocchis",
+                  "duration_minutes": 10,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "gnocchis-a-poeler"
+                    },
+                    {
+                      "ingredient_id": "beurre"
+                    },
+                    {
+                      "ingredient_id": "huile-olive",
+                      "fraction": 0.5,
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "potiron",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "echalote",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "ail",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "bouillon-legumes",
+                      "fraction": 0.3333333333333333
+                    }
+                  ],
+                  "equipment": [
+                    "Mixeur et récipient haut",
+                    "Casserole",
+                    "Grande sauteuse"
+                  ],
+                  "instructions": [
+                    "Mixe le potiron, l’ail et l’échalote avec leur jus et {{bouillon-legumes}} de bouillon supplémentaire.",
+                    "Garde la crème de potiron chaude à feu doux. Ajoute les deux tiers de la viande et ses sucs ; réserve le reste pour le dessus.",
+                    "Essuie la sauteuse. Ajoute l’huile de sauge réservée et {{beurre}} de beurre. Dore {{gnocchis-a-poeler}} de gnocchis à poêler, en suivant leur paquet et en travaillant en une seule couche.",
+                    "Prévois deux fournées pour cette quantité si la poêle est trop pleine. Réserve la première sur un plat chaud sans couvrir."
+                  ],
+                  "cue": "La crème est lisse et souple ; les gnocchis ont une croûte dorée."
+                },
+                {
+                  "id": "parmesan",
+                  "title": "Finir la sauce au parmesan",
+                  "duration_minutes": 3,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "parmesan",
+                      "fraction": 0.75
+                    },
+                    {
+                      "ingredient_id": "bouillon-legumes",
+                      "fraction": 0.22222222222222232
+                    },
+                    {
+                      "ingredient_id": "citron",
+                      "fraction": 0.5
+                    },
+                    {
+                      "ingredient_id": "poivre"
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "fraction": 0.5
+                    }
+                  ],
+                  "equipment": [
+                    "Spatule et cuillère pour goûter"
+                  ],
+                  "instructions": [
+                    "Retire la sauce du feu et incorpore {{parmesan}} de parmesan finement râpé en plusieurs fois.",
+                    "Détends progressivement avec le bouillon réservé : il n’est pas obligatoire de tout utiliser. Ajoute un peu de jus de citron, goûte puis ajuste. Poivre et sale après dégustation."
+                  ],
+                  "cue": "La sauce s’étale lentement et ne forme pas un bloc ; ne la fais pas bouillir après le fromage."
+                },
+                {
+                  "id": "service",
+                  "title": "Dresser chaud et servir",
+                  "duration_minutes": 2,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "parmesan",
+                      "fraction": 0.25
+                    },
+                    {
+                      "ingredient_id": "citron",
+                      "fraction": 0.5
+                    },
+                    {
+                      "ingredient_id": "gnocchis-a-poeler",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "saucisse-italienne",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sauge-fraiche",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Assiettes creuses chaudes",
+                    "Râpe fine"
+                  ],
+                  "instructions": [
+                    "Répartis la crème dans les assiettes, puis les gnocchis et la viande réservée.",
+                    "Ajoute les feuilles de sauge, {{parmesan}} de parmesan et un peu de zeste de citron. Sers immédiatement."
+                  ],
+                  "cue": "La sauge et la surface des gnocchis restent croustillantes."
+                }
+              ],
+              "note": "Deux cuissons en parallèle. Le potiron est moins rôti ; les sucs de la saucisse et la finition conservent le relief."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

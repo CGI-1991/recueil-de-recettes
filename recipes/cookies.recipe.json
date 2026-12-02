@@ -1,0 +1,703 @@
+{
+  "schema_version": 1,
+  "kind": "recipe_bundle",
+  "ingredients": [
+    {
+      "id": "farine-ble",
+      "label": "Farine de blé",
+      "kind": "powder"
+    },
+    {
+      "id": "sucre-blanc",
+      "label": "Sucre blanc",
+      "kind": "powder"
+    },
+    {
+      "id": "cassonade",
+      "label": "Cassonade",
+      "kind": "powder"
+    },
+    {
+      "id": "oeuf",
+      "label": "Œuf",
+      "kind": "egg"
+    },
+    {
+      "id": "beurre",
+      "label": "Beurre",
+      "kind": "butter"
+    },
+    {
+      "id": "sel",
+      "label": "Sel fin",
+      "kind": "powder"
+    },
+    {
+      "id": "extrait-vanille",
+      "label": "Extrait de vanille",
+      "kind": "liquid"
+    },
+    {
+      "id": "bicarbonate-alimentaire",
+      "label": "Bicarbonate alimentaire",
+      "kind": "powder"
+    },
+    {
+      "id": "chocolat-lait",
+      "label": "Chocolat au lait",
+      "kind": "solid"
+    },
+    {
+      "id": "chocolat-mi-sucre",
+      "label": "Chocolat mi-sucré",
+      "kind": "solid"
+    },
+    {
+      "id": "chocolat-noir",
+      "label": "Chocolat noir",
+      "kind": "solid"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "cookies-tasty",
+      "revision": 1,
+      "title": "Cookies classiques Tasty",
+      "category": "baking",
+      "summary": "Cookies aux deux sucres, tendres au centre, avec chocolat noir et chocolat au lait ou mi-sucré. Un repos au frais pour un cœur moelleux et des bords dorés.",
+      "servings": {
+        "base": 12,
+        "unit": "piece",
+        "choices": [
+          6,
+          12,
+          24
+        ]
+      },
+      "tags": [
+        "cookies",
+        "chocolat",
+        "goûter",
+        "Tasty"
+      ],
+      "sources": [
+        {
+          "label": "Source fournie : cookies_tasty_5_fiches_interactives.html",
+          "adaptations": "Quantités d’achat reprises : beurre 115 g, sucre blanc 100 g, cassonade brune 165 g, farine 155 g, 1 œuf, vanille 5 ml et deux chocolats de 110 g chacun. Le bicarbonate est fixé à 2,5 g, milieu de la plage de 2 à 3 g donnée pour une demi-cuillère à café. Le sel est fixé à 5 g selon son repère volumétrique. La farine emploie uniquement la grande cuillère maison de 50 g ; les sucres conservent leurs conversions propres au fichier, décrites comme repères non étalonnés. Les chocolats en morceaux sont affichés en g conformément au contrat des solides. Les deux choix de chocolat au lait ou mi-sucré sont des variantes complètes. Cuisson simplifiée à 14 min par cycle ; chaleur tournante fixée à 170 °C. Le calcul du temps inclut deux plaques successives de six cookies et le refroidissement, avec préchauffage pendant le repos. Aucun essai culinaire réalisé."
+        },
+        {
+          "label": "The Best Chewy Chocolate Chip Cookies — Tasty",
+          "url": "https://tasty.co/recipe/the-best-chewy-chocolate-chip-cookies",
+          "adaptations": "Recette originale attribuée par le HTML fourni. Le site Tasty n’a pas pu être relu lors de cette conversion ; les proportions et les gestes retenus viennent du fichier HTML accessible."
+        },
+        {
+          "label": "Vidéo officielle Tasty citée dans le HTML",
+          "url": "https://www.youtube.com/watch?v=3vUtRRZG0xY",
+          "adaptations": "Lien d’attribution conservé depuis le HTML ; vidéo non analysée pour cette conversion."
+        }
+      ],
+      "variants": [
+        {
+          "id": "lait-noir",
+          "label": "Chocolat au lait et noir",
+          "methods": [
+            {
+              "id": "standard",
+              "label": "Classique",
+              "duration_minutes": 92,
+              "active_minutes": 24,
+              "rest_minutes": 40,
+              "ingredients": [
+                {
+                  "ingredient_id": "beurre",
+                  "quantity": 115,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "Beurre doux, fondu puis tiédi"
+                },
+                {
+                  "ingredient_id": "sucre-blanc",
+                  "quantity": 100,
+                  "unit": "g",
+                  "role": "main",
+                  "prep": {
+                    "unit": "c. à soupe rase",
+                    "divisor": 12.5,
+                    "basis": "Repère volumétrique du HTML cookies : 100 g pour 8 cuillères à soupe rases de sucre blanc ; pas un étalonnage personnel."
+                  }
+                },
+                {
+                  "ingredient_id": "cassonade",
+                  "quantity": 165,
+                  "unit": "g",
+                  "role": "main",
+                  "prep": {
+                    "unit": "c. à soupe légèrement tassée",
+                    "divisor": 12.692307692307692,
+                    "basis": "Repère volumétrique du HTML cookies : 165 g pour 13 cuillères à soupe de cassonade légèrement tassées ; remplissage variable."
+                  },
+                  "condition": "Cassonade brune légèrement humide"
+                },
+                {
+                  "ingredient_id": "oeuf",
+                  "quantity": 1,
+                  "unit": "piece",
+                  "role": "main",
+                  "condition": "Œuf entier"
+                },
+                {
+                  "ingredient_id": "extrait-vanille",
+                  "quantity": 5,
+                  "unit": "ml",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "farine-ble",
+                  "quantity": 155,
+                  "unit": "g",
+                  "role": "main",
+                  "prep": {
+                    "unit": "grande cuillère maison",
+                    "divisor": 50,
+                    "basis": "Étalon personnel : 50 g par grande cuillère maison, pour la farine uniquement."
+                  },
+                  "condition": "Farine de blé T55 ou équivalente"
+                },
+                {
+                  "ingredient_id": "bicarbonate-alimentaire",
+                  "quantity": 2.5,
+                  "unit": "g",
+                  "role": "pantry",
+                  "prep": {
+                    "unit": "c. à café rase",
+                    "divisor": 5,
+                    "basis": "Repère retenu du HTML cookies : demi-cuillère à café fixée à 2,5 g, milieu de son indication de 2 à 3 g ; pas un étalonnage."
+                  }
+                },
+                {
+                  "ingredient_id": "sel",
+                  "quantity": 5,
+                  "unit": "g",
+                  "role": "pantry",
+                  "prep": {
+                    "unit": "c. à café rase",
+                    "divisor": 5,
+                    "basis": "Repère volumétrique du HTML cookies : 1 cuillère à café de sel fin donnée pour 5 g ; valeur retenue pour le calcul, pas un étalonnage précis."
+                  }
+                },
+                {
+                  "ingredient_id": "chocolat-lait",
+                  "quantity": 110,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "Petits morceaux réguliers"
+                },
+                {
+                  "ingredient_id": "chocolat-noir",
+                  "quantity": 110,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "Petits morceaux réguliers"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "beurre-et-sucres",
+                  "title": "Fondre le beurre et mélanger les sucres",
+                  "duration_minutes": 8,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "beurre"
+                    },
+                    {
+                      "ingredient_id": "sucre-blanc"
+                    },
+                    {
+                      "ingredient_id": "cassonade"
+                    },
+                    {
+                      "ingredient_id": "sel"
+                    },
+                    {
+                      "ingredient_id": "oeuf",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "extrait-vanille",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "bicarbonate-alimentaire",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "chocolat-lait",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "chocolat-noir",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Petite casserole ou bol adapté au micro-ondes",
+                    "Grand saladier",
+                    "Fouet",
+                    "Grande cuillère maison pour la farine",
+                    "Cuillères doseuses",
+                    "Verre doseur"
+                  ],
+                  "instructions": [
+                    "Mesure les ingrédients et prépare deux plaques de cuisson. Fais fondre {{beurre}} de beurre doux à feu doux, puis laisse-le tiédir.",
+                    "Mélange {{sucre-blanc}} de sucre blanc, {{cassonade}} de cassonade brune et {{sel}} de sel. Verse le beurre tiédi et fouette jusqu’à homogénéité."
+                  ],
+                  "cue": "Le mélange est épais et homogène, sans gros amas de cassonade ; le beurre est fluide et tiède."
+                },
+                {
+                  "id": "oeuf-et-vanille",
+                  "title": "Incorporer l’œuf et la vanille",
+                  "duration_minutes": 3,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "oeuf"
+                    },
+                    {
+                      "ingredient_id": "extrait-vanille"
+                    }
+                  ],
+                  "equipment": [
+                    "Saladier",
+                    "Fouet",
+                    "Bol si un demi-œuf est nécessaire"
+                  ],
+                  "instructions": [
+                    "Ajoute {{oeuf}} et {{extrait-vanille}} de vanille. Pour une demi-recette, bats un œuf entier séparément et prélève la moitié à l’œil.",
+                    "Fouette énergiquement pour obtenir un appareil un peu plus clair et brillant."
+                  ],
+                  "cue": "L’appareil est lisse et brillant ; il retombe en rubans épais."
+                },
+                {
+                  "id": "farine",
+                  "title": "Incorporer les poudres sans insister",
+                  "duration_minutes": 5,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble"
+                    },
+                    {
+                      "ingredient_id": "bicarbonate-alimentaire"
+                    }
+                  ],
+                  "equipment": [
+                    "Saladier",
+                    "Spatule souple",
+                    "Tamis facultatif",
+                    "Cuillères doseuses"
+                  ],
+                  "instructions": [
+                    "Mélange {{farine-ble}} de farine et {{bicarbonate-alimentaire}} de bicarbonate. Tamise-les sur l’appareil si possible.",
+                    "Replie la pâte à la spatule jusqu’à disparition des traces de farine, puis arrête de mélanger."
+                  ],
+                  "cue": "La pâte est homogène et souple, sans poches de farine ; elle n’a pas été pétrie."
+                },
+                {
+                  "id": "chocolat-et-repos",
+                  "title": "Ajouter les chocolats et refroidir la pâte",
+                  "duration_minutes": 35,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "chocolat-lait"
+                    },
+                    {
+                      "ingredient_id": "chocolat-noir"
+                    }
+                  ],
+                  "equipment": [
+                    "Spatule",
+                    "Couvercle",
+                    "Réfrigérateur",
+                    "Deux plaques",
+                    "Papier cuisson",
+                    "Four"
+                  ],
+                  "instructions": [
+                    "Incorpore {{chocolat-lait}} de chocolat au lait et {{chocolat-noir}} de chocolat noir, en petits morceaux réguliers.",
+                    "Couvre et réfrigère 30 min. Pendant ce repos, chemise deux plaques et préchauffe le four à 180 °C en chaleur statique ; en chaleur tournante, utilise 170 °C."
+                  ],
+                  "cue": "Les morceaux sont répartis et la pâte froide est assez ferme pour former des boules.",
+                  "note": "Le repos au froid est conservé. Un repos plus long au réfrigérateur est possible ; il augmente le temps écoulé."
+                },
+                {
+                  "id": "cuisson",
+                  "title": "Former, cuire et raffermir",
+                  "duration_minutes": 41,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "beurre",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sucre-blanc",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "cassonade",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oeuf",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "extrait-vanille",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "bicarbonate-alimentaire",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "chocolat-lait",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "chocolat-noir",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Four",
+                    "Deux plaques et papier cuisson",
+                    "Cuillère à glace ou deux cuillères",
+                    "Minuteur",
+                    "Grille"
+                  ],
+                  "instructions": [
+                    "Pour la base, divise la pâte en 12 boules égales. À une autre quantité, adapte le nombre de boules dans la même proportion. Dispose 6 boules par plaque, avec 10 cm entre elles.",
+                    "Enfourne une plaque pendant 14 min, puis la seconde pendant 14 min. Vérifie la coloration en fin de cycle ; conserve le même repère pour les fournées supplémentaires.",
+                    "Laisse chaque plaque reposer 10 min avant de transférer délicatement les cookies sur une grille. La première plaque refroidit pendant la cuisson de la seconde ; compte les 10 min finales après le dernier cycle."
+                  ],
+                  "cue": "Les bords commencent à dorer et le centre reste souple. Les cookies se raffermissent après la sortie du four.",
+                  "note": "La phase comprend 3 min de façonnage, deux cycles de cuisson de 14 min et 10 min finales sur la plaque. Avec un seul plateau, attendre qu’il soit refroidi avant de remettre de la pâte dessus prolonge la préparation."
+                }
+              ],
+              "note": "Durée pour 12 cookies : 92 min, dont 30 min au réfrigérateur et deux cycles de cuisson de 14 min sur deux plaques alternées. Avec la même organisation : 6 cookies, 78 min ; 24 cookies, 120 min avec quatre cycles. Le temps affiché est celui des 12 cookies de base. Aucune méthode rapide ne retire le repos. Aucun essai culinaire n’a été réalisé."
+            }
+          ]
+        },
+        {
+          "id": "mi-sucre-noir",
+          "label": "Chocolat mi-sucré et noir",
+          "methods": [
+            {
+              "id": "standard",
+              "label": "Classique",
+              "duration_minutes": 92,
+              "active_minutes": 24,
+              "rest_minutes": 40,
+              "ingredients": [
+                {
+                  "ingredient_id": "beurre",
+                  "quantity": 115,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "Beurre doux, fondu puis tiédi"
+                },
+                {
+                  "ingredient_id": "sucre-blanc",
+                  "quantity": 100,
+                  "unit": "g",
+                  "role": "main",
+                  "prep": {
+                    "unit": "c. à soupe rase",
+                    "divisor": 12.5,
+                    "basis": "Repère volumétrique du HTML cookies : 100 g pour 8 cuillères à soupe rases de sucre blanc ; pas un étalonnage personnel."
+                  }
+                },
+                {
+                  "ingredient_id": "cassonade",
+                  "quantity": 165,
+                  "unit": "g",
+                  "role": "main",
+                  "prep": {
+                    "unit": "c. à soupe légèrement tassée",
+                    "divisor": 12.692307692307692,
+                    "basis": "Repère volumétrique du HTML cookies : 165 g pour 13 cuillères à soupe de cassonade légèrement tassées ; remplissage variable."
+                  },
+                  "condition": "Cassonade brune légèrement humide"
+                },
+                {
+                  "ingredient_id": "oeuf",
+                  "quantity": 1,
+                  "unit": "piece",
+                  "role": "main",
+                  "condition": "Œuf entier"
+                },
+                {
+                  "ingredient_id": "extrait-vanille",
+                  "quantity": 5,
+                  "unit": "ml",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "farine-ble",
+                  "quantity": 155,
+                  "unit": "g",
+                  "role": "main",
+                  "prep": {
+                    "unit": "grande cuillère maison",
+                    "divisor": 50,
+                    "basis": "Étalon personnel : 50 g par grande cuillère maison, pour la farine uniquement."
+                  },
+                  "condition": "Farine de blé T55 ou équivalente"
+                },
+                {
+                  "ingredient_id": "bicarbonate-alimentaire",
+                  "quantity": 2.5,
+                  "unit": "g",
+                  "role": "pantry",
+                  "prep": {
+                    "unit": "c. à café rase",
+                    "divisor": 5,
+                    "basis": "Repère retenu du HTML cookies : demi-cuillère à café fixée à 2,5 g, milieu de son indication de 2 à 3 g ; pas un étalonnage."
+                  }
+                },
+                {
+                  "ingredient_id": "sel",
+                  "quantity": 5,
+                  "unit": "g",
+                  "role": "pantry",
+                  "prep": {
+                    "unit": "c. à café rase",
+                    "divisor": 5,
+                    "basis": "Repère volumétrique du HTML cookies : 1 cuillère à café de sel fin donnée pour 5 g ; valeur retenue pour le calcul, pas un étalonnage précis."
+                  }
+                },
+                {
+                  "ingredient_id": "chocolat-mi-sucre",
+                  "quantity": 110,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "Petits morceaux réguliers"
+                },
+                {
+                  "ingredient_id": "chocolat-noir",
+                  "quantity": 110,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "Petits morceaux réguliers"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "beurre-et-sucres",
+                  "title": "Fondre le beurre et mélanger les sucres",
+                  "duration_minutes": 8,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "beurre"
+                    },
+                    {
+                      "ingredient_id": "sucre-blanc"
+                    },
+                    {
+                      "ingredient_id": "cassonade"
+                    },
+                    {
+                      "ingredient_id": "sel"
+                    },
+                    {
+                      "ingredient_id": "oeuf",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "extrait-vanille",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "bicarbonate-alimentaire",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "chocolat-mi-sucre",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "chocolat-noir",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Petite casserole ou bol adapté au micro-ondes",
+                    "Grand saladier",
+                    "Fouet",
+                    "Grande cuillère maison pour la farine",
+                    "Cuillères doseuses",
+                    "Verre doseur"
+                  ],
+                  "instructions": [
+                    "Mesure les ingrédients et prépare deux plaques de cuisson. Fais fondre {{beurre}} de beurre doux à feu doux, puis laisse-le tiédir.",
+                    "Mélange {{sucre-blanc}} de sucre blanc, {{cassonade}} de cassonade brune et {{sel}} de sel. Verse le beurre tiédi et fouette jusqu’à homogénéité."
+                  ],
+                  "cue": "Le mélange est épais et homogène, sans gros amas de cassonade ; le beurre est fluide et tiède."
+                },
+                {
+                  "id": "oeuf-et-vanille",
+                  "title": "Incorporer l’œuf et la vanille",
+                  "duration_minutes": 3,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "oeuf"
+                    },
+                    {
+                      "ingredient_id": "extrait-vanille"
+                    }
+                  ],
+                  "equipment": [
+                    "Saladier",
+                    "Fouet",
+                    "Bol si un demi-œuf est nécessaire"
+                  ],
+                  "instructions": [
+                    "Ajoute {{oeuf}} et {{extrait-vanille}} de vanille. Pour une demi-recette, bats un œuf entier séparément et prélève la moitié à l’œil.",
+                    "Fouette énergiquement pour obtenir un appareil un peu plus clair et brillant."
+                  ],
+                  "cue": "L’appareil est lisse et brillant ; il retombe en rubans épais."
+                },
+                {
+                  "id": "farine",
+                  "title": "Incorporer les poudres sans insister",
+                  "duration_minutes": 5,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "farine-ble"
+                    },
+                    {
+                      "ingredient_id": "bicarbonate-alimentaire"
+                    }
+                  ],
+                  "equipment": [
+                    "Saladier",
+                    "Spatule souple",
+                    "Tamis facultatif",
+                    "Cuillères doseuses"
+                  ],
+                  "instructions": [
+                    "Mélange {{farine-ble}} de farine et {{bicarbonate-alimentaire}} de bicarbonate. Tamise-les sur l’appareil si possible.",
+                    "Replie la pâte à la spatule jusqu’à disparition des traces de farine, puis arrête de mélanger."
+                  ],
+                  "cue": "La pâte est homogène et souple, sans poches de farine ; elle n’a pas été pétrie."
+                },
+                {
+                  "id": "chocolat-et-repos",
+                  "title": "Ajouter les chocolats et refroidir la pâte",
+                  "duration_minutes": 35,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "chocolat-mi-sucre"
+                    },
+                    {
+                      "ingredient_id": "chocolat-noir"
+                    }
+                  ],
+                  "equipment": [
+                    "Spatule",
+                    "Couvercle",
+                    "Réfrigérateur",
+                    "Deux plaques",
+                    "Papier cuisson",
+                    "Four"
+                  ],
+                  "instructions": [
+                    "Incorpore {{chocolat-mi-sucre}} de chocolat mi-sucré et {{chocolat-noir}} de chocolat noir, en petits morceaux réguliers.",
+                    "Couvre et réfrigère 30 min. Pendant ce repos, chemise deux plaques et préchauffe le four à 180 °C en chaleur statique ; en chaleur tournante, utilise 170 °C."
+                  ],
+                  "cue": "Les morceaux sont répartis et la pâte froide est assez ferme pour former des boules.",
+                  "note": "Le repos au froid est conservé. Un repos plus long au réfrigérateur est possible ; il augmente le temps écoulé."
+                },
+                {
+                  "id": "cuisson",
+                  "title": "Former, cuire et raffermir",
+                  "duration_minutes": 41,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "beurre",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sucre-blanc",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "cassonade",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oeuf",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "extrait-vanille",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "farine-ble",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "bicarbonate-alimentaire",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "sel",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "chocolat-mi-sucre",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "chocolat-noir",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Four",
+                    "Deux plaques et papier cuisson",
+                    "Cuillère à glace ou deux cuillères",
+                    "Minuteur",
+                    "Grille"
+                  ],
+                  "instructions": [
+                    "Pour la base, divise la pâte en 12 boules égales. À une autre quantité, adapte le nombre de boules dans la même proportion. Dispose 6 boules par plaque, avec 10 cm entre elles.",
+                    "Enfourne une plaque pendant 14 min, puis la seconde pendant 14 min. Vérifie la coloration en fin de cycle ; conserve le même repère pour les fournées supplémentaires.",
+                    "Laisse chaque plaque reposer 10 min avant de transférer délicatement les cookies sur une grille. La première plaque refroidit pendant la cuisson de la seconde ; compte les 10 min finales après le dernier cycle."
+                  ],
+                  "cue": "Les bords commencent à dorer et le centre reste souple. Les cookies se raffermissent après la sortie du four.",
+                  "note": "La phase comprend 3 min de façonnage, deux cycles de cuisson de 14 min et 10 min finales sur la plaque. Avec un seul plateau, attendre qu’il soit refroidi avant de remettre de la pâte dessus prolonge la préparation."
+                }
+              ],
+              "note": "Durée pour 12 cookies : 92 min, dont 30 min au réfrigérateur et deux cycles de cuisson de 14 min sur deux plaques alternées. Avec la même organisation : 6 cookies, 78 min ; 24 cookies, 120 min avec quatre cycles. Le temps affiché est celui des 12 cookies de base. Aucune méthode rapide ne retire le repos. Aucun essai culinaire n’a été réalisé."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1136 @@
+{
+  "schema_version": 1,
+  "kind": "recipe_bundle",
+  "ingredients": [
+    {
+      "id": "jambonneau-cuit-os",
+      "label": "Jambonneau cuit avec os",
+      "kind": "solid"
+    },
+    {
+      "id": "biere-ambree",
+      "label": "Bière ambrée douce",
+      "kind": "liquid"
+    },
+    {
+      "id": "biere-blonde",
+      "label": "Bière blonde peu amère",
+      "kind": "liquid"
+    },
+    {
+      "id": "bouillon-volaille",
+      "label": "Bouillon de volaille peu salé",
+      "kind": "liquid"
+    },
+    {
+      "id": "oignon",
+      "label": "Oignon",
+      "kind": "solid"
+    },
+    {
+      "id": "carotte",
+      "label": "Carotte",
+      "kind": "solid"
+    },
+    {
+      "id": "celeri-branche",
+      "label": "Céleri branche",
+      "kind": "solid"
+    },
+    {
+      "id": "ail",
+      "label": "Ail",
+      "kind": "solid"
+    },
+    {
+      "id": "thym-frais",
+      "label": "Thym frais (brins)",
+      "kind": "solid"
+    },
+    {
+      "id": "laurier",
+      "label": "Laurier (feuilles)",
+      "kind": "solid"
+    },
+    {
+      "id": "moutarde",
+      "label": "Moutarde",
+      "kind": "liquid"
+    },
+    {
+      "id": "sirop-liege",
+      "label": "Sirop de Liège",
+      "kind": "liquid"
+    },
+    {
+      "id": "beurre",
+      "label": "Beurre",
+      "kind": "butter"
+    },
+    {
+      "id": "hache-porc-veau",
+      "label": "Haché porc-veau",
+      "kind": "solid"
+    },
+    {
+      "id": "oeuf",
+      "label": "Œuf",
+      "kind": "egg"
+    },
+    {
+      "id": "chapelure",
+      "label": "Chapelure",
+      "kind": "powder"
+    },
+    {
+      "id": "lait-entier",
+      "label": "Lait entier",
+      "kind": "liquid"
+    },
+    {
+      "id": "persil-frais",
+      "label": "Persil plat frais",
+      "kind": "solid"
+    },
+    {
+      "id": "muscade",
+      "label": "Noix de muscade moulue",
+      "kind": "powder"
+    },
+    {
+      "id": "sel",
+      "label": "Sel fin",
+      "kind": "powder"
+    },
+    {
+      "id": "poivre",
+      "label": "Poivre",
+      "kind": "powder"
+    },
+    {
+      "id": "champignons",
+      "label": "Champignons de Paris",
+      "kind": "solid"
+    },
+    {
+      "id": "lardons-fumes",
+      "label": "Lardons fumés",
+      "kind": "solid"
+    },
+    {
+      "id": "oignons-grelots",
+      "label": "Oignons grelots cuits",
+      "kind": "solid"
+    },
+    {
+      "id": "petits-pois",
+      "label": "Petits pois surgelés",
+      "kind": "solid"
+    },
+    {
+      "id": "farine-ble",
+      "label": "Farine de blé",
+      "kind": "powder"
+    },
+    {
+      "id": "citron",
+      "label": "Citron non traité",
+      "kind": "fruit"
+    },
+    {
+      "id": "riz-basmati",
+      "label": "Riz basmati",
+      "kind": "solid"
+    },
+    {
+      "id": "creme-liquide",
+      "label": "Crème entière liquide",
+      "kind": "liquid"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "vol-au-vent-jambonneau-biere",
+      "revision": 1,
+      "title": "Vol-au-vent de jambonneau à la bière et mini-boulettes",
+      "category": "savory",
+      "summary": "Jambonneau déjà cuit réchauffé doucement, velouté au jus de bière, champignons et riz ; sauce avec ou sans crème.",
+      "tags": [
+        "jambonneau",
+        "bière",
+        "recevoir",
+        "déjà cuit"
+      ],
+      "servings": {
+        "base": 10,
+        "unit": "person",
+        "choices": [
+          5,
+          10,
+          20
+        ]
+      },
+      "sources": [
+        {
+          "label": "vol_au_vent_10_adultes_fiches_mise_en_place.html — fiche maison actuelle",
+          "adaptations": "Conversion du fichier HTML local, sans changement du jambonneau déjà cuit. Proportions de base conservées : 1500 g avec os, 400 g de haché, 600 g de riz et 950 ml de jus filtré visés pour dix adultes. Crème remplacée par 150 ml de bouillon dans la variante sans crème. Durées ramenées à des valeurs simples et phases regroupées. Le bouillon de pochage et le persil de finition, non quantifiés précisément dans la source, sont des provisions de travail explicites. Les conversions des poudres sont des repères volumétriques, sauf l’étalon maison de farine."
+        }
+      ],
+      "variants": [
+        {
+          "id": "avec-creme",
+          "label": "Avec crème",
+          "methods": [
+            {
+              "id": "standard",
+              "label": "Jambonneau déjà cuit, méthode douce",
+              "duration_minutes": 135,
+              "ingredients": [
+                {
+                  "ingredient_id": "jambonneau-cuit-os",
+                  "quantity": 1500,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "Déjà cuit, avec os : trois pièces de 500 g à la base de dix adultes.",
+                  "quantity_basis": "gross"
+                },
+                {
+                  "ingredient_id": "biere-ambree",
+                  "quantity": 500,
+                  "unit": "ml",
+                  "role": "main",
+                  "condition": "Douce et peu houblonnée."
+                },
+                {
+                  "ingredient_id": "biere-blonde",
+                  "quantity": 250,
+                  "unit": "ml",
+                  "role": "main",
+                  "condition": "Peu amère."
+                },
+                {
+                  "ingredient_id": "bouillon-volaille",
+                  "quantity": 1650,
+                  "unit": "ml",
+                  "role": "pantry",
+                  "condition": "Bouillon pour le jus, provision de pochage et réserve de liaison ; une partie de la réserve peut rester inutilisée."
+                },
+                {
+                  "ingredient_id": "oignon",
+                  "quantity": 2,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "carotte",
+                  "quantity": 2,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "celeri-branche",
+                  "quantity": 2,
+                  "unit": "piece",
+                  "role": "main",
+                  "condition": "Branches."
+                },
+                {
+                  "ingredient_id": "ail",
+                  "quantity": 2,
+                  "unit": "piece",
+                  "role": "pantry",
+                  "condition": "Gousses."
+                },
+                {
+                  "ingredient_id": "thym-frais",
+                  "quantity": 4,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "laurier",
+                  "quantity": 2,
+                  "unit": "piece",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "moutarde",
+                  "quantity": 15,
+                  "unit": "ml",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "sirop-liege",
+                  "quantity": 5,
+                  "unit": "ml",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "beurre",
+                  "quantity": 115,
+                  "unit": "g",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "hache-porc-veau",
+                  "quantity": 400,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "Cru ; privilégier un haché nature pour maîtriser le sel."
+                },
+                {
+                  "ingredient_id": "oeuf",
+                  "quantity": 1,
+                  "unit": "piece",
+                  "role": "main",
+                  "condition": "Petit œuf."
+                },
+                {
+                  "ingredient_id": "chapelure",
+                  "quantity": 25,
+                  "unit": "g",
+                  "role": "pantry",
+                  "prep": {
+                    "unit": "c. à soupe rase",
+                    "divisor": 5,
+                    "basis": "Repère volumétrique pour chapelure fine, dépend de la mouture ; pas un étalon personnel."
+                  }
+                },
+                {
+                  "ingredient_id": "lait-entier",
+                  "quantity": 30,
+                  "unit": "ml",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "persil-frais",
+                  "quantity": 10,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "Haché ; moitié pour la farce, moitié pour le service. Provision de finition adaptée de la source."
+                },
+                {
+                  "ingredient_id": "muscade",
+                  "quantity": 0.4,
+                  "unit": "g",
+                  "role": "pantry",
+                  "prep": {
+                    "unit": "pincée",
+                    "divisor": 0.2,
+                    "basis": "Repère volumétrique pour une petite pincée de muscade moulue ; pas un étalon personnel."
+                  }
+                },
+                {
+                  "ingredient_id": "sel",
+                  "quantity": 4,
+                  "unit": "g",
+                  "role": "pantry",
+                  "condition": "Pour le haché nature ; réduire si la viande est déjà assaisonnée. Ne pas saler le jus au départ.",
+                  "prep": {
+                    "unit": "c. à café rase",
+                    "divisor": 6,
+                    "basis": "Repère volumétrique du sel fin ; dépend du grain, pas un étalon personnel."
+                  }
+                },
+                {
+                  "ingredient_id": "poivre",
+                  "quantity": null,
+                  "unit": "taste",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "champignons",
+                  "quantity": 350,
+                  "unit": "g",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "lardons-fumes",
+                  "quantity": 120,
+                  "unit": "g",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "oignons-grelots",
+                  "quantity": 200,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "Déjà cuits et égouttés.",
+                  "quantity_basis": "drained"
+                },
+                {
+                  "ingredient_id": "petits-pois",
+                  "quantity": 150,
+                  "unit": "g",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "farine-ble",
+                  "quantity": 70,
+                  "unit": "g",
+                  "role": "pantry",
+                  "prep": {
+                    "unit": "grande cuillère maison",
+                    "divisor": 50,
+                    "basis": "Étalon personnel pour la farine uniquement."
+                  }
+                },
+                {
+                  "ingredient_id": "citron",
+                  "quantity": 5,
+                  "unit": "ml",
+                  "role": "pantry",
+                  "condition": "Jus ; point de départ avant dégustation."
+                },
+                {
+                  "ingredient_id": "riz-basmati",
+                  "quantity": 600,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "Cru."
+                },
+                {
+                  "ingredient_id": "creme-liquide",
+                  "quantity": 150,
+                  "unit": "ml",
+                  "role": "main"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "jus-biere",
+                  "title": "Préparer le jus à la bière",
+                  "duration_minutes": 40,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "oignon"
+                    },
+                    {
+                      "ingredient_id": "carotte"
+                    },
+                    {
+                      "ingredient_id": "celeri-branche"
+                    },
+                    {
+                      "ingredient_id": "ail"
+                    },
+                    {
+                      "ingredient_id": "beurre",
+                      "fraction": 0.21739130434782608
+                    },
+                    {
+                      "ingredient_id": "moutarde"
+                    },
+                    {
+                      "ingredient_id": "sirop-liege"
+                    },
+                    {
+                      "ingredient_id": "thym-frais"
+                    },
+                    {
+                      "ingredient_id": "laurier"
+                    },
+                    {
+                      "ingredient_id": "biere-ambree"
+                    },
+                    {
+                      "ingredient_id": "biere-blonde"
+                    },
+                    {
+                      "ingredient_id": "bouillon-volaille",
+                      "fraction": 0.24242424242424243
+                    }
+                  ],
+                  "equipment": [
+                    "Grande cocotte et spatule",
+                    "Couteau et planche",
+                    "Verre doseur"
+                  ],
+                  "instructions": [
+                    "Émince {{oignon}} d’oignons, {{carotte}} de carottes, {{celeri-branche}} de branches de céleri et {{ail}} de gousses d’ail. Fais-les revenir 10 min dans {{beurre}} de beurre à feu moyen.",
+                    "Ajoute {{moutarde}} de moutarde, {{sirop-liege}} de sirop de Liège, {{thym-frais}} de brins de thym et {{laurier}} de feuilles de laurier.",
+                    "Déglace avec {{biere-ambree}} de bière ambrée et {{biere-blonde}} de bière blonde. Gratte les sucs, verse {{bouillon-volaille}} de bouillon et laisse frémir 25 min sans couvercle."
+                  ],
+                  "cue": "Les légumes sont tendres ; le jus reste abondant et ne devient pas amer."
+                },
+                {
+                  "id": "jambonneaux",
+                  "title": "Réchauffer doucement, filtrer et désosser",
+                  "duration_minutes": 45,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "jambonneau-cuit-os"
+                    },
+                    {
+                      "ingredient_id": "bouillon-volaille",
+                      "fraction": 0.15151515151515152
+                    }
+                  ],
+                  "equipment": [
+                    "Cocotte et couvercle",
+                    "Pince, passoire fine et grand récipient",
+                    "Planche, couteau et verre doseur"
+                  ],
+                  "instructions": [
+                    "Place {{jambonneau-cuit-os}} de jambonneau déjà cuit dans le jus chaud. Couvre partiellement et maintiens un petit frémissement 30 min, en retournant une fois.",
+                    "Retire la viande lorsqu’elle est chaude au centre. Laisse tiédir juste assez pour la manipuler, désosse et garde de beaux morceaux ; enlève les cartilages et la couenne épaisse.",
+                    "Filtre le jus et retire son excès de gras. Garde {{bouillon-volaille}} de bouillon en réserve pour compléter progressivement le jus ou détendre la sauce si nécessaire."
+                  ],
+                  "cue": "La viande est chaude et souple ; le réchauffage préserve les morceaux.",
+                  "note": "La fiche source vise 950 ml de jus filtré à la base de dix adultes. Ce jus est une préparation intermédiaire : sa quantité ne représente pas un achat supplémentaire. Ajuster le volume utile au roux et au repère de sauce nappante. Le jambonneau étant déjà cuit, conserver le réchauffage doux."
+                },
+                {
+                  "id": "boulettes",
+                  "title": "Former et pocher les mini-boulettes",
+                  "duration_minutes": 25,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "hache-porc-veau"
+                    },
+                    {
+                      "ingredient_id": "oeuf"
+                    },
+                    {
+                      "ingredient_id": "chapelure"
+                    },
+                    {
+                      "ingredient_id": "lait-entier"
+                    },
+                    {
+                      "ingredient_id": "persil-frais",
+                      "fraction": 0.5
+                    },
+                    {
+                      "ingredient_id": "muscade",
+                      "fraction": 0.5
+                    },
+                    {
+                      "ingredient_id": "sel"
+                    },
+                    {
+                      "ingredient_id": "poivre",
+                      "fraction": 0.3333333333333333
+                    },
+                    {
+                      "ingredient_id": "bouillon-volaille",
+                      "fraction": 0.6060606060606061
+                    }
+                  ],
+                  "equipment": [
+                    "Saladier",
+                    "Petite casserole, écumoire et plateau"
+                  ],
+                  "instructions": [
+                    "Pendant le réchauffage des jambonneaux, mélange {{hache-porc-veau}} de haché avec {{oeuf}} d’œuf, {{chapelure}} de chapelure, {{lait-entier}} de lait et {{persil-frais}} de persil haché.",
+                    "Ajoute {{muscade}} de muscade et du poivre {{poivre}}. Pour un haché nature, incorpore {{sel}} de sel ; réduis ce sel si la viande est déjà assaisonnée.",
+                    "Roule de petites boulettes de la taille d’une noix. Porte {{bouillon-volaille}} de bouillon à frémissement et poche les boulettes 8 min, en plusieurs fois si nécessaire. Égoutte et réserve."
+                  ],
+                  "cue": "Les boulettes sont fermes, tendres et cuites jusqu’au centre ; le liquide ne bout pas fortement.",
+                  "parallel_with": [
+                    "jambonneaux"
+                  ],
+                  "note": "Le volume de bouillon de pochage est une provision pratique pour une petite casserole ; adapte le récipient. Du bouillon de pochage filtré peut compléter le jus."
+                },
+                {
+                  "id": "garniture",
+                  "title": "Dorer la garniture",
+                  "duration_minutes": 15,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "champignons"
+                    },
+                    {
+                      "ingredient_id": "lardons-fumes"
+                    },
+                    {
+                      "ingredient_id": "oignons-grelots"
+                    },
+                    {
+                      "ingredient_id": "beurre",
+                      "fraction": 0.17391304347826086
+                    },
+                    {
+                      "ingredient_id": "poivre",
+                      "fraction": 0.3333333333333333
+                    }
+                  ],
+                  "equipment": [
+                    "Grande poêle et spatule",
+                    "Couteau, planche et bol"
+                  ],
+                  "instructions": [
+                    "Coupe {{champignons}} de champignons en quartiers. Fais revenir {{lardons-fumes}} de lardons dans la poêle.",
+                    "Ajoute les champignons et {{beurre}} de beurre ; saisis jusqu’à coloration et évaporation de l’eau.",
+                    "Incorpore {{oignons-grelots}} d’oignons grelots déjà cuits et égouttés. Poivre {{poivre}}, chauffe quelques minutes et réserve."
+                  ],
+                  "cue": "Les champignons sont dorés et la poêle ne contient plus de flaque d’eau."
+                },
+                {
+                  "id": "sauce",
+                  "title": "Monter le velouté au jus de bière",
+                  "duration_minutes": 15,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "beurre",
+                      "fraction": 0.6086956521739131
+                    },
+                    {
+                      "ingredient_id": "farine-ble"
+                    },
+                    {
+                      "ingredient_id": "muscade",
+                      "fraction": 0.5
+                    },
+                    {
+                      "ingredient_id": "poivre",
+                      "fraction": 0.3333333333333333
+                    },
+                    {
+                      "ingredient_id": "creme-liquide"
+                    }
+                  ],
+                  "equipment": [
+                    "Grande casserole, fouet et louche",
+                    "Cuillère pour goûter"
+                  ],
+                  "instructions": [
+                    "Fais fondre {{beurre}} de beurre. Incorpore {{farine-ble}} de farine et cuis le roux 2 min sans coloration.",
+                    "Verse progressivement le jus filtré chaud en fouettant. Laisse épaissir 7 min à feu doux ; ajuste la quantité de jus à une sauce souple et nappante.",
+                    "Ajoute {{creme-liquide}} de crème, {{muscade}} de muscade et du poivre {{poivre}}."
+                  ],
+                  "cue": "Le velouté nappe la cuillère, sans grumeaux et sans devenir compact."
+                },
+                {
+                  "id": "reunir-servir",
+                  "title": "Réunir le plat, cuire le riz et servir",
+                  "duration_minutes": 20,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "petits-pois"
+                    },
+                    {
+                      "ingredient_id": "riz-basmati"
+                    },
+                    {
+                      "ingredient_id": "citron"
+                    },
+                    {
+                      "ingredient_id": "persil-frais",
+                      "fraction": 0.5
+                    },
+                    {
+                      "ingredient_id": "jambonneau-cuit-os",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "hache-porc-veau",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "champignons",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lardons-fumes",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oignons-grelots",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Cocotte et spatule souple",
+                    "Casserole pour le riz et couvercle",
+                    "Assiettes creuses et louche"
+                  ],
+                  "instructions": [
+                    "Réunis dans le velouté les morceaux issus de {{jambonneau-cuit-os}} de jambonneau, les mini-boulettes préparées avec {{hache-porc-veau}} de haché et la garniture réservée : {{champignons}} de champignons, {{lardons-fumes}} de lardons et {{oignons-grelots}} de grelots. Ce sont les préparations déjà cuites.",
+                    "Ajoute {{petits-pois}} de petits pois et fais frémir doucement 10 min. Pendant ce temps, cuis {{riz-basmati}} de riz cru selon son paquet.",
+                    "Goûte, ajoute {{citron}} de jus de citron, puis dresse avec le riz et {{persil-frais}} de persil. Sers sans faire bouillir de nouveau."
+                  ],
+                  "cue": "L’ensemble est bien chaud, les petits pois sont cuits et la sauce reste fluide autour des morceaux."
+                }
+              ],
+              "note": "Portions mesurées pour un repas avec apéritif et dessert. Durée donnée pour dix adultes avec le pochage pendant le réchauffage ; pour vingt, prévoir deux cocottes et deux poêles. Le rendement net du jambonneau varie avec les os et la couenne. La source ne documente pas de méthode rapide distincte."
+            }
+          ]
+        },
+        {
+          "id": "sans-creme",
+          "label": "Sans crème",
+          "methods": [
+            {
+              "id": "standard",
+              "label": "Jambonneau déjà cuit, méthode douce",
+              "duration_minutes": 135,
+              "ingredients": [
+                {
+                  "ingredient_id": "jambonneau-cuit-os",
+                  "quantity": 1500,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "Déjà cuit, avec os : trois pièces de 500 g à la base de dix adultes.",
+                  "quantity_basis": "gross"
+                },
+                {
+                  "ingredient_id": "biere-ambree",
+                  "quantity": 500,
+                  "unit": "ml",
+                  "role": "main",
+                  "condition": "Douce et peu houblonnée."
+                },
+                {
+                  "ingredient_id": "biere-blonde",
+                  "quantity": 250,
+                  "unit": "ml",
+                  "role": "main",
+                  "condition": "Peu amère."
+                },
+                {
+                  "ingredient_id": "bouillon-volaille",
+                  "quantity": 1800,
+                  "unit": "ml",
+                  "role": "pantry",
+                  "condition": "Bouillon pour le jus, provision de pochage et réserve de liaison ; une partie de la réserve peut rester inutilisée."
+                },
+                {
+                  "ingredient_id": "oignon",
+                  "quantity": 2,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "carotte",
+                  "quantity": 2,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "celeri-branche",
+                  "quantity": 2,
+                  "unit": "piece",
+                  "role": "main",
+                  "condition": "Branches."
+                },
+                {
+                  "ingredient_id": "ail",
+                  "quantity": 2,
+                  "unit": "piece",
+                  "role": "pantry",
+                  "condition": "Gousses."
+                },
+                {
+                  "ingredient_id": "thym-frais",
+                  "quantity": 4,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "laurier",
+                  "quantity": 2,
+                  "unit": "piece",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "moutarde",
+                  "quantity": 15,
+                  "unit": "ml",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "sirop-liege",
+                  "quantity": 5,
+                  "unit": "ml",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "beurre",
+                  "quantity": 115,
+                  "unit": "g",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "hache-porc-veau",
+                  "quantity": 400,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "Cru ; privilégier un haché nature pour maîtriser le sel."
+                },
+                {
+                  "ingredient_id": "oeuf",
+                  "quantity": 1,
+                  "unit": "piece",
+                  "role": "main",
+                  "condition": "Petit œuf."
+                },
+                {
+                  "ingredient_id": "chapelure",
+                  "quantity": 25,
+                  "unit": "g",
+                  "role": "pantry",
+                  "prep": {
+                    "unit": "c. à soupe rase",
+                    "divisor": 5,
+                    "basis": "Repère volumétrique pour chapelure fine, dépend de la mouture ; pas un étalon personnel."
+                  }
+                },
+                {
+                  "ingredient_id": "lait-entier",
+                  "quantity": 30,
+                  "unit": "ml",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "persil-frais",
+                  "quantity": 10,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "Haché ; moitié pour la farce, moitié pour le service. Provision de finition adaptée de la source."
+                },
+                {
+                  "ingredient_id": "muscade",
+                  "quantity": 0.4,
+                  "unit": "g",
+                  "role": "pantry",
+                  "prep": {
+                    "unit": "pincée",
+                    "divisor": 0.2,
+                    "basis": "Repère volumétrique pour une petite pincée de muscade moulue ; pas un étalon personnel."
+                  }
+                },
+                {
+                  "ingredient_id": "sel",
+                  "quantity": 4,
+                  "unit": "g",
+                  "role": "pantry",
+                  "condition": "Pour le haché nature ; réduire si la viande est déjà assaisonnée. Ne pas saler le jus au départ.",
+                  "prep": {
+                    "unit": "c. à café rase",
+                    "divisor": 6,
+                    "basis": "Repère volumétrique du sel fin ; dépend du grain, pas un étalon personnel."
+                  }
+                },
+                {
+                  "ingredient_id": "poivre",
+                  "quantity": null,
+                  "unit": "taste",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "champignons",
+                  "quantity": 350,
+                  "unit": "g",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "lardons-fumes",
+                  "quantity": 120,
+                  "unit": "g",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "oignons-grelots",
+                  "quantity": 200,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "Déjà cuits et égouttés.",
+                  "quantity_basis": "drained"
+                },
+                {
+                  "ingredient_id": "petits-pois",
+                  "quantity": 150,
+                  "unit": "g",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "farine-ble",
+                  "quantity": 70,
+                  "unit": "g",
+                  "role": "pantry",
+                  "prep": {
+                    "unit": "grande cuillère maison",
+                    "divisor": 50,
+                    "basis": "Étalon personnel pour la farine uniquement."
+                  }
+                },
+                {
+                  "ingredient_id": "citron",
+                  "quantity": 5,
+                  "unit": "ml",
+                  "role": "pantry",
+                  "condition": "Jus ; point de départ avant dégustation."
+                },
+                {
+                  "ingredient_id": "riz-basmati",
+                  "quantity": 600,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "Cru."
+                }
+              ],
+              "steps": [
+                {
+                  "id": "jus-biere",
+                  "title": "Préparer le jus à la bière",
+                  "duration_minutes": 40,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "oignon"
+                    },
+                    {
+                      "ingredient_id": "carotte"
+                    },
+                    {
+                      "ingredient_id": "celeri-branche"
+                    },
+                    {
+                      "ingredient_id": "ail"
+                    },
+                    {
+                      "ingredient_id": "beurre",
+                      "fraction": 0.21739130434782608
+                    },
+                    {
+                      "ingredient_id": "moutarde"
+                    },
+                    {
+                      "ingredient_id": "sirop-liege"
+                    },
+                    {
+                      "ingredient_id": "thym-frais"
+                    },
+                    {
+                      "ingredient_id": "laurier"
+                    },
+                    {
+                      "ingredient_id": "biere-ambree"
+                    },
+                    {
+                      "ingredient_id": "biere-blonde"
+                    },
+                    {
+                      "ingredient_id": "bouillon-volaille",
+                      "fraction": 0.2222222222222222
+                    }
+                  ],
+                  "equipment": [
+                    "Grande cocotte et spatule",
+                    "Couteau et planche",
+                    "Verre doseur"
+                  ],
+                  "instructions": [
+                    "Émince {{oignon}} d’oignons, {{carotte}} de carottes, {{celeri-branche}} de branches de céleri et {{ail}} de gousses d’ail. Fais-les revenir 10 min dans {{beurre}} de beurre à feu moyen.",
+                    "Ajoute {{moutarde}} de moutarde, {{sirop-liege}} de sirop de Liège, {{thym-frais}} de brins de thym et {{laurier}} de feuilles de laurier.",
+                    "Déglace avec {{biere-ambree}} de bière ambrée et {{biere-blonde}} de bière blonde. Gratte les sucs, verse {{bouillon-volaille}} de bouillon et laisse frémir 25 min sans couvercle."
+                  ],
+                  "cue": "Les légumes sont tendres ; le jus reste abondant et ne devient pas amer."
+                },
+                {
+                  "id": "jambonneaux",
+                  "title": "Réchauffer doucement, filtrer et désosser",
+                  "duration_minutes": 45,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "jambonneau-cuit-os"
+                    },
+                    {
+                      "ingredient_id": "bouillon-volaille",
+                      "fraction": 0.1388888888888889
+                    }
+                  ],
+                  "equipment": [
+                    "Cocotte et couvercle",
+                    "Pince, passoire fine et grand récipient",
+                    "Planche, couteau et verre doseur"
+                  ],
+                  "instructions": [
+                    "Place {{jambonneau-cuit-os}} de jambonneau déjà cuit dans le jus chaud. Couvre partiellement et maintiens un petit frémissement 30 min, en retournant une fois.",
+                    "Retire la viande lorsqu’elle est chaude au centre. Laisse tiédir juste assez pour la manipuler, désosse et garde de beaux morceaux ; enlève les cartilages et la couenne épaisse.",
+                    "Filtre le jus et retire son excès de gras. Garde {{bouillon-volaille}} de bouillon en réserve pour compléter progressivement le jus ou détendre la sauce si nécessaire."
+                  ],
+                  "cue": "La viande est chaude et souple ; le réchauffage préserve les morceaux.",
+                  "note": "La fiche source vise 950 ml de jus filtré à la base de dix adultes. Ce jus est une préparation intermédiaire : sa quantité ne représente pas un achat supplémentaire. Ajuster le volume utile au roux et au repère de sauce nappante. Le jambonneau étant déjà cuit, conserver le réchauffage doux."
+                },
+                {
+                  "id": "boulettes",
+                  "title": "Former et pocher les mini-boulettes",
+                  "duration_minutes": 25,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "hache-porc-veau"
+                    },
+                    {
+                      "ingredient_id": "oeuf"
+                    },
+                    {
+                      "ingredient_id": "chapelure"
+                    },
+                    {
+                      "ingredient_id": "lait-entier"
+                    },
+                    {
+                      "ingredient_id": "persil-frais",
+                      "fraction": 0.5
+                    },
+                    {
+                      "ingredient_id": "muscade",
+                      "fraction": 0.5
+                    },
+                    {
+                      "ingredient_id": "sel"
+                    },
+                    {
+                      "ingredient_id": "poivre",
+                      "fraction": 0.3333333333333333
+                    },
+                    {
+                      "ingredient_id": "bouillon-volaille",
+                      "fraction": 0.5555555555555556
+                    }
+                  ],
+                  "equipment": [
+                    "Saladier",
+                    "Petite casserole, écumoire et plateau"
+                  ],
+                  "instructions": [
+                    "Pendant le réchauffage des jambonneaux, mélange {{hache-porc-veau}} de haché avec {{oeuf}} d’œuf, {{chapelure}} de chapelure, {{lait-entier}} de lait et {{persil-frais}} de persil haché.",
+                    "Ajoute {{muscade}} de muscade et du poivre {{poivre}}. Pour un haché nature, incorpore {{sel}} de sel ; réduis ce sel si la viande est déjà assaisonnée.",
+                    "Roule de petites boulettes de la taille d’une noix. Porte {{bouillon-volaille}} de bouillon à frémissement et poche les boulettes 8 min, en plusieurs fois si nécessaire. Égoutte et réserve."
+                  ],
+                  "cue": "Les boulettes sont fermes, tendres et cuites jusqu’au centre ; le liquide ne bout pas fortement.",
+                  "parallel_with": [
+                    "jambonneaux"
+                  ],
+                  "note": "Le volume de bouillon de pochage est une provision pratique pour une petite casserole ; adapte le récipient. Du bouillon de pochage filtré peut compléter le jus."
+                },
+                {
+                  "id": "garniture",
+                  "title": "Dorer la garniture",
+                  "duration_minutes": 15,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "champignons"
+                    },
+                    {
+                      "ingredient_id": "lardons-fumes"
+                    },
+                    {
+                      "ingredient_id": "oignons-grelots"
+                    },
+                    {
+                      "ingredient_id": "beurre",
+                      "fraction": 0.17391304347826086
+                    },
+                    {
+                      "ingredient_id": "poivre",
+                      "fraction": 0.3333333333333333
+                    }
+                  ],
+                  "equipment": [
+                    "Grande poêle et spatule",
+                    "Couteau, planche et bol"
+                  ],
+                  "instructions": [
+                    "Coupe {{champignons}} de champignons en quartiers. Fais revenir {{lardons-fumes}} de lardons dans la poêle.",
+                    "Ajoute les champignons et {{beurre}} de beurre ; saisis jusqu’à coloration et évaporation de l’eau.",
+                    "Incorpore {{oignons-grelots}} d’oignons grelots déjà cuits et égouttés. Poivre {{poivre}}, chauffe quelques minutes et réserve."
+                  ],
+                  "cue": "Les champignons sont dorés et la poêle ne contient plus de flaque d’eau."
+                },
+                {
+                  "id": "sauce",
+                  "title": "Monter le velouté au jus de bière",
+                  "duration_minutes": 15,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "beurre",
+                      "fraction": 0.6086956521739131
+                    },
+                    {
+                      "ingredient_id": "farine-ble"
+                    },
+                    {
+                      "ingredient_id": "muscade",
+                      "fraction": 0.5
+                    },
+                    {
+                      "ingredient_id": "poivre",
+                      "fraction": 0.3333333333333333
+                    },
+                    {
+                      "ingredient_id": "bouillon-volaille",
+                      "fraction": 0.08333333333333333
+                    }
+                  ],
+                  "equipment": [
+                    "Grande casserole, fouet et louche",
+                    "Cuillère pour goûter"
+                  ],
+                  "instructions": [
+                    "Fais fondre {{beurre}} de beurre. Incorpore {{farine-ble}} de farine et cuis le roux 2 min sans coloration.",
+                    "Verse progressivement le jus filtré chaud en fouettant. Laisse épaissir 7 min à feu doux ; ajuste la quantité de jus à une sauce souple et nappante.",
+                    "Verse {{bouillon-volaille}} de bouillon à la place de la crème. Ajoute {{muscade}} de muscade et du poivre {{poivre}}."
+                  ],
+                  "cue": "Le velouté nappe la cuillère, sans grumeaux et sans devenir compact."
+                },
+                {
+                  "id": "reunir-servir",
+                  "title": "Réunir le plat, cuire le riz et servir",
+                  "duration_minutes": 20,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "petits-pois"
+                    },
+                    {
+                      "ingredient_id": "riz-basmati"
+                    },
+                    {
+                      "ingredient_id": "citron"
+                    },
+                    {
+                      "ingredient_id": "persil-frais",
+                      "fraction": 0.5
+                    },
+                    {
+                      "ingredient_id": "jambonneau-cuit-os",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "hache-porc-veau",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "champignons",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "lardons-fumes",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oignons-grelots",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Cocotte et spatule souple",
+                    "Casserole pour le riz et couvercle",
+                    "Assiettes creuses et louche"
+                  ],
+                  "instructions": [
+                    "Réunis dans le velouté les morceaux issus de {{jambonneau-cuit-os}} de jambonneau, les mini-boulettes préparées avec {{hache-porc-veau}} de haché et la garniture réservée : {{champignons}} de champignons, {{lardons-fumes}} de lardons et {{oignons-grelots}} de grelots. Ce sont les préparations déjà cuites.",
+                    "Ajoute {{petits-pois}} de petits pois et fais frémir doucement 10 min. Pendant ce temps, cuis {{riz-basmati}} de riz cru selon son paquet.",
+                    "Goûte, ajoute {{citron}} de jus de citron, puis dresse avec le riz et {{persil-frais}} de persil. Sers sans faire bouillir de nouveau."
+                  ],
+                  "cue": "L’ensemble est bien chaud, les petits pois sont cuits et la sauce reste fluide autour des morceaux."
+                }
+              ],
+              "note": "Portions mesurées pour un repas avec apéritif et dessert. Durée donnée pour dix adultes avec le pochage pendant le réchauffage ; pour vingt, prévoir deux cocottes et deux poêles. Le rendement net du jambonneau varie avec les os et la couenne. La source ne documente pas de méthode rapide distincte."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

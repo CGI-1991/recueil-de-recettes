@@ -37,7 +37,7 @@ Tant que la connexion n’est pas configurée, les API de recettes, de réserve 
 
 ## Données et déploiement
 
-`recipes/` contient les briques publiques au sens du format, mais servies uniquement après authentification dans cette application. Le registre d’ingrédients est contrôlé à l’intégration ; la réserve, les favoris, la progression et les sessions vivent séparément dans SQLite.
+`recipes/` contient les briques de recettes, servies uniquement après authentification dans cette application. Le registre d’ingrédients est contrôlé à l’intégration ; la réserve, les favoris, la progression et les sessions vivent séparément dans SQLite.
 
 Les recettes initiales sont ajoutées au premier démarrage. Les démarrages suivants ajoutent les familles nouvelles mais ne remplacent pas une recette déjà importée. Les mises à jour passent par l’import avec révision attendue. Une erreur laisse l’import entier non appliqué ; un import strictement identique est sans effet.
 
@@ -56,7 +56,7 @@ Les tests couvrent les calculs, les huit familles et les imports, l’isolation 
 
 ## Ajouter une recette
 
-Préparer un fichier conforme à `schema/recipe-bundle.schema.json` avec la skill « Recueil de recettes & réserve », puis utiliser **Importer**. Réutiliser les identifiants du registre actuel. Chaque mise à jour conserve l’identifiant de la recette et porte `revision = previous_revision + 1`.
+Préparer un fichier conforme à `schema/recipe-bundle.schema.json` avec la skill « Alimenter le recueil de recettes », puis utiliser **Importer**. Réutiliser les identifiants du registre actuel. Chaque mise à jour conserve l’identifiant de la recette et porte `revision = previous_revision + 1`.
 
 La liste de courses complète est distincte des ingrédients manquants de la réserve. Une présence ne garantit pas la quantité ; les quantités approximatives et les ingrédients non renseignés restent à vérifier.
 

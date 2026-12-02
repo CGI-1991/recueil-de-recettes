@@ -1,0 +1,713 @@
+{
+  "schema_version": 1,
+  "kind": "recipe_bundle",
+  "ingredients": [
+    {
+      "id": "butternut",
+      "label": "Courge butternut",
+      "kind": "solid"
+    },
+    {
+      "id": "orzo",
+      "label": "Orzo sec",
+      "kind": "solid"
+    },
+    {
+      "id": "oignon",
+      "label": "Oignon",
+      "kind": "solid"
+    },
+    {
+      "id": "ail",
+      "label": "Ail",
+      "kind": "solid"
+    },
+    {
+      "id": "bouillon-legumes",
+      "label": "Bouillon de légumes peu salé",
+      "kind": "liquid"
+    },
+    {
+      "id": "chevre-frais",
+      "label": "Chèvre frais nature sans croûte",
+      "kind": "solid"
+    },
+    {
+      "id": "creme-liquide",
+      "label": "Crème entière liquide",
+      "kind": "liquid"
+    },
+    {
+      "id": "beurre",
+      "label": "Beurre",
+      "kind": "butter"
+    },
+    {
+      "id": "huile-olive",
+      "label": "Huile d’olive",
+      "kind": "liquid"
+    },
+    {
+      "id": "pili-pili",
+      "label": "Pili-pili en flocons",
+      "kind": "powder"
+    },
+    {
+      "id": "parmesan",
+      "label": "Parmesan",
+      "kind": "powder"
+    },
+    {
+      "id": "citron",
+      "label": "Citron non traité",
+      "kind": "fruit"
+    },
+    {
+      "id": "poivre",
+      "label": "Poivre",
+      "kind": "powder"
+    },
+    {
+      "id": "sel",
+      "label": "Sel fin",
+      "kind": "powder"
+    },
+    {
+      "id": "riz-risotto",
+      "label": "Riz arborio ou carnaroli",
+      "kind": "solid"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "butternut-chevre-pili-pili",
+      "revision": 1,
+      "title": "Butternut crémeux, chèvre et pili-pili",
+      "category": "savory",
+      "summary": "Courge fondante, chèvre frais et pili-pili, avec orzo façon risotto ou véritable riz à risotto.",
+      "tags": [
+        "butternut",
+        "chèvre",
+        "végétarien",
+        "crémeux"
+      ],
+      "servings": {
+        "base": 4,
+        "unit": "person",
+        "choices": [
+          1,
+          2,
+          4,
+          6,
+          8
+        ]
+      },
+      "sources": [
+        {
+          "label": "butternut_chevre_pilipili_5_fiches.html — fiche maison actuelle",
+          "adaptations": "Proportions conservées pour quatre portions : 700 g de chair, 320 g d’orzo ou de riz, 150 g de chèvre, 100 ml de crème ; 900 ml de bouillon pour l’orzo et 1200 ml pour le riz. Les quatre cuillères de parmesan facultatives sont stockées à 20 g avec un repère de 5 g par cuillère, comme le catalogue gnocchis. Le huitième de cuillère à café de flocons de pili-pili est stocké à 0,25 g à titre de repère volumétrique variable. Durées simplifiées. Aucun remplacement n’est présenté comme un synonyme."
+        }
+      ],
+      "variants": [
+        {
+          "id": "orzo",
+          "label": "Orzo / risoni",
+          "methods": [
+            {
+              "id": "standard",
+              "label": "Cuisson crémeuse à la sauteuse",
+              "duration_minutes": 48,
+              "ingredients": [
+                {
+                  "ingredient_id": "butternut",
+                  "quantity": 700,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "Épluchée, épépinée, dés de 1,5 cm.",
+                  "quantity_basis": "net"
+                },
+                {
+                  "ingredient_id": "orzo",
+                  "quantity": 320,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "Sec."
+                },
+                {
+                  "ingredient_id": "oignon",
+                  "quantity": 1,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "ail",
+                  "quantity": 2,
+                  "unit": "piece",
+                  "role": "pantry",
+                  "condition": "Gousses."
+                },
+                {
+                  "ingredient_id": "bouillon-legumes",
+                  "quantity": 900,
+                  "unit": "ml",
+                  "role": "pantry",
+                  "condition": "Chaud ; réserve de travail, ne pas tout verser si la texture est déjà bonne."
+                },
+                {
+                  "ingredient_id": "chevre-frais",
+                  "quantity": 150,
+                  "unit": "g",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "creme-liquide",
+                  "quantity": 100,
+                  "unit": "ml",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "beurre",
+                  "quantity": 20,
+                  "unit": "g",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "huile-olive",
+                  "quantity": 15,
+                  "unit": "ml",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "pili-pili",
+                  "quantity": 0.25,
+                  "unit": "g",
+                  "role": "pantry",
+                  "prep": {
+                    "unit": "c. à café rase",
+                    "divisor": 2,
+                    "basis": "Repère volumétrique de flocons usuels : la dose source est un huitième de cuillère à café ; force et masse varient selon le produit, pas un étalon personnel."
+                  }
+                },
+                {
+                  "ingredient_id": "parmesan",
+                  "quantity": 20,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "Facultatif ; finition Alfredo de la source.",
+                  "prep": {
+                    "unit": "c. à soupe rase",
+                    "divisor": 5,
+                    "basis": "Repère volumétrique pour parmesan finement râpé, dépend de la râpe ; pas un étalon personnel."
+                  }
+                },
+                {
+                  "ingredient_id": "citron",
+                  "quantity": 5,
+                  "unit": "ml",
+                  "role": "pantry",
+                  "condition": "Jus, facultatif après dégustation."
+                },
+                {
+                  "ingredient_id": "poivre",
+                  "quantity": null,
+                  "unit": "taste",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "sel",
+                  "quantity": null,
+                  "unit": "taste",
+                  "role": "pantry"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "preparer",
+                  "title": "Tout sortir et couper",
+                  "duration_minutes": 8,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "butternut",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "orzo",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oignon",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "ail",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "bouillon-legumes",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "chevre-frais",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "creme-liquide",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Planche, couteau et économe",
+                    "Grande sauteuse et couvercle",
+                    "Petite casserole et verre doseur"
+                  ],
+                  "instructions": [
+                    "Coupe {{butternut}} de chair de butternut en petits dés. Émince {{oignon}} d’oignon et hache {{ail}} de gousses d’ail.",
+                    "Prépare {{bouillon-legumes}} de bouillon chaud selon le produit et garde-le au chaud. Sors {{orzo}} de petites pâtes, {{chevre-frais}} de chèvre frais et {{creme-liquide}} de crème."
+                  ],
+                  "cue": "Les dés sont réguliers ; le bouillon est chaud et le chèvre est souple."
+                },
+                {
+                  "id": "courge",
+                  "title": "Faire fondre le butternut",
+                  "duration_minutes": 20,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "butternut"
+                    },
+                    {
+                      "ingredient_id": "oignon"
+                    },
+                    {
+                      "ingredient_id": "ail"
+                    },
+                    {
+                      "ingredient_id": "huile-olive"
+                    },
+                    {
+                      "ingredient_id": "bouillon-legumes",
+                      "fraction": 0.16666666666666666
+                    },
+                    {
+                      "ingredient_id": "pili-pili"
+                    }
+                  ],
+                  "equipment": [
+                    "Sauteuse et couvercle",
+                    "Spatule et fourchette"
+                  ],
+                  "instructions": [
+                    "Chauffe {{huile-olive}} d’huile. Fais revenir {{oignon}} d’oignon 3 min, puis ajoute {{butternut}} de butternut et colore 3 min.",
+                    "Ajoute {{ail}} de gousses d’ail et {{pili-pili}} de pili-pili ; remue 30 secondes.",
+                    "Verse {{bouillon-legumes}} de bouillon, couvre et cuis à petit frémissement 13 min. Remue à mi-cuisson et ajoute un peu d’eau chaude seulement si le fond sèche."
+                  ],
+                  "cue": "Une fourchette traverse les dés sans résistance ; prolonge si nécessaire.",
+                  "note": "Le repère de pili-pili correspond à des flocons usuels. Une poudre concentrée, une huile ou une sauce pimentée se dosent autrement."
+                },
+                {
+                  "id": "puree",
+                  "title": "Écraser les deux tiers de la courge",
+                  "duration_minutes": 3,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "butternut",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oignon",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "ail",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Grand bol et petite assiette",
+                    "Fourchette ou presse-purée ; mixeur facultatif"
+                  ],
+                  "instructions": [
+                    "Transfère les légumes cuits : {{butternut}} de butternut, {{oignon}} d’oignon et {{ail}} de gousses d’ail, avec leur jus.",
+                    "Réserve un tiers des dés et écrase finement le reste. Pour une texture lisse, utilise un mixeur plongeant. Réutilise la sauteuse."
+                  ],
+                  "cue": "La purée est fine et les dés réservés restent entiers."
+                },
+                {
+                  "id": "cereales",
+                  "title": "Cuire l’orzo façon risotto",
+                  "duration_minutes": 13,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "orzo"
+                    },
+                    {
+                      "ingredient_id": "beurre"
+                    },
+                    {
+                      "ingredient_id": "bouillon-legumes",
+                      "fraction": 0.8333333333333334
+                    }
+                  ],
+                  "equipment": [
+                    "Sauteuse sans couvercle",
+                    "Spatule et louche",
+                    "Bouillon maintenu chaud"
+                  ],
+                  "instructions": [
+                    "Fais fondre {{beurre}} de beurre et enrobe {{orzo}} d’orzo 1 min.",
+                    "Prévois {{bouillon-legumes}} de bouillon pour cette cuisson et la réserve. Verse les quatre cinquièmes au départ et garde le reste à côté. Fais frémir sans couvercle et remue régulièrement en raclant le fond.",
+                    "Goûte au temps indiqué sur le paquet. Si les pâtes sèchent avant d’être cuites, ajoute le bouillon réservé par petites louches. Arrête lorsqu’elles sont presque al dente et qu’il reste un fond de liquide."
+                  ],
+                  "cue": "Le grain reste légèrement ferme et la préparation est fluide ; elle continue de cuire avec la sauce."
+                },
+                {
+                  "id": "finir",
+                  "title": "Lier au chèvre et servir",
+                  "duration_minutes": 4,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "butternut",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "orzo",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "creme-liquide"
+                    },
+                    {
+                      "ingredient_id": "chevre-frais"
+                    },
+                    {
+                      "ingredient_id": "parmesan"
+                    },
+                    {
+                      "ingredient_id": "citron"
+                    },
+                    {
+                      "ingredient_id": "poivre"
+                    },
+                    {
+                      "ingredient_id": "sel"
+                    }
+                  ],
+                  "equipment": [
+                    "Spatule et cuillère pour goûter",
+                    "Assiettes creuses"
+                  ],
+                  "instructions": [
+                    "Incorpore la purée et les dés préparés avec {{butternut}} de butternut à {{orzo}} de pâtes presque cuit. Verse {{creme-liquide}} de crème et réchauffe 2 min à feu doux.",
+                    "Coupe le feu. Incorpore {{chevre-frais}} de chèvre frais en morceaux, puis {{parmesan}} de parmesan si tu souhaites la finition Alfredo.",
+                    "Détends avec un peu du bouillon conservé ou d’eau chaude. Poivre {{poivre}}, goûte avant de saler {{sel}}, puis ajoute {{citron}} de jus de citron seulement si une pointe d’acidité est utile. Sers immédiatement."
+                  ],
+                  "cue": "La sauce coule lentement de la spatule et s’étale dans l’assiette ; elle ne bout plus après l’ajout du chèvre.",
+                  "note": "Parmesan et citron sont des finitions facultatives déjà présentes dans la source. Ils sont signalés dans les ingrédients ; la liste de courses inclut le parmesan pour pouvoir choisir cette finition."
+                }
+              ],
+              "note": "Durée pour quatre portions. Pour huit, utilise deux sauteuses de taille similaire en parallèle afin de conserver l’épaisseur de cuisson. La source ne documente pas de méthode rapide distincte."
+            }
+          ]
+        },
+        {
+          "id": "riz",
+          "label": "Riz à risotto",
+          "methods": [
+            {
+              "id": "standard",
+              "label": "Cuisson crémeuse à la sauteuse",
+              "duration_minutes": 55,
+              "ingredients": [
+                {
+                  "ingredient_id": "butternut",
+                  "quantity": 700,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "Épluchée, épépinée, dés de 1,5 cm.",
+                  "quantity_basis": "net"
+                },
+                {
+                  "ingredient_id": "riz-risotto",
+                  "quantity": 320,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "Cru."
+                },
+                {
+                  "ingredient_id": "oignon",
+                  "quantity": 1,
+                  "unit": "piece",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "ail",
+                  "quantity": 2,
+                  "unit": "piece",
+                  "role": "pantry",
+                  "condition": "Gousses."
+                },
+                {
+                  "ingredient_id": "bouillon-legumes",
+                  "quantity": 1200,
+                  "unit": "ml",
+                  "role": "pantry",
+                  "condition": "Chaud ; réserve de travail, ne pas tout verser si la texture est déjà bonne."
+                },
+                {
+                  "ingredient_id": "chevre-frais",
+                  "quantity": 150,
+                  "unit": "g",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "creme-liquide",
+                  "quantity": 100,
+                  "unit": "ml",
+                  "role": "main"
+                },
+                {
+                  "ingredient_id": "beurre",
+                  "quantity": 20,
+                  "unit": "g",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "huile-olive",
+                  "quantity": 15,
+                  "unit": "ml",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "pili-pili",
+                  "quantity": 0.25,
+                  "unit": "g",
+                  "role": "pantry",
+                  "prep": {
+                    "unit": "c. à café rase",
+                    "divisor": 2,
+                    "basis": "Repère volumétrique de flocons usuels : la dose source est un huitième de cuillère à café ; force et masse varient selon le produit, pas un étalon personnel."
+                  }
+                },
+                {
+                  "ingredient_id": "parmesan",
+                  "quantity": 20,
+                  "unit": "g",
+                  "role": "main",
+                  "condition": "Facultatif ; finition Alfredo de la source.",
+                  "prep": {
+                    "unit": "c. à soupe rase",
+                    "divisor": 5,
+                    "basis": "Repère volumétrique pour parmesan finement râpé, dépend de la râpe ; pas un étalon personnel."
+                  }
+                },
+                {
+                  "ingredient_id": "citron",
+                  "quantity": 5,
+                  "unit": "ml",
+                  "role": "pantry",
+                  "condition": "Jus, facultatif après dégustation."
+                },
+                {
+                  "ingredient_id": "poivre",
+                  "quantity": null,
+                  "unit": "taste",
+                  "role": "pantry"
+                },
+                {
+                  "ingredient_id": "sel",
+                  "quantity": null,
+                  "unit": "taste",
+                  "role": "pantry"
+                }
+              ],
+              "steps": [
+                {
+                  "id": "preparer",
+                  "title": "Tout sortir et couper",
+                  "duration_minutes": 8,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "butternut",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "riz-risotto",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oignon",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "ail",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "bouillon-legumes",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "chevre-frais",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "creme-liquide",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Planche, couteau et économe",
+                    "Grande sauteuse et couvercle",
+                    "Petite casserole et verre doseur"
+                  ],
+                  "instructions": [
+                    "Coupe {{butternut}} de chair de butternut en petits dés. Émince {{oignon}} d’oignon et hache {{ail}} de gousses d’ail.",
+                    "Prépare {{bouillon-legumes}} de bouillon chaud selon le produit et garde-le au chaud. Sors {{riz-risotto}} de riz à risotto, {{chevre-frais}} de chèvre frais et {{creme-liquide}} de crème."
+                  ],
+                  "cue": "Les dés sont réguliers ; le bouillon est chaud et le chèvre est souple."
+                },
+                {
+                  "id": "courge",
+                  "title": "Faire fondre le butternut",
+                  "duration_minutes": 20,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "butternut"
+                    },
+                    {
+                      "ingredient_id": "oignon"
+                    },
+                    {
+                      "ingredient_id": "ail"
+                    },
+                    {
+                      "ingredient_id": "huile-olive"
+                    },
+                    {
+                      "ingredient_id": "bouillon-legumes",
+                      "fraction": 0.125
+                    },
+                    {
+                      "ingredient_id": "pili-pili"
+                    }
+                  ],
+                  "equipment": [
+                    "Sauteuse et couvercle",
+                    "Spatule et fourchette"
+                  ],
+                  "instructions": [
+                    "Chauffe {{huile-olive}} d’huile. Fais revenir {{oignon}} d’oignon 3 min, puis ajoute {{butternut}} de butternut et colore 3 min.",
+                    "Ajoute {{ail}} de gousses d’ail et {{pili-pili}} de pili-pili ; remue 30 secondes.",
+                    "Verse {{bouillon-legumes}} de bouillon, couvre et cuis à petit frémissement 13 min. Remue à mi-cuisson et ajoute un peu d’eau chaude seulement si le fond sèche."
+                  ],
+                  "cue": "Une fourchette traverse les dés sans résistance ; prolonge si nécessaire.",
+                  "note": "Le repère de pili-pili correspond à des flocons usuels. Une poudre concentrée, une huile ou une sauce pimentée se dosent autrement."
+                },
+                {
+                  "id": "puree",
+                  "title": "Écraser les deux tiers de la courge",
+                  "duration_minutes": 3,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "butternut",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "oignon",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "ail",
+                      "reference": true
+                    }
+                  ],
+                  "equipment": [
+                    "Grand bol et petite assiette",
+                    "Fourchette ou presse-purée ; mixeur facultatif"
+                  ],
+                  "instructions": [
+                    "Transfère les légumes cuits : {{butternut}} de butternut, {{oignon}} d’oignon et {{ail}} de gousses d’ail, avec leur jus.",
+                    "Réserve un tiers des dés et écrase finement le reste. Pour une texture lisse, utilise un mixeur plongeant. Réutilise la sauteuse."
+                  ],
+                  "cue": "La purée est fine et les dés réservés restent entiers."
+                },
+                {
+                  "id": "cereales",
+                  "title": "Cuire le riz façon risotto",
+                  "duration_minutes": 20,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "riz-risotto"
+                    },
+                    {
+                      "ingredient_id": "beurre"
+                    },
+                    {
+                      "ingredient_id": "bouillon-legumes",
+                      "fraction": 0.875
+                    }
+                  ],
+                  "equipment": [
+                    "Sauteuse sans couvercle",
+                    "Spatule et louche",
+                    "Bouillon maintenu chaud"
+                  ],
+                  "instructions": [
+                    "Fais fondre {{beurre}} de beurre et enrobe {{riz-risotto}} de riz 1 min, jusqu’à ce que le bord des grains devienne translucide.",
+                    "Ajoute progressivement {{bouillon-legumes}} de bouillon disponible, une louche à la fois. Attends que le liquide soit presque absorbé avant chaque ajout et remue régulièrement.",
+                    "Commence à goûter après 16 min et poursuis jusqu’à un léger cœur ferme. Garde du bouillon pour la finition ; tout le volume n’est pas obligatoire."
+                  ],
+                  "cue": "Le grain reste légèrement ferme et la préparation est fluide ; elle continue de cuire avec la sauce."
+                },
+                {
+                  "id": "finir",
+                  "title": "Lier au chèvre et servir",
+                  "duration_minutes": 4,
+                  "ingredients": [
+                    {
+                      "ingredient_id": "butternut",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "riz-risotto",
+                      "reference": true
+                    },
+                    {
+                      "ingredient_id": "creme-liquide"
+                    },
+                    {
+                      "ingredient_id": "chevre-frais"
+                    },
+                    {
+                      "ingredient_id": "parmesan"
+                    },
+                    {
+                      "ingredient_id": "citron"
+                    },
+                    {
+                      "ingredient_id": "poivre"
+                    },
+                    {
+                      "ingredient_id": "sel"
+                    }
+                  ],
+                  "equipment": [
+                    "Spatule et cuillère pour goûter",
+                    "Assiettes creuses"
+                  ],
+                  "instructions": [
+                    "Incorpore la purée et les dés préparés avec {{butternut}} de butternut à {{riz-risotto}} de riz presque cuit. Verse {{creme-liquide}} de crème et réchauffe 2 min à feu doux.",
+                    "Coupe le feu. Incorpore {{chevre-frais}} de chèvre frais en morceaux, puis {{parmesan}} de parmesan si tu souhaites la finition Alfredo.",
+                    "Détends avec un peu du bouillon conservé ou d’eau chaude. Poivre {{poivre}}, goûte avant de saler {{sel}}, puis ajoute {{citron}} de jus de citron seulement si une pointe d’acidité est utile. Sers immédiatement."
+                  ],
+                  "cue": "La sauce coule lentement de la spatule et s’étale dans l’assiette ; elle ne bout plus après l’ajout du chèvre.",
+                  "note": "Parmesan et citron sont des finitions facultatives déjà présentes dans la source. Ils sont signalés dans les ingrédients ; la liste de courses inclut le parmesan pour pouvoir choisir cette finition."
+                }
+              ],
+              "note": "Durée pour quatre portions. Pour huit, utilise deux sauteuses de taille similaire en parallèle afin de conserver l’épaisseur de cuisson. La source ne documente pas de méthode rapide distincte."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
