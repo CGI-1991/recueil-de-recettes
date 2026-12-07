@@ -1,4 +1,6 @@
 import * as local from './local-api.mjs';
+import { visualTemplates } from './modules/visuals.mjs';
+import { renderVisual } from './modules/visual-renderer.mjs';
 import { t, normalize, number, getContext, factorFor, amountText, shoppingLines, matchContext, compareMatches, bestMatch, prepQuantity, localizedLanguages, keyFor } from './modules/recipes.mjs';
 
 const app = document.querySelector('#app'), modal = document.querySelector('#modal');
@@ -7,6 +9,7 @@ let toastTimer, progressTimer, progressQueue = Promise.resolve(), deckFrame = 0;
 const pendingProgress = new Map();
 const e = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const paths = {
+  image:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="2"/><path d="m3 17 6-5 4 3 4-5 4 7"/>',
   book:'<path d="M4 3h7a3 3 0 0 1 3 3v15a4 4 0 0 0-4-3H4z"/><path d="M20 3h-3a3 3 0 0 0-3 3m0 15a4 4 0 0 1 4-3h2z"/>',
   basket:'<path d="m4 10 2 10h12l2-10zM2 10h20M8 10l4-7 4 7m-6 4v3m4-3v3"/>',
   heart:'<path d="M20.5 4.5a5 5 0 0 0-7 0L12 6l-1.5-1.5a5 5 0 0 0-7 7L12 20l8.5-8.5a5 5 0 0 0 0-7Z"/>',
@@ -37,7 +40,7 @@ function route() {
   return { page: path.split('/')[0] || 'recueil', id: decodeURIComponent(path.split('/')[1] ?? ''), query: new URLSearchParams(search) };
 }
 function shell(content, page = route().page) {
-  const links = [['recueil','Le recueil','book'],['reserve','Ma réserve','basket'],['favoris','Favoris','heart'],['imports','Imports & sauvegardes','import']];
+  const links = [['recueil','Le recueil','book'],['reserve','Ma réserve','basket'],['favoris','Favoris','heart'],['illustrations','Les visuels','image'],['imports','Imports & sauvegardes','import']];
   app.innerHTML = `<div class="shell"><aside class="sidebar"><a href="#/recueil" class="brand"><img src="./assets/icon.svg" alt=""><span>Recueil<br>de recettes</span></a><nav class="nav" aria-label="Navigation principale">${links.map(([id,name,art]) => `<a href="#/${id}" ${page === id || (page === 'recette' && id === 'recueil') ? 'class="active" aria-current="page"' : ''}>${icon(art)}<span>${name}</span></a>`).join('')}</nav><div class="sidebar-bottom"><div class="account"><span class="avatar">${icon('basket')}</span><div>Sur cet appareil<small>Données enregistrées ici</small></div></div><a class="logout" href="#/imports">Sauvegarder mes données</a></div></aside><main id="main" class="workspace">${content}</main></div>`;
 }
 function empty(title, message, action = '') { return `<section class="empty">${icon('book')}<h2>${e(title)}</h2><p>${e(message)}</p>${action}</section>`; }
@@ -45,16 +48,15 @@ function renderOpeningError(error) {
   document.body.classList.remove('focus-mode');
   app.innerHTML = `<main class="loading"><h1>Le recueil ne peut pas s’ouvrir</h1><p>${e(error.message ?? error)}</p><p>Le navigateur doit autoriser l’enregistrement des données de ce site.</p>${button('Réessayer','retry')}</main>`;
 }
-function art(recipe) {
-  const name = normalize(t(recipe.title) + ' ' + recipe.id);
-  if (name.includes('galette')) return 'galettes';
-  if (name.includes('cookie')) return 'cookies';
-  if (name.includes('cinnamon') || name.includes('roule')) return 'rolls';
-  if (name.includes('crepe')) return 'crepes';
-  if (name.includes('margarita')) return 'margarita';
-  if (name.includes('butternut') || name.includes('orzotto')) return 'butternut';
-  if (name.includes('vol-au-vent') || name.includes('jambonneau')) return 'vol-au-vent';
-  return 'gnocchis';
+function renderIllustrations() {
+  shell(`<header class="page-heading"><div><div class="small-title">La bibliothèque du carnet</div><h1>Les visuels</h1><p>Un dessin pour chaque famille de recettes. Le fichier de recette choisit le modèle, ses couleurs et ses détails.</p></div></header><div class="recipe-grid visual-library">${visualTemplates.map(model => `<article class="recipe-card">${renderVisual({ visual: { template: model.id } })}<div class="card-body"><div class="card-kicker">${categories[model.category]}</div><h2>${e(model.label)}</h2><p class="visual-id">${e(model.id)}</p><p class="card-description">${Object.keys(model.details).map(key => ({protein:'Protéine',garnish:'Garniture',topping:'Nappage'})[key]).join(' · ') || 'Couleurs personnalisables'}</p><button class="button small" data-action="copy-visual" data-template="${model.id}">Copier les paramètres</button></div></article>`).join('')}</div>`,'illustrations');
+}
+async function copyVisual(id) {
+  const model=visualTemplates.find(item=>item.id===id);
+  if(!model)return;
+  const text=JSON.stringify({visual:{enabled:true,template:model.id,palette:model.palette,details:model.defaults}},null,2);
+  try { await navigator.clipboard.writeText(text); toast('Paramètres du visuel copiés.'); }
+  catch { openDialog('Paramètres du visuel',`<p class="modal-message">Copie ce bloc dans la recette de ton fichier JSON.</p><textarea class="copy-fallback" readonly aria-label="Paramètres du visuel">${e(text)}</textarea>`); }
 }
 function preferredContext(recipe) {
   const variant = recipe.variants[0], method = variant.methods.find(m => m.id === 'quick') ?? variant.methods[0];
@@ -84,10 +86,11 @@ function matchingRecipes() {
 }
 function recipeCard({ recipe, match }) {
   const favorite = state.data.favorites.includes(recipe.id), variants = recipe.variants.length;
+  const artwork = renderVisual(recipe, recipe.variants.find(v => v.id === match.variant));
   const href = `#/recette/${encodeURIComponent(recipe.id)}?variante=${encodeURIComponent(match.variant)}&methode=${match.method}`;
   const discovery = state.selected.length || state.useReserve;
   const note = discovery ? (match.missing.length + match.insufficient.length ? `${match.missing.length + match.insufficient.length} principal${match.missing.length + match.insufficient.length > 1 ? 's' : ''} à acheter` : match.unknown.length ? `${match.unknown.length} à vérifier dans la réserve` : 'Les principaux sont présents') : `${variants} variante${variants > 1 ? 's' : ''}`;
-  return `<article class="recipe-card"><a class="card-link" href="${href}"><img class="recipe-art" src="./assets/${art(recipe)}.svg" alt="" loading="lazy"><div class="card-body"><div class="card-kicker"><span>${categories[recipe.category]}</span><span class="time-tag">${icon('clock')}${number(match.duration_minutes)} min</span>${match.method === 'quick' ? '<span>Rapide</span>' : ''}</div><h2>${e(t(recipe.title))}</h2><p class="card-description">${e(t(recipe.summary))}</p></div></a><button class="favorite" data-action="favorite" data-recipe="${e(recipe.id)}" aria-label="${favorite ? 'Retirer des favoris' : 'Ajouter aux favoris'} : ${e(t(recipe.title))}" aria-pressed="${favorite}">${icon('heart')}</button><div class="card-footer"><span class="${discovery ? 'card-match' : 'variant-count'}">${e(note)}</span>${match.selected_used.length ? `<span class="variant-count">${match.selected_used.length} de ta sélection</span>` : ''}</div></article>`;
+  return `<article class="recipe-card${artwork ? '' : ' no-art'}"><a class="card-link" href="${href}">${artwork}<div class="card-body"><div class="card-kicker"><span>${categories[recipe.category]}</span><span class="time-tag">${icon('clock')}${number(match.duration_minutes)} min</span>${match.method === 'quick' ? '<span>Rapide</span>' : ''}</div><h2>${e(t(recipe.title))}</h2><p class="card-description">${e(t(recipe.summary))}</p></div></a><button class="favorite" data-action="favorite" data-recipe="${e(recipe.id)}" aria-label="${favorite ? 'Retirer des favoris' : 'Ajouter aux favoris'} : ${e(t(recipe.title))}" aria-pressed="${favorite}">${icon('heart')}</button><div class="card-footer"><span class="${discovery ? 'card-match' : 'variant-count'}">${e(note)}</span>${match.selected_used.length ? `<span class="variant-count">${match.selected_used.length} de ta sélection</span>` : ''}</div></article>`;
 }
 function selectedMarkup() {
   if (!state.selected.length) return '';
@@ -285,6 +288,7 @@ function render() {
   const current=route();
   if(current.page!=='recette'){state.focus=false;document.body.classList.remove('focus-mode');}
   if(current.page==='reserve')renderPantry();
+  else if(current.page==='illustrations')renderIllustrations();
   else if(current.page==='imports')renderImports();
   else if(current.page==='recette'){
     const recipe=state.data.catalogue.recipes.find(r=>r.id===current.id);
@@ -302,6 +306,7 @@ document.addEventListener('click',event=>{
   const action=target.dataset.action,id=target.dataset.id;
   Promise.resolve().then(async()=>{
     if(action==='retry')return initialize();
+    if(action==='copy-visual')return copyVisual(target.dataset.template);
     if(action==='export-backup')return exportData('backup');
     if(action==='export-catalogue')return exportData('catalogue');
     if(action==='export-pantry')return exportData('pantry');

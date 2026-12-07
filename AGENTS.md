@@ -30,3 +30,7 @@ Le catalogue publié est récupéré à l’ouverture. Préserver une correction
 Pour une modification du contrat, des calculs, du stockage ou des recettes, exécuter `npm test` et `npm run check:data`. Pour l’interface, vérifier le parcours touché dans le navigateur, notamment les imports et sauvegardes sous le sous-chemin Pages. Ne jamais prétendre qu’un code enregistré ou un aperçu est un site publié.
 
 Rapporter séparément : réalisé, vérifié et dépendances restantes de publication.
+
+## Visuels de recettes
+
+Les nouvelles briques avec un aperçu explicite utilisent `schema_version: 2` et `visual`. Les anciens bundles version 1 sans visuel restent acceptés. Lire `docs/visuals.md` et `shared/visuals.mjs` avant d’ajouter un modèle ou des paramètres. Les formes sont intégrées au dépôt ; aucune image ou URL d’image ne vient d’un import. Préserver la version du catalogue et les sauvegardes, ainsi que les révisions pour toute correction visuelle.

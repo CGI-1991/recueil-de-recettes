@@ -35,7 +35,7 @@ export function mergePublished(state, published) {
   }
   const metadataChanged = !equal(next.published_versions, state.published_versions) || !equal(notices, state.publication_notices);
   next.publication_notices = notices;
-  if (changed) { next.catalogue_revision++; reconcileProgress(next); touch(next); }
+  if (changed) { next.catalogue.schema_version = Math.max(next.catalogue.schema_version, published.schema_version); next.catalogue_revision++; reconcileProgress(next); touch(next); }
   return { state: next, changed: changed || metadataChanged };
 }
 
@@ -107,7 +107,7 @@ export function command(state, path, { method = 'GET', body = {} } = {}, restore
       if (index < 0) state.catalogue.recipes.push(recipe); else state.catalogue.recipes[index] = recipe;
       changed = true;
     }
-    if (changed) { state.catalogue_revision++; reconcileProgress(state); touch(state); }
+    if (changed) { state.catalogue.schema_version = Math.max(state.catalogue.schema_version, body.bundle.schema_version); state.catalogue_revision++; reconcileProgress(state); touch(state); }
     return result({ ...plan, catalogue_revision: state.catalogue_revision }, changed);
   }
   if (path.startsWith('/api/pantry/') && method === 'PUT') {
@@ -128,11 +128,11 @@ export function command(state, path, { method = 'GET', body = {} } = {}, restore
     if (equal(item, state.progress[context])) return result({ ok: true });
     state.progress[context] = item; touch(state); return result({ ok: true }, true);
   }
-  if (path === '/api/export/catalogue' && method === 'GET') return result(state.catalogue);
+  if (path === '/api/export/catalogue' && method === 'GET') return result(copy(state.catalogue));
   if (path === '/api/export/pantry' && method === 'GET') return result({ schema_version: 1, exported_at: now(), items: state.pantry });
   if (path === '/api/backup/export' && method === 'POST') {
     const date = now(); state.metadata.last_export_at = date; state.metadata.changes_since_export = 0; state.state_version++;
-    return result({ schema_version: 1, kind: 'recueil_backup', exported_at: date, catalogue: state.catalogue, pantry: state.pantry, favorites: state.favorites, progress: state.progress }, true);
+    return result({ schema_version: 1, kind: 'recueil_backup', exported_at: date, catalogue: copy(state.catalogue), pantry: copy(state.pantry), favorites: copy(state.favorites), progress: copy(state.progress) }, true);
   }
   if (path === '/api/backup/preview' && method === 'POST') {
     const checked = readBackup(body.backup);

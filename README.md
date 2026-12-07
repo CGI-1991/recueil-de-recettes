@@ -58,3 +58,7 @@ Les nouvelles recettes publiées sont récupérées à la prochaine ouverture. U
 Un import effectué directement dans l’interface reste sur cet appareil. Pour ajouter la recette au recueil commun et la retrouver partout, ajouter son fichier JSON au dépôt. Ne jamais déposer une sauvegarde personnelle ou un export de réserve dans le dépôt public.
 
 Les illustrations sont des SVG locaux, régénérables avec `python3 scripts/build-art.py`. Aucune image distante n’est nécessaire.
+
+## Aperçus graphiques
+
+La page **Les visuels** expose 19 modèles SVG intégrés. Un fichier de recette version 2 sélectionne le modèle, cinq couleurs facultatives et des détails autorisés. Les anciennes recettes version 1 restent lisibles et reçoivent un aperçu automatique. Les choix sont conservés dans les exports et sauvegardes. Voir [le contrat des visuels](docs/visuals.md).

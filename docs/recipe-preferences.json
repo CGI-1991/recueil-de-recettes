@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "language": "fr-BE",
   "scope": [
     "savory",
@@ -85,6 +85,13 @@
       "directive": "Recueil public sur GitHub Pages uniquement, sans hébergeur, compte, abonnement ni bibliothèque externe. Données du ménage locales, sauvegarde complète et restauration ; pas de synchronisation automatique entre appareils.",
       "check": "Le site publié contient seulement des fichiers et modules locaux ; aucune connexion, API distante ou sauvegarde du ménage dans le dépôt public.",
       "source": "Choix explicite de GitHub seul et acceptation des limites de stockage, 2 décembre 2026."
+    },
+    {
+      "id": "parameterized-recipe-visuals",
+      "scope": "all",
+      "directive": "Les nouvelles briques utilisent le contrat 2 et sélectionnent un modèle SVG intégré, avec couleurs et détails autorisés dans le registre commun. La personnalisation passe par le JSON de recette ; aucun import d’image ni service graphique externe. Les anciens fichiers sans visuel restent lisibles.",
+      "check": "app-check contrôle le contrat, le registre graphique, les variantes, les couleurs/détails et le rendu ; vérifier les exports, sauvegardes et réimportations avec les mêmes modules que l’app.",
+      "source": "Demande explicite de bibliothèque graphique intégrée à GitHub, paramétrable via les imports de recettes, 7 décembre 2026."
     }
   ]
 }

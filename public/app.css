@@ -13,3 +13,14 @@ dialog{border:1px solid #d5dce1;border-radius:20px;background:#fff;width:min(540
 @media print{body{background:white;color:black}.sidebar,.reader-actions,.back,.method-note,.sources,.reader-navigation,.done-step,.reader-progress,#toast,dialog{display:none!important}.shell,.reader-layout{display:block}.workspace{padding:0!important;max-width:none}.reader-header{display:block}.reader-header h1{max-width:none;font-size:27px}.reader-header p{display:block!important}.reader-deck{display:block;height:auto!important;max-height:none!important;min-height:0;overflow:visible}.reader-slide{display:block;min-width:0;width:100%;height:auto;overflow:visible;border:0;border-radius:0;padding:20px 0;break-inside:avoid-page}.prep-kit{break-inside:avoid}.reader-sidebar{display:block;border:0;padding:20px 0;break-before:page}.reader-sidebar .button{display:none}.instructions li{break-inside:avoid}.cue{break-inside:avoid}.recipe-meta{margin-bottom:15px}.reader-slide[inert]{pointer-events:auto}}
 
 .storage-notice{margin-top:24px;padding:24px;border:1px solid var(--line);border-radius:16px;background:#f3f6fc}.storage-notice h2{font-size:20px}.storage-notice p{font-size:14px;line-height:1.7;margin:12px 0;max-width:85ch}.storage-status{color:var(--muted)}.export-options{margin:20px 0}.export-options summary{font-size:14px;cursor:pointer}.sidebar-bottom .logout{display:block;font-size:13px;text-decoration:none}.notice p{margin:10px 0}.notice .button{margin-top:10px}
+
+/* Reusable recipe illustrations; all parameters come from the validated recipe bundle. */
+svg.recipe-art{height:auto;aspect-ratio:16/9;object-fit:contain;flex-shrink:0}
+.visual-library .card-body{display:flex;flex-direction:column;gap:8px;flex:1}
+.visual-library .card-body h2{margin-bottom:0;font-size:21px}
+.visual-library .card-kicker{margin-bottom:0}
+.visual-library .card-description{margin-bottom:8px;min-height:22px}
+.visual-library .button{align-self:flex-start;margin-top:auto}
+.visual-id{font-family:ui-monospace,monospace;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.recipe-card.no-art .card-kicker{padding-right:36px}
+@media(max-width:760px){.nav a{min-width:0;flex:1;padding-left:3px;padding-right:3px;text-align:center}.nav a span{overflow-wrap:anywhere}}

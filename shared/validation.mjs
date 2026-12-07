@@ -1,6 +1,7 @@
 import schema from '../generated/recipe-schema.mjs';
 import { checkSchema } from './schema-check.mjs';
 import { t } from './recipes.mjs';
+import { validateVisual } from './visuals.mjs';
 
 const range = /\b\d+(?:[.,]\d+)?\s*[-–—à]\s*\d+(?:[.,]\d+)?\s*(?:min\b|minutes?\b|heures?\b|secondes?\b|sec\b|h\b|s\b)/i;
 const approximate = /(?:environ|approximativement|estim[ée]\w*|[~≈])\s*(?:\d|de\s+\d)/i;
@@ -24,6 +25,11 @@ export function validateBundle(bundle) {
     if (!recipe.servings.choices.includes(recipe.servings.base)) errors.push(`${recipe.id} : portions de base non proposées.`);
     if (recipe.previous_revision != null && recipe.revision !== recipe.previous_revision + 1) errors.push(`${recipe.id} : révision incohérente.`);
     unique(recipe.variants.map(v => v.id), recipe.id);
+    for (const [context, visual] of [[recipe.id, recipe.visual], ...recipe.variants.map(v => [`${recipe.id}/${v.id}`, v.visual])]) {
+      if (visual === undefined) continue;
+      if (bundle.schema_version < 2) errors.push(`${context} : les visuels nécessitent schema_version: 2.`);
+      errors.push(...validateVisual(visual).map(error => `${context} : ${error}`));
+    }
     for (const value of strings(recipe)) {
       if (range.test(value) || approximate.test(value)) errors.push(`${recipe.id} : durée à simplifier.`);
       if (/<\s*\/?\s*[a-z]+(?:\s|>)/i.test(value)) errors.push(`${recipe.id} : le contenu doit être du texte, sans HTML.`);
